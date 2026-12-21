@@ -40,3 +40,5 @@ pcEntry=function(){RER=null;const tiles=[];
  fScreen(t('cPlayer'),'career',tiles)};
 {const _mi=markInterest;markInterest=function(){_mi();try{pkDecorate()}catch(e){}}}
 K('realSub','Assuma um atleta real de qualquer uma das 12 ligas','Take over a real player from any of the 12 leagues','Controla a un jugador real de cualquiera de las 12 ligas','Incarne un vrai joueur de l’une des 12 ligues','Guida un vero giocatore di uno dei 12 campionati','Übernimm einen echten Spieler aus einer der 12 Ligen');
+// fotos do menu carregadas uma vez na abertura (sem aparecer em branco ao abrir a tela)
+setTimeout(()=>{for(const k of new Set(Object.values(ART))){const i=new Image();i.decoding='async';i.src='assets/art/'+k+'.webp';(window._artPre=window._artPre||[]).push(i)}},400);

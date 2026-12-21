@@ -111,7 +111,7 @@ function opts(){RER=opts;
  const secs=[['game','oGame','play'],['cam','camera','cam'],['ctrl','oControls','pad'],['audio','oAudio','sound'],['lang','language','globe']];
  const nav=pnl(null,`<div class="onav">${secs.map(([k,l,ic])=>`<button class="${OSEC===k?'sel':''}" data-act="osec" data-v="${k}">${ico(ic)}<span>${t(l)}</span></button>`).join('')}</div>`);
  let body='';
- if(OSEC==='game')body=pnl(t('oGame'),diffSpins()+`<p class="note">${t('d'+S.diff+'D')}</p>`);
+ if(OSEC==='game')body=pnl(t('oGame'),diffSpins()+`<p class="note">${t('d'+S.diff+'D')}</p><div class="orow"><span>${t('oCine')}</span>${seg('cine',['full','short','off'],[t('cineFull'),t('cineShort'),t('off')])}</div><p class="note">${t('cineD_'+(S.cine||'full'))}</p>`);
  else if(OSEC==='cam')body=pnl(t('camera'),`<div class="camg">${CAM_ORDER.map(c=>`<button class="cg ${S.cam===c?'sel':''}" data-act="opt" data-v="cam:${c}">${camIcon(c)}<b>${t('cam_'+c)}</b></button>`).join('')}</div><p class="note">${t('camd_'+S.cam)}</p>
   <div class="orow"><span>${t('autoReplay')}</span>${seg('autoReplay',[true,false],[t('on'),t('off')])}</div><div class="orow"><span>${t('minimap')}</span>${seg('mini',[true,false],[t('on'),t('off')])}</div>`);
  else if(OSEC==='ctrl')body=pnl(t('oControls'),`<div class="orow"><span>${t('btnSize')}</span>${seg('btn',[0,1,2],[t('small'),t('medium'),t('large')])}</div>

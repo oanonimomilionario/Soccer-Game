@@ -64,3 +64,13 @@
 /* ligas no amistoso e no modo liga: rolagem lateral, nenhuma cortada */
 .pnl .seg:has(.lgi){flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.pnl .seg:has(.lgi)::-webkit-scrollbar{display:none}
 .pnl .seg:has(.lgi)>button{flex:none;min-width:38px}
+/* entrada de tela sem piscar: só desliza, nunca fica transparente */
+@keyframes scrIn{from{transform:translateY(5px)}to{transform:none}}
+@keyframes tabIn{from{transform:translateY(4px)}to{transform:none}}
+/* cenas da partida */
+#cntap{position:fixed;inset:0;z-index:40;background:transparent}
+#cnall{position:fixed;z-index:41;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));background:rgba(8,12,20,.7);border:1px solid rgba(255,255,255,.25);color:#fff;font:800 11px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:6px 12px;border-radius:99px}
+body.cinema #hud,body.cinema #touch,body.cinema #pz,body.cinema #cb{visibility:hidden}
+.luinfo{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin:2px 0 4px;font:700 10.5px Barlow,sans-serif;color:rgba(255,255,255,.8)}
+.luinfo .lfm{background:#f5c518;color:#0b1220;box-shadow:inset 3px 0 0 var(--c,#f5c518);padding:1px 7px;border-radius:4px;font:900 12px 'Barlow Condensed',sans-serif;letter-spacing:.04em}
+.luinfo b{color:#fff}.luinfo .lcap{color:#ffd23f}
