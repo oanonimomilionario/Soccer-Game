@@ -108,7 +108,7 @@ let OSEC='game';
 function opts(){RER=opts;
  const seg=(k,vals,lab)=>`<div class="seg">${vals.map((v,i)=>`<button class="${S[k]===v?'sel':''}" data-act="opt" data-v="${k}:${typeof v==='boolean'?(v?1:0):v}">${lab[i]}</button>`).join('')}</div>`;
  const L=LANGS.find(l=>l.c===(S.lang||'pt'))||LANGS[0];
- const secs=[['game','oGame','play'],['cam','camera','tactic'],['ctrl','oControls','opts'],['audio','oAudio','board'],['lang','language','home']];
+ const secs=[['game','oGame','play'],['cam','camera','cam'],['ctrl','oControls','pad'],['audio','oAudio','sound'],['lang','language','globe']];
  const nav=pnl(null,`<div class="onav">${secs.map(([k,l,ic])=>`<button class="${OSEC===k?'sel':''}" data-act="osec" data-v="${k}">${ico(ic)}<span>${t(l)}</span></button>`).join('')}</div>`);
  let body='';
  if(OSEC==='game')body=pnl(t('oGame'),diffSpins()+`<p class="note">${t('d'+S.diff+'D')}</p>`);

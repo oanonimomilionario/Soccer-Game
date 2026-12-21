@@ -1,0 +1,166 @@
+/* SoccerGame — camada de acabamento (carrega depois do ui.css)
+   1) editor do jogador proporcional à tela  2) comemorações novas  3) visual mais polido  4) transições */
+
+:root{--acc:#ffd23f;--acc2:#ff9f1c;--ink2:#dbe4f0;--pnl1:rgba(24,35,54,.92);--pnl2:rgba(9,14,23,.94);--edge:rgba(255,255,255,.09);--edge2:rgba(255,255,255,.16)}
+html,body{font-family:Barlow,'Segoe UI',Roboto,system-ui,sans-serif}
+
+/* ================= 1) criação / edição de jogador ================= */
+/* antes: a altura do boneco vinha da largura (≈260px → ≈550px de altura); no celular ele vazava do painel,
+   cortava as pernas e empurrava o nome e o botão "Próximo"/"Salvar" para fora da tela */
+#ui .pnl:has(>.figbox){overflow:hidden}
+#ui .figbox{flex:1 1 0!important;min-height:0!important;width:100%;justify-content:flex-end;gap:4px;padding-top:clamp(10px,6%,40px);position:relative;isolation:isolate}
+#ui .figbox .fig{flex:1 1 0!important;min-height:0!important;height:0;width:100%!important;max-width:none!important;overflow:visible;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+#ui .figbox .nm{flex:none;position:relative;padding:2px 14px 4px;font-size:clamp(17px,4.2vh,26px)}
+#ui .figbox .nm::after{content:'';position:absolute;left:18%;right:18%;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--acc),transparent)}
+#ui .figbox .noclub{flex:none}
+#ui .figbox.stagefig{border-radius:12px;background:
+  radial-gradient(46% 40% at 50% 40%,rgba(255,210,63,.13),transparent 72%),
+  radial-gradient(34% 6% at 50% calc(100% - 46px),rgba(0,0,0,.55),transparent 75%),
+  linear-gradient(180deg,rgba(255,255,255,.025),transparent 60%)}
+#ui .figbox.stagefig::before{content:'';position:absolute;left:50%;top:-12%;width:58%;height:96%;transform:translateX(-50%);z-index:-1;pointer-events:none;
+  background:conic-gradient(from 180deg at 50% 0%,transparent 160deg,rgba(255,236,170,.07) 172deg,rgba(255,236,170,.11) 180deg,rgba(255,236,170,.07) 188deg,transparent 200deg)}
+#ui .figbox~.btn{flex:none}
+#ui .ebody{gap:5px}
+@media (max-height:400px){#ui .figbox{padding-top:8px}#ui .figbox .noclub{display:none}}
+
+/* respiração do boneco parado */
+.fig .head{transform-origin:60px 56px}.fig .ovh{transform-box:view-box}
+.fig.idle .up{animation:idUp 3.4s ease-in-out infinite}
+.fig.idle .aL{animation:idL 3.4s ease-in-out infinite}.fig.idle .aR{animation:idR 3.4s ease-in-out infinite}
+.fig.idle .head{animation:idH 6.8s ease-in-out infinite}
+@keyframes idUp{0%,100%{transform:none}50%{transform:translateY(-.9px)}}
+@keyframes idL{0%,100%{transform:rotate(1deg)}50%{transform:rotate(3.5deg)}}@keyframes idR{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(-3.5deg)}}
+@keyframes idH{0%,40%,100%{transform:none}50%,62%{transform:rotate(-3deg)}72%,84%{transform:rotate(2.5deg)}}
+
+/* ================= 2) comemorações novas no editor ================= */
+/* 8 robô: posições secas, em passos */
+.cel8 .aL{animation:c8L 1.6s steps(1) infinite}.cel8 .aR{animation:c8R 1.6s steps(1) infinite}
+.cel8 .head{animation:c8H 1.6s steps(1) infinite}.cel8 .body{animation:c8B 1.6s steps(1) infinite}
+@keyframes c8L{0%{transform:rotate(90deg)}25%{transform:rotate(8deg)}50%{transform:rotate(150deg)}75%{transform:rotate(45deg)}}
+@keyframes c8R{0%{transform:rotate(-8deg)}25%{transform:rotate(-90deg)}50%{transform:rotate(-45deg)}75%{transform:rotate(-150deg)}}
+@keyframes c8H{0%,50%{transform:rotate(-9deg)}25%,75%{transform:rotate(9deg)}}
+@keyframes c8B{0%,50%{transform:translateX(-4px)}25%,75%{transform:translateX(4px)}}
+/* 9 silêncio: dedo nos lábios, o outro braço provoca a torcida */
+.cel9 .aR,.cel11 .aR{opacity:0}
+.cel9 .aL{animation:c9L 1.8s ease-in-out infinite}.cel9 .up{animation:c9U 1.8s ease-in-out infinite}.cel9 .head{animation:c9H 1.8s ease-in-out infinite}
+@keyframes c9L{0%,100%{transform:rotate(22deg)}50%{transform:rotate(58deg)}}
+@keyframes c9U{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+@keyframes c9H{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+/* 10 mortal: agacha, gira 360° no ar e cai de braços abertos */
+.cel10 .body{transform-origin:60px 108px;animation:c10 2.4s cubic-bezier(.45,0,.35,1) infinite}
+@keyframes c10{0%,6%{transform:translateY(0) rotate(0deg) scaleY(1)}
+ 14%{transform:translateY(8px) rotate(0deg) scaleY(.93)}
+ 26%{transform:translateY(-26px) rotate(-100deg) scaleY(1)}
+ 38%{transform:translateY(-34px) rotate(-210deg) scaleY(1)}
+ 50%{transform:translateY(-16px) rotate(-320deg) scaleY(1)}
+ 57%{transform:translateY(6px) rotate(-360deg) scaleY(.94)}
+ 64%,100%{transform:translateY(0) rotate(-360deg) scaleY(1)}}
+.cel10 .aL{animation:c10L 2.4s ease-in-out infinite}.cel10 .aR{animation:c10R 2.4s ease-in-out infinite}
+@keyframes c10L{0%,8%{transform:rotate(-12deg)}18%,52%{transform:rotate(168deg)}66%,100%{transform:rotate(138deg)}}
+@keyframes c10R{0%,8%{transform:rotate(12deg)}18%,52%{transform:rotate(-168deg)}66%,100%{transform:rotate(-138deg)}}
+/* 11 continência: o braço sobe num golpe seco e segura */
+.cel11 .ovh{transform-origin:81px 62px;animation:c11S 2.2s cubic-bezier(.2,.9,.3,1) infinite}.cel11 .up{animation:c11U 2.2s ease-out infinite}
+@keyframes c11S{0%{transform:rotate(140deg)}14%,84%{transform:rotate(0deg)}100%{transform:rotate(140deg)}}
+@keyframes c11U{0%,100%{transform:translateY(0)}16%,84%{transform:translateY(-2.5px)}}
+/* 12 beija o escudo e aponta pro céu */
+.cel12 .aR{transform:rotate(62deg)}
+.cel12 .aL{animation:c12L 1.7s ease-in-out infinite}.cel12 .head{animation:c12H 1.7s ease-in-out infinite}
+@keyframes c12L{0%,100%{transform:rotate(160deg)}50%{transform:rotate(173deg)}}
+@keyframes c12H{0%,28%,100%{transform:translate(0,0) rotate(0deg)}42%{transform:translate(2px,6px) rotate(6deg)}56%{transform:translate(0,0) rotate(0deg)}}
+
+/* ================= 3) acabamento visual ================= */
+/* painéis: vidro escuro com brilho no topo e filete dourado */
+.pnl{background:linear-gradient(165deg,var(--pnl1),var(--pnl2));border:1px solid var(--edge);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(255,255,255,.015),0 10px 28px rgba(0,0,0,.28)}
+.pnl::before{width:56px;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 12px rgba(255,190,40,.45)}
+.ph{color:#9fb0c6;letter-spacing:.1em}
+.note{color:#9aabbf}
+
+/* cabeçalho: título com filete e botão voltar mais firme */
+.bar h2{position:relative;padding-left:12px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.bar h2::before{content:'';position:absolute;left:0;top:12%;bottom:12%;width:4px;border-radius:2px;background:linear-gradient(180deg,var(--acc),var(--acc2));transform:skewX(-14deg)}
+.back{background:linear-gradient(180deg,#2b3b56,#121a28);border-color:var(--edge2);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 12px rgba(0,0,0,.35);transition:transform .12s,border-color .15s}
+.back:active{transform:scale(.94)}
+.logo{text-shadow:0 2px 0 rgba(0,0,0,.3)}
+
+/* botões */
+.btn{border-color:var(--edge2);background:linear-gradient(180deg,#2c3d59,#141e2f)}
+.btn.p{background:linear-gradient(180deg,#ffe87a 0%,#ffd23f 45%,#f2a900 100%);text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.btn.p .chev{opacity:.9}
+.btn:active{transform:scale(.965);filter:brightness(.95)}
+
+/* abas e seletores: selecionado claro com risco dourado */
+.seg,.htabs{background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.24));border-color:var(--edge)}
+.seg button,.htabs button{transition:background .15s,color .15s}
+.seg button.sel,.htabs button.sel,.onav button.sel{background:linear-gradient(180deg,#ffffff,#e3eaf3);color:#0b1220;box-shadow:0 2px 10px rgba(0,0,0,.35),inset 0 -2px 0 var(--acc)}
+.onav button{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border-color:var(--edge);transition:border-color .15s,transform .12s}
+.onav button:active{transform:scale(.98)}
+.onav button .ico{opacity:.9;color:var(--acc)}.onav button.sel .ico{color:#0b1220}
+
+/* setas de escolha */
+.spn,.fld{background:linear-gradient(180deg,rgba(0,0,0,.34),rgba(0,0,0,.22));border-color:var(--edge)}
+.spb{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.1);transition:background .12s,transform .1s}
+.spb:active{transform:scale(.92);background:var(--acc);color:#1d1600}
+
+/* listas */
+.lr{background:rgba(255,255,255,.035);transition:background .12s}
+.lr:nth-child(even){background:rgba(255,255,255,.055)}
+button.lr:hover{background:rgba(255,210,63,.1)}
+
+/* blocos grandes (menus) */
+.tile{border-color:var(--edge);background:linear-gradient(158deg,rgba(32,44,66,.95),rgba(8,12,20,.97));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 12px 28px rgba(0,0,0,.32)}
+.tile::before{height:4px;box-shadow:0 0 14px var(--c)}
+.tile:active{transform:scale(.985)}
+.tile .ic{filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.tile .ic:not(.xl){width:clamp(34px,min(10vh,11vw),76px)}
+/* arte central e grande nos blocos que ficavam vazios (carreira, modos) */
+.tile .ic.xl{width:clamp(70px,min(34vh,24vw),190px);right:50%;top:44%;transform:translate(50%,-62%);transition:transform .25s}
+.tile:hover .ic.xl,.tile:focus-visible .ic.xl{transform:translate(50%,-66%) scale(1.04)}
+.tile .ic.xl::after{content:'';position:absolute;inset:-18%;z-index:-1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 38%,transparent),transparent 68%)}
+.tile .ic.xl.lgs{display:flex;gap:8%;align-items:center;justify-content:center;width:clamp(110px,min(48vh,36vw),280px)}
+.tile .ic.xl.lgs img{width:46%}
+.tile .tt b{text-shadow:0 2px 0 rgba(0,0,0,.35)}
+
+/* avisos, mensagem e janelas */
+#toast{box-shadow:0 10px 30px rgba(0,0,0,.4);border:1px solid rgba(0,0,0,.06)}
+.modal{backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.modal .pnl{box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)}
+
+/* tela de carregamento */
+#ui.load{background:radial-gradient(70% 60% at 50% 38%,#18304f,#070c15 70%,#04070c)}
+.ldball{filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
+.ldbar{height:7px;background:rgba(255,255,255,.1);box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+.ldbar i{box-shadow:0 0 12px rgba(255,190,40,.7)}
+
+/* sorteio: botão continuar aparece depois da revelação */
+.drcont{animation:drIn .5s 1.4s both}
+@keyframes drIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ================= 4) transição entre telas ================= */
+#ui.scrin>.scr,#ui.scrin>.ld,#ui.scrin>.lhead,#ui.scrin>.lwrap{animation:scrIn .26s cubic-bezier(.2,.7,.3,1) both}
+@keyframes scrIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#ui.scrin .stage>.pnl,#ui.scrin .stage>.duo>.tile{animation:pnIn .32s cubic-bezier(.2,.7,.3,1) both}
+#ui.scrin .stage>:nth-child(2),#ui.scrin .duo>.tile:nth-child(2){animation-delay:.04s}
+#ui.scrin .stage>:nth-child(3),#ui.scrin .duo>.tile:nth-child(3){animation-delay:.08s}
+#ui.scrin .duo>.tile:nth-child(4){animation-delay:.12s}#ui.scrin .duo>.tile:nth-child(5){animation-delay:.16s}
+@keyframes pnIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){#ui.scrin *{animation:none!important}.fig *{animation:none!important}}
+
+/* janelas fora da interface (capitão etc.): nunca maiores que a tela */
+.capbox{max-height:calc(100dvh - 12px);overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)}
+@media (max-height:420px){
+ .capbox{padding:10px 14px;gap:5px}.caph b{font-size:19px}.caprow{gap:18px}
+ .capc.big .bust{width:72px!important;height:72px!important}.capc:not(.big) .bust{width:48px!important;height:48px!important}
+ .capbox .note{font-size:11.5px;text-align:center}.capbox .btn{min-height:40px}}
+
+/* editor: grade de comemorações */
+#ui .ebody .celd{flex:0 1 auto;min-height:2.6em;padding:2px 8px}
+.celgrid{flex:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:5px;margin-top:auto}
+.celgrid button{position:relative;min-height:34px;border-radius:9px;border:1px solid var(--edge);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));font:700 13px/1.1 Barlow,sans-serif;color:var(--ink2);padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .1s,border-color .15s}
+.celgrid button:active{transform:scale(.96)}
+.celgrid button.sel{background:linear-gradient(180deg,#ffe87a,#f2a900);color:#1d1600;border-color:transparent;box-shadow:0 4px 12px rgba(255,186,0,.25)}
+.celgrid button i{position:absolute;right:3px;top:2px;font:800 7.5px/1 Barlow,sans-serif;font-style:normal;letter-spacing:.04em;color:var(--acc)}
+.celgrid button.sel i{color:#5a3d00}
+@media (max-height:400px){.celgrid{gap:4px;grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.celgrid button{min-height:28px;font-size:11.5px}}

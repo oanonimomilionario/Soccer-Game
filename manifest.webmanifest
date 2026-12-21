@@ -1,18 +1,18 @@
 {
   "name": "SoccerGame",
   "short_name": "SoccerGame",
-  "description": "Jogo de futebol no navegador: ligas, Champions League, Copa do Mundo e carreiras.",
+  "description": "Futebol 11 contra 11 com carreira de jogador e técnico, ligas, Champions e Copa.",
   "lang": "pt-BR",
-  "start_url": "./",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "landscape",
-  "background_color": "#0b1220",
+  "background_color": "#070b12",
   "theme_color": "#0b1220",
   "categories": ["games", "sports"],
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
     {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }

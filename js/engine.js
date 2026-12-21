@@ -107,7 +107,7 @@ const SKIN=['#ffdbac','#f1c27d','#e0ac69','#c68642','#8d5524','#5c3a1e','#f7d7c4
 const EYES=['#3a2416','#5e3a1f','#7d6a3c','#4f7d45','#3f74ad','#7c8c99'];
 const HAIR=['#141414','#3a2414','#6b4a2b','#c9a15a','#a0522d','#cfcfcf','#efe3a0','#b2441c','#f6f2e8'];
 const BOOTS=['#141414','#f4f4f4','#d8b13a','#ff4fa3','#2f7dff','#ff7a1a','#b6ff3b'];
-const N_HS=30,N_BD=14,N_CEL=7;
+const N_HS=30,N_BD=14,N_CEL=12;
 const POS_SPD={GK:.9,CB:.97,LB:1.04,RB:1.04,DM:.98,CM:1,AM:1.01,LW:1.05,RW:1.05,ST:1.02};
 
 let S={diff:2,dur:5,sound:true,cam:'tv',autoReplay:true,btn:1,mini:true,lang:null};
@@ -643,12 +643,12 @@ function celebrate(dt){const C=M.cel;for(const p of M.players){p.manual=false;p.
   if(C.ph===0){const sp=RUN*1.5*s.spd;let vx=ex/dd*sp,vy=ey/dd*sp;
    if(T===1){const w=Math.sin(C.t*3.2)*.55,c=Math.cos(w),n=Math.sin(w);[vx,vy]=[vx*c-vy*n,vx*n+vy*c];s.pose=1;s.poseT+=dt}
    const k=Math.min(1,5*dt);s.vx+=(vx-s.vx)*k;s.vy+=(vy-s.vy)*k;
-   if(dd<(T===2?95:26)||C.t>2.1){C.ph=1;s.pose=T;s.poseT=0;C.a=Math.atan2(s.vy,s.vx)}}
+   if(dd<(T===2?95:26)||C.t>2.1){C.ph=1;s.pose=T>7?13+T:T;s.poseT=0;C.a=Math.atan2(s.vy,s.vx)}}
   else{s.poseT+=dt;
    if(T===1){C.a+=1.7*dt;s.vx=Math.cos(C.a)*72;s.vy=Math.sin(C.a)*72}
    else if(T===2){const f=Math.max(0,1-1.5*dt);s.vx*=f;s.vy*=f}
    else{const f=Math.max(0,1-7*dt);s.vx*=f;s.vy*=f}}
-  const sp=hyp(s.vx,s.vy);if(sp>6){s.fx=s.vx/sp;s.fy=s.vy/sp}if(T===7&&C.ph===1){s.fx=s.x<W/2?1:-1;s.fy=0}
+  const sp=hyp(s.vx,s.vy);if(sp>6){s.fx=s.vx/sp;s.fy=s.vy/sp}if((T===7||T>=9)&&C.ph===1){s.fx=s.x<W/2?1:-1;s.fy=0}
   s.x=clamp(s.x+s.vx*dt,-20,W+20);s.y=clamp(s.y+s.vy*dt,-20,H+20);s.ph+=(T===2&&C.ph===1?0:sp)*dt*.19}
  for(const p of M.players){if(p===s)continue;
   if(s&&p._mate){const late=C.ph===0?.35:0,r=13,tx=s.x+Math.cos(p._ma)*r,ty=s.y+Math.sin(p._ma)*r;p.tx=tx;p.ty=ty;p.want=C.t>late?1:0;p.sprint=hyp(p.x-tx,p.y-ty)>40;

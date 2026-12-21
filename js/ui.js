@@ -49,5 +49,9 @@ const TI={
  sim:'<path d="M8 12l22 20L8 52zM32 12l22 20-22 20z"/>',
  flag:'<path d="M10 4h5v56h-5z"/><path d="M17 8c10-5 18 5 28 0s12-3 12-3v26s-6 4-12 3c-10-1-18-8-28-2z"/>',
  swap:'<path d="M8 20h36l-8-9 5-4 15 15-15 15-5-4 8-9H8zM56 44H20l8 9-5 4L8 42l15-15 5 4-8 9h36z"/>',
+ cam:'<path d="M6 18h14l5-7h14l5 7h14v34H6z"/><circle cx="32" cy="34" r="11" fill="#0c1420"/><circle cx="32" cy="34" r="6"/>',
+ pad:'<path d="M16 18h32c8 0 12 6 13 14l2 12c1 7-7 11-12 6l-6-6H19l-6 6c-5 5-13 1-12-6l2-12c1-8 5-14 13-14z"/><path d="M16 28v10M11 33h10" stroke="#0c1420" stroke-width="4" stroke-linecap="round"/><circle cx="44" cy="29" r="3" fill="#0c1420"/><circle cx="50" cy="36" r="3" fill="#0c1420"/>',
+ sound:'<path d="M6 24h12l16-13v42L18 40H6z"/><path d="M42 22q6 10 0 20M49 15q12 17 0 34" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+ globe:'<circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="5"/><path d="M8 32h48M32 8q-14 24 0 48M32 8q14 24 0 48" fill="none" stroke="currentColor" stroke-width="4"/>',
  grid:'<path d="M8 8h14v14H8zM25 8h14v14H25zM42 8h14v14H42zM8 25h14v14H8zM25 25h14v14H25zM42 25h14v14H42zM8 42h14v14H8zM25 42h14v14H25zM42 42h14v14H42z"/>'};
 function ico(k,cls=''){return`<svg class="ico ${cls}" viewBox="0 0 64 64" aria-hidden="true" fill="currentColor">${TI[k]||''}</svg>`}
