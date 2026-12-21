@@ -71,7 +71,7 @@ function drawMan(p,kit,sx,sy,k,dirO){
  const u=k,pose=p.pose|0,pt=p.poseT||0,spd=hyp(p.vx,p.vy),run=Math.min(1,spd/70),spr=clamp((spd-60)/32,0,1);
  let dir=dirO!=null?dirO:(p.fx>=0?1:-1);
  const ref=p.role===9,gk=p.role===0,K=ref?REF_KIT:kit;const view=p._view||'s';
- const shirt=gk?kit.gk:K.c1,trim=gk?'#222':K.c2,shorts=gk?'#222':(K.sh||(K.c2==='#ffffff'||K.c2==='#f4f4f4'?'#f2f2f2':K.c2));
+ const shirt=p.bib?'#c6f432':gk?kit.gk:K.c1,trim=gk?'#222':K.c2,shorts=gk?'#222':(K.sh||(K.c2==='#ffffff'||K.c2==='#f4f4f4'?'#f2f2f2':K.c2));
  const skin=SKIN[p.skin]||SKIN[1],sock=gk?'#eeeeee':(K.so||K.c1),boot=ref?'#111':BOOTS[p.bc|0]||BOOTS[0],sleeve=!gk&&K.pat==='sleeves'?K.c2:shirt;
  let jy=0,low=0,ox=0;
  if(pose===3&&pt<.6){jy=Math.sin(pt/.6*Math.PI)*8*u;if(Math.cos(pt*24)<0)dir=-dir}
@@ -106,6 +106,7 @@ function drawMan(p,kit,sx,sy,k,dirO){
   ctx.strokeStyle=skin;ctx.lineWidth=1.45*u;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(ex,ey);ctx.lineTo(bx,by);ctx.stroke();
   ctx.strokeStyle=ref?'#151515':sleeve;ctx.lineWidth=1.7*u;ctx.beginPath();ctx.moveTo(ax,ay);
   if(p.sl||gk){ctx.lineTo(ex,ey);ctx.lineTo(bx-(bx-ex)*.14,by-(by-ey)*.14)}else ctx.lineTo(ax+(ex-ax)*.62,ay+(ey-ay)*.62);ctx.stroke();
+  if(p.cap&&s===-1){ctx.strokeStyle='#ffd23f';ctx.lineWidth=2.15*u;ctx.beginPath();ctx.moveTo(ax+(ex-ax)*.3,ay+(ey-ay)*.3);ctx.lineTo(ax+(ex-ax)*.55,ay+(ey-ay)*.55);ctx.stroke()}// braçadeira de capitão
   if(pose===13&&s===dir&&p.card){ctx.fillStyle=p.card==='y'?'#ffd400':'#e0242b';ctx.fillRect(bx-1*u,by-2.6*u,2*u,2.8*u)}
   if(pose===10&&s===1){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-24*u+low,1.7*u,0,7);ctx.fill();ctx.strokeStyle='#333';ctx.lineWidth=.3*u;ctx.stroke()}}};
  if(view==='f'&&!ref)drawHeadImg(p,0,-17.8*u+low,2.05*u,'f','b');
