@@ -78,7 +78,7 @@ function bdoRun(L){const w=L.w,y=+hubToday(L).slice(0,4);let top;
  if(wn.id==='me'&&typeof pc!=='undefined'&&pc){pc.trophies=pc.trophies||[];pc.trophies.push({k:'bdo',y})}return res}
 // cerimônia: o calendário para no dia e a animação começa sozinha
 {const _he=hubEvents;hubEvents=function(C){const out=_he(C);try{const L=C.L,w=L.w,y=+hubToday(L).slice(0,4),d=BDO_DATE(y);if(L.mode==='liga'&&w.bdoDone!==y&&d>hubToday(L)&&!L.done)out.push({d,k:'bdo'});out.sort((a,b)=>a.d<b.d?-1:1)}catch(e){}return out}}
-{const _r=renderHub;renderHub=function(...a){const r=_r(...a);try{const C=hctx();if(C&&C.L&&C.L.mode==='liga'&&!ADV&&!$('bdo')){const L=C.L,y=+hubToday(L).slice(0,4);
+{const _r=renderHub;renderHub=function(...a){const r=_r(...a);try{const C=hctx();if(C&&C.L&&C.L.mode==='liga'&&!ADV&&!ARR.on&&!$('bdo')){const L=C.L,y=+hubToday(L).slice(0,4);
   if(L.w.bdoDone!==y&&hubToday(L)>=BDO_DATE(y)){const res=bdoRun(L);persist();bdoShow(L.w,res)}}}catch(e){console.error(e)}return r}}
 
 /* ---------- animação: vencedor de terno levantando a Bola de Ouro, cartinha no canto, depois o top 5 ---------- */

@@ -152,7 +152,7 @@ ACT.hadv=()=>{if(!HB.sel)return;const iso=HB.sel;HB.sel=null;let C=hctx();const 
 /* ================= CHEGADA AO CLUBE ================= */
 // 3 cerimônias, pelo overall: até 75 (escritório), 76 a 85 (coletiva de imprensa), 86+ (estádio lotado à noite)
 const _renderHubX=renderHub;
-renderHub=function(keep){if(HB.k==='pc'&&pc&&pc.arrive!=null&&!ARR.on){const c=pc.arrive;pc.arrive=null;persist();arrival(c,()=>_renderHubX(keep));return}return _renderHubX(keep)};
+renderHub=function(keep){if(HB.k==='pc'&&pc&&pc.arrive!=null&&!ARR.on){const c=pc.arrive;pc.arrive=null;persist();arrival(c,()=>renderHub(keep));return}return _renderHubX(keep)};
 const _pcMoveNowX=pcMoveNow;
 pcMoveNow=function(L){const c=pc.move&&pc.move.c;_pcMoveNowX(L);if(c!=null)pc.arrive=c};
 const ARR={on:false};

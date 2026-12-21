@@ -16,7 +16,7 @@ function capRefresh(){if(!M||M.demo)return;const C=capCtx();
 {const _st=step;step=function(dt){if(M&&M.state==='celeb'){titleCelebStep(dt);return}_st(dt);if(M&&!M.demo&&M.stepN%30===0)try{capRefresh()}catch(e){}}}
 
 // anúncio do capitão nos primeiros dias da temporada (só para o seu clube)
-{const _r=renderHub;renderHub=function(...a){const r=_r(...a);try{const C=capCtx();if(C&&!ADV&&!$('bdo')&&!$('capov')&&C.L.capShown!==C.L.season&&hubToday(C.L)<=isoAdd(C.L.dates[0],10)){C.L.capShown=C.L.season;const c=capOf(C.w,C.club,C.L.season);
+{const _r=renderHub;renderHub=function(...a){const r=_r(...a);try{const C=capCtx();if(C&&!ADV&&!ARR.on&&!$('arr').innerHTML&&!$('bdo')&&!$('capov')&&C.L.capShown!==C.L.season&&hubToday(C.L)<=isoAdd(C.L.dates[0],10)){C.L.capShown=C.L.season;const c=capOf(C.w,C.club,C.L.season);
   if(c.c1!=null){addNews(C.L,'nCap',esc(pname(C.w,c.c1)),c.c2!=null?esc(pname(C.w,c.c2)):'-');persist();capShow(C,c)}}}catch(e){console.error(e)}return r}}
 function capShow(C,c){const w=C.w,T=TEAMS[C.club],kit={c1:T.c1,c2:T.c2,s:T.s,logo:T.logo,kit:T.kit},ov=document.createElement('div');ov.id='capov';ov.className='capov';
  const one=(id,lbl,big)=>`<div class="capc ${big?'big':''}"><span class="capb">${bustSVG(plook(w,id),kit,big?96:60)}<i class="cband">C</i></span><small>${lbl}</small><b>${esc(pname(w,id))}</b><em>${Math.floor(w.pl[id].o)} · ${posS(pbase(w,id).pos)}</em></div>`;
