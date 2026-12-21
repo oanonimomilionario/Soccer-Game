@@ -29,7 +29,7 @@ function wcCards(C,w,i,xi){const nums=C.num[TEAMS[i].s]||{};return xi.map(id=>{c
 const hostBonus=(C,i)=>(WC_HOSTS[C.year]||[]).includes(TEAMS[i].s)?.8:0;
 // partida simulada com gols, assistências e cartões
 function wcSim(C,w,a,b,knock){const xa=wcXI(C,w,a),xb=wcXI(C,w,b),ra=xiStr(w,xa)+hostBonus(C,a),rb=xiStr(w,xb)+hostBonus(C,b);
- let ga=pois(1.25*Math.pow(ra/rb,5.5)),gb=pois(1.25*Math.pow(rb/ra,5.5));const ev=[];
+ let[ga,gb]=simGoals(ra,rb,false);const ev=[];
  const add=(tm,n,xi,m0,m1)=>{for(let k=0;k<n;k++){const sc=wpick(w,xi,WG);ev.push({t:tm,p:sc,as:rnd()<.72?wpick(w,xi,WA,sc):null,m:m0+((rnd()*(m1-m0))|0)})}};
  add(0,ga,xa,1,91);add(1,gb,xb,1,91);let pa=null,pb=null;
  if(knock&&ga===gb){const ea=pois(.3*Math.pow(ra/rb,4)),eb=pois(.3*Math.pow(rb/ra,4));add(0,ea,xa,91,121);add(1,eb,xb,91,121);ga+=ea;gb+=eb;

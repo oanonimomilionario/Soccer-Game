@@ -69,10 +69,10 @@ svg{display:block}
 .ov input[type=range]{flex:1;accent-color:var(--acc);height:30px}
 .ov .tm{font:800 18px 'Barlow Condensed',sans-serif;color:var(--acc);min-width:36px}
 </style>
-<div id="hud"><span id="k0"></span><span id="n0">ARS</span><span class="sc" id="sc">0 – 0</span><span id="n1">CHE</span><span id="k1"></span><span class="ck" id="ck">0'</span><span class="pe" id="pe"></span></div><div id="pre" hidden></div><div id="swipe" hidden></div><div id="uclv" hidden><video id="uclvid" src="assets/ucl-intro.mp4" playsinline preload="auto"></video><div class="uskip"></div></div><div id="rtg" hidden><b id="rtv">6.0</b><div id="rtf"></div></div>
+<div id="hud"><span id="k0"></span><span id="n0">ARS</span><span class="sc" id="sc">0 – 0</span><span id="n1">CHE</span><span id="k1"></span><span class="ck" id="ck">0'</span><span class="pe" id="pe"></span></div><div id="pre" hidden></div><div id="swipe" hidden></div><div id="bnch" hidden></div><div id="arr" hidden></div><div id="uclv" hidden><video id="uclvid" src="assets/ucl-intro.mp4" playsinline preload="auto"></video><div class="uskip"></div></div><div id="rtg" hidden><b id="rtv">6.0</b><div id="rtf"></div></div>
 <span id="rpl" hidden></span>
 <button class="hb" id="cb" aria-label="Câmera"><svg viewBox="0 0 64 64"><path d="M6 18h14l5-7h14l5 7h14v34H6z" fill="currentColor"/><circle cx="32" cy="34" r="11" fill="#0c1420"/><circle cx="32" cy="34" r="6" fill="currentColor"/></svg></button>
-<button class="hb" id="pz" aria-label="Pausa">II</button>
+<button class="hb" id="pz" aria-label="Pausa">II</button><button class="hb" id="spd" data-act="spd" hidden>1×</button>
 <button id="skip" data-act="skip" hidden>Skip ›</button>
 <div id="msg"></div><div id="toast"></div><div id="flash"></div>
 <div id="touch">
@@ -142,7 +142,7 @@ svg{display:block}
 <script src="js/avatar.js"></script>
 <script src="js/screens.js"></script>
 <script src="js/career.js"></script><script src="js/ucl_ui.js"></script><script src="js/wc_ui.js"></script>
-<script src="js/engine2.js"></script><script src="js/render2.js"></script><script src="js/i18n5.js"></script><script src="js/native.js"></script><script src="js/main.js"></script>
+<script src="js/engine2.js"></script><script src="js/render2.js"></script><script src="js/i18n5.js"></script><script src="js/extras.js"></script><script src="js/music.js"></script><script src="js/native.js"></script><script src="js/main.js"></script>
 <script>addEventListener('resize',resize)</script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&!window.SGNative)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script>
 </body>

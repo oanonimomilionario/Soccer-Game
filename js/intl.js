@@ -46,7 +46,7 @@ function natXI(L,code,force){const w=L.w,ids=(L.intl.sq[code]&&L.intl.sq[code].l
 function natCards(L,code,xi){const nums=L.intl.num[code]||{};return xi.map(id=>{const c=pcard(L.w,id);if(nums[id]!=null)c.num=nums[id];return c})}
 // partida internacional simulada (sem mexer nas estatísticas do clube; a forma conta)
 function simNat(L,ev,userRt){const w=L.w,ca=TEAMS[ev.a].s,cb=TEAMS[ev.b].s,xa=natXI(L,ca,'me'),xb=natXI(L,cb,'me');
- const ra=xiStr(w,xa)+.8,rb=xiStr(w,xb),ga=pois(1.3*Math.pow(ra/rb,5)),gb=pois(1.2*Math.pow(rb/ra,5));
+ const ra=xiStr(w,xa),rb=xiStr(w,xb),[ga,gb]=simGoals(ra,rb,true);
  const evs=[];for(const[tm,n,xi]of[[0,ga,xa],[1,gb,xb]])for(let k=0;k<n;k++){const sc=wpick(w,xi,WG);evs.push({t:tm,p:sc,as:rnd()<.75?wpick(w,xi,WA,sc):null,m:1+((rnd()*90)|0)})}
  evs.sort((x,y)=>x.m-y.m);ev.res={ga,gb,ev:evs};natForm(L,ev,[xa,xb],userRt);return ev.res}
 function natForm(L,ev,xis,rt){const w=L.w,r=ev.res;r.rt={};

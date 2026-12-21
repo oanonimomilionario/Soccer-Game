@@ -42,6 +42,8 @@ function pickXI(w,club,formKey,opt={}){
   for(const id of src){if(used.has(id)||(cmp&&typeof isBan==='function'&&isBan(w,cmp,id)))continue;const d=w.pl[id],pen=fitPen(pbase(w,id).pos,slots[i]);if(pen>=99)continue;const sc=d.o+(d.f-6.6)*1.5-pen;if(sc>bs){bs=sc;best=id}}
   if(best!=null){xi[i]=best;used.add(best)}}
  return xi}
+// gols esperados: diferença de força vira multiplicador (10 pontos de overall ≈ 2,3× mais gols), casa vale ~+20%, e cada time tem o seu dia
+function simGoals(ra,rb,home){const dr=clamp((ra-rb)+gauss()*2.2,-18,18),k=.042,h=home?.19:0;return[pois(1.28*Math.exp(k*dr+h)),pois(1.12*Math.exp(-k*dr))]}
 function xiStr(w,xi){let s=0,n=0;for(const id of xi)if(id!=null){const d=w.pl[id];s+=d.o+(d.f-6.6)*.8;n++}return n?s/n:70}
 function clubStr(w,club){return xiStr(w,pickXI(w,club,clubForm(club)))}
 
@@ -58,8 +60,8 @@ function wpick(w,xi,tab,excl){let tot=0;const ws=xi.map(id=>{if(id==null||id===e
 function simDetailed(w,a,b,opt={}){const pc0=w._comp;if(opt.sk==='cs')w._comp='cl';try{return simDetailed_(w,a,b,opt)}finally{w._comp=pc0}}
 function simDetailed_(w,a,b,opt={}){
  const xa=opt.xiA||pickXI(w,a,opt.formA||clubForm(a),opt.optA||{}),xb=opt.xiB||pickXI(w,b,opt.formB||clubForm(b),opt.optB||{});
- const ra=xiStr(w,xa)+(opt.neutral?0:1.2)+(opt.modA||0),rb=xiStr(w,xb)+(opt.modB||0);
- const ga=pois(1.42*Math.pow(ra/rb,5.2)),gb=pois(1.3*Math.pow(rb/ra,5.2));
+ const ra=xiStr(w,xa)+(opt.modA||0),rb=xiStr(w,xb)+(opt.modB||0);
+ const[ga,gb]=simGoals(ra,rb,!opt.neutral);
  const ev=[];for(const[t,n,xi]of[[0,ga,xa],[1,gb,xb]])for(let k=0;k<n;k++){const sc=wpick(w,xi,WG);ev.push({t,p:sc,as:rnd()<.78?wpick(w,xi,WA,sc):null,m:1+((rnd()*90)|0)})}
  ev.sort((x,y)=>x.m-y.m);
  const r={a,b,ga,gb,pa:null,pb:null,ev};

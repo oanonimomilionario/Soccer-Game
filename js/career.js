@@ -319,8 +319,8 @@ function simSubApp(w,res,home){const d=w.pl.me,em=60+((rnd()*11)|0),side=home?0:
 function subSlot(w,xi,form){const F=FORMS[form]||FORMS['4-4-2'],pos=pbase(w,'me').pos;let bi=10,bs=1e9;
  F.forEach((f,i)=>{if(!i||xi[i]==null)return;const s=fitPen(pos,slotPos(f))*10+w.pl[xi[i]].o*.1;if(s<bs){bs=s;bi=i}});return bi}
 // placar até a substituição, com a força dos dois times
-function preGoals(w,home,xu,xo,em){const ru=xiStr(w,xu)+(home?1.2:0),ro=xiStr(w,xo)+(home?0:1.2),k=em/90;
- const gu=pois((home?1.42:1.3)*Math.pow(ru/ro,5.2)*k),go=pois((home?1.3:1.42)*Math.pow(ro/ru,5.2)*k),goals=[];
+function preGoals(w,home,xu,xo,em){const ru=xiStr(w,xu),ro=xiStr(w,xo),k=em/90;
+ const[g1_,g2_]=home?simGoals(ru,ro,true):simGoals(ro,ru,true).reverse();let gu=0,go=0;for(let i=0;i<g1_;i++)if(rnd()<k)gu++;for(let i=0;i<g2_;i++)if(rnd()<k)go++;const goals=[];
  for(const[tm,n,xi]of[[0,gu,xu],[1,go,xo]])for(let i=0;i<n;i++){const sc=wpick(w,xi,WG),as=rnd()<.78?wpick(w,xi,WA,sc):null;goals.push({t:tm,m:1+((rnd()*(em-1))|0),pid:sc,nm:pname(w,sc),apid:as,anm:as!=null?pname(w,as):''})}
  goals.sort((a,b)=>a.m-b.m);return{min:em,score:[gu,go],goals}}
 function makeOffers(w,avg){const mine=clubStr(w,pcClub()),v=pvalue(w,'me');
@@ -407,7 +407,7 @@ ACT.pcClub=v=>{PCF.club=+v;pcClubScreen()};
 ACT.pcLg=v=>{PCF.lg=v;PGS.clubs=0;pcClubScreen()};
 ACT.pcStart=()=>{const name=((PCF.name||'').trim()||t('pNamePh')).slice(0,18),L=newLeague(PCF.club),w=L.w,age=ageAt(PCF.dd,PCF.mm,PCF.yy,L.dates[0]);
  w.pl.me={c:PCF.club,o:startOvr(age),a:age,n:0,f:6.5,s:[0,0,0,0,0,0],l:[],b:{n:name,pos:PCF.pos,nat:PCF.nat,...pcLook(),dob:[PCF.yy,PCF.mm,PCF.dd]}};w.pl.me.n=rookieNum(w,PCF.club);w.mk.lock=[];
- pc={name,lg:L,hist:[],offers:null,titles:0,heroics:0,car:{ap:0,g:0,a:0},last:null,nat:natInit()};pc.cc=ccInit(w,PCF.club);addNews(L,'nSigned',esc(name),tn(PCF.club),w.pl.me.n);persist();HB.k='';RER=null;openHub('pc','home')};
+ pc={name,lg:L,hist:[],offers:null,titles:0,heroics:0,car:{ap:0,g:0,a:0},last:null,nat:natInit()};pc.cc=ccInit(w,PCF.club);pc.arrive=PCF.club;addNews(L,'nSigned',esc(name),tn(PCF.club),w.pl.me.n);persist();HB.k='';RER=null;openHub('pc','home')};
 const natInit=()=>({caps:0,g:0,a:0,rs:0,called:-1,num:null,pick:null,calls:0});
 ACT.pcEdit=()=>{const b=pc.lg.w.pl.me.b,l=plook(pc.lg.w,'me');Object.assign(PCF,PCF0(),{name:pc.name,pos:b.pos,nat:b.nat||'BRA',...l,club:pcClub(),mode:'edit',tab:'look'});if(b.dob){PCF.yy=b.dob[0];PCF.mm=b.dob[1];PCF.dd=b.dob[2]}pcEditor()};
 ACT.pcSave=()=>{pcKeep();const b=pc.lg.w.pl.me.b,name=((PCF.name||'').trim()||pc.name).slice(0,18);Object.assign(b,pcLook(),{n:name,nat:PCF.nat});pc.name=name;persist();toast(t('saved'));RER=null;openHub('pc','me')};
@@ -427,11 +427,11 @@ ACT.rpClub=v=>{RP.club=cyc(CLUBS,RP.club,+v);RP.id=null;PGS.rp=0;pcRealScreen()}
 ACT.rpPick=v=>{RP.id=+v;pcRealScreen()};
 ACT.rpStart=()=>{const club=RP.club,L=newLeague(club),w=L.w,id=RP.id,src=w.pl[id],b=PDB[id],l=plook(w,id);
  w.pl.me={c:club,o:src.o,a:src.a,n:src.n,f:src.f,s:[0,0,0,0,0,0],l:[],b:{n:b.n,pos:b.pos,nat:b.nat||null,...l,real:id}};src.c=-1;w.mk.lock=[];
- pc={name:b.n,lg:L,hist:[],offers:null,titles:0,heroics:0,car:{ap:0,g:0,a:0},last:null,real:id,nat:natInit()};pc.cc=ccInit(w,club);addNews(L,'nRealStart',esc(b.n),tn(club));persist();HB.k='';RER=null;openHub('pc','home')};
+ pc={name:b.n,lg:L,hist:[],offers:null,titles:0,heroics:0,car:{ap:0,g:0,a:0},last:null,real:id,nat:natInit()};pc.cc=ccInit(w,club);pc.arrive=club;addNews(L,'nRealStart',esc(b.n),tn(club));persist();HB.k='';RER=null;openHub('pc','home')};
 
 ACT.pcOffer=v=>{const o=pc.offers&&pc.offers[+v];if(!o)return;const L=pc.lg,w=L.w,d=w.pl.me,x=curDate(L);
  if(!L.done&&!winAt(L.season,x)){const nx=winNext(L.season,x);pc.move={c:o.c,from:d.c,fee:o.fee,eff:nx.s};pc.offers=null;addNews(L,'nAgreedMe',esc(pc.name),tn(o.c),fmtD(nx.s,{day:'numeric',month:'long'}));persist();toast(t('moveLater',fmtD(nx.s,{day:'numeric',month:'long'})));renderHub(true);return}
- d.c=o.c;pc.lg.team=o.c;if(!L.done)switchLeague(L,lgOf(o.c));const tk=takenNums(w,o.c,'me');if(tk[d.n]||!numOk(d.n).ok)d.n=rookieNum(w,o.c);pc.cc=clamp(ccInit(w,o.c)+5,0,100);
+ d.c=o.c;pc.lg.team=o.c;if(!L.done)switchLeague(L,lgOf(o.c));const tk=takenNums(w,o.c,'me');if(tk[d.n]||!numOk(d.n).ok)d.n=rookieNum(w,o.c);pc.cc=clamp(ccInit(w,o.c)+5,0,100);pc.arrive=o.c;
  addNews(pc.lg,'nTransfer',esc(pc.name),tn(o.c),money(o.fee));pc.offers=null;if(pc.lg.done)pcNextSeason();else{persist();openHub('pc','home')}};
 ACT.pcDecline=()=>{pc.offers=[];persist();renderHub(true)};
 ACT.pcQuit=()=>confirmBox(t('endCareerQ'),()=>{pc=null;persist();ACT.career()});

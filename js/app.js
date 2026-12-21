@@ -254,7 +254,7 @@ function frame(now){
  readInput();
  if(RV){if(RV.playing){RV.fi+=dt*30*RV.speed;if(RV.fi>=RV.clip.n-1){RV.fi=RV.clip.n-1;RV.playing=false;rvUI()}}
   const sc=clipScene(RV.clip,RV.fi,RV.proxy);RV.proxy=sc;drawScene(sc,RV.cam,true);badge();$('rvs').value=RV.fi|0;$('rvt').textContent=Math.floor(sc.min)+"'";hudUpdate(dt);return}
- if(M&&!M.paused&&!PH){acc+=dt;let n=0;while(acc>=1/60&&n<6){step(1/60);acc-=1/60;n++}if(n>=6)acc=0}
+ if(M&&!M.paused&&!PH&&!M.ff){const sp=M.speed||1;acc+=dt*sp;let n=0;while(acc>=1/60&&n<6*sp){step(1/60);acc-=1/60;n++}if(n>=6*sp)acc=0}
  if(M){
   if(M.view==='pens')drawPens();
   else if(M.replay){const R=M.replay,sc=clipScene(R.clip,R.t*.7*30,R.proxy);R.proxy=sc;sc.snap=R.first;R.first=false;drawScene(sc,S.cam,true);badge()}
