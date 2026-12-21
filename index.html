@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1220">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SoccerGame">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<title>SoccerGame</title>
+<meta name="claude:search" content="SoccerGame é um jogo de futebol 11 contra 11 no navegador com câmera de transmissão vista da arquibancada, Premier League 26/27 com escudos dos clubes, Copa de Seleções com prorrogação e pênaltis, carreira de jogador e de técnico. Tem tela de carregamento, escolha de idioma em seis línguas deslizando entre cartões ilustrados, menu em blocos no estilo dos jogos de futebol de console, opções de câmera e galeria com fotos e replays tirados na pausa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--acc:#ffd23f;--bg:#070b12;--mut:#a9b6c8;--ink:#fff;--glass:rgba(14,22,34,.82);--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input{user-select:text;-webkit-user-select:text}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+svg{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="sa" style="position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)"></div>
+
+<style>
+#hud{position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:none;align-items:center;gap:7px;background:linear-gradient(180deg,rgba(14,22,34,.92),rgba(6,10,16,.92));border:1px solid var(--line);border-radius:10px;padding:4px 12px;font:700 19px 'Barlow Condensed',sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#hud i{width:12px;height:12px;border-radius:3px;display:inline-block}
+#hud img{width:22px;height:22px;object-fit:contain;background:#f4f4f0;border-radius:5px;padding:1px;display:block}
+#hud .sc{background:#fff;color:#0b1220;border-radius:6px;padding:0 8px;font-size:21px}
+#hud .ck{color:var(--acc);margin-left:4px}#hud .pe{font-size:15px;opacity:.7}
+@media(max-width:560px){#hud{left:max(10px,env(safe-area-inset-left));transform:none;font-size:17px;gap:5px;padding:3px 8px}#hud .pe{display:none}#hud .sc{font-size:18px}}
+.hb{position:fixed;top:max(8px,env(safe-area-inset-top));width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:rgba(10,16,26,.8);display:none;place-items:center;font:800 16px Barlow,sans-serif;padding:0}
+#pz{right:max(10px,env(safe-area-inset-right))}#cb{right:calc(max(10px,env(safe-area-inset-right)) + 54px)}
+.hb svg{width:24px;height:24px;color:#fff}
+#skip{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));border:0;border-radius:24px;background:rgba(255,255,255,.9);color:#0b1220;font:800 16px Barlow,sans-serif;padding:10px 18px;z-index:5}
+#msg{position:fixed;left:0;right:0;top:30%;text-align:center;font:italic 800 clamp(48px,11vw,112px)/1 'Barlow Condensed',Impact,sans-serif;text-shadow:0 4px 0 rgba(0,0,0,.35);pointer-events:none;opacity:0;transform:scale(.85);transition:opacity .2s,transform .2s;z-index:4}
+#msg.on{opacity:1;transform:scale(1)}#msg.sm{font-size:clamp(28px,6vw,46px)}
+#toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#fff;color:#0b1220;font:700 15px Barlow,sans-serif;padding:10px 18px;border-radius:24px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:19}#flash.go{animation:fl .45s}
+@keyframes fl{0%{opacity:.9}100%{opacity:0}}
+#touch{position:fixed;inset:0;pointer-events:none;display:none;--bs:1}
+#pad{position:absolute;left:0;bottom:0;width:48%;height:68%;pointer-events:auto}
+#base{position:absolute;width:124px;height:124px;margin:-62px 0 0 -62px;border-radius:50%;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.28)}
+#knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(255,255,255,.5)}
+.tb{position:absolute;pointer-events:auto;border-radius:50%;background:rgba(10,16,26,.45);border:2px solid rgba(255,255,255,.45);font:800 15px/1 'Barlow Condensed',sans-serif;width:calc(66px*var(--bs));height:calc(66px*var(--bs));padding:0;backdrop-filter:blur(3px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-transform:uppercase}
+.tb small{font:700 10px Barlow,sans-serif;text-transform:none;opacity:.85}
+.tb.on{background:rgba(255,210,63,.75);color:#14210f}
+#bS{width:calc(94px*var(--bs));height:calc(94px*var(--bs));right:calc(16px + env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom));background:rgba(255,210,63,.4);border-color:rgba(255,226,122,.85);font-size:19px}
+#bB{right:calc(16px + 113px*var(--bs) + env(safe-area-inset-right));bottom:calc(22px + 14px*var(--bs) + env(safe-area-inset-bottom))}
+#bA{width:calc(72px*var(--bs));height:calc(72px*var(--bs));right:calc(16px + 81px*var(--bs) + env(safe-area-inset-right));bottom:calc(22px + 81px*var(--bs) + env(safe-area-inset-bottom));font-size:16px}
+#bC{right:calc(16px + 14px*var(--bs) + env(safe-area-inset-right));bottom:calc(22px + 113px*var(--bs) + env(safe-area-inset-bottom))}
+#touch.pk #bB,#touch.pk #bC,#touch.pk #bS,#touch.pro #bC{display:none}
+#touch.pk #bA{width:calc(94px*var(--bs));height:calc(94px*var(--bs));right:calc(16px + env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom));background:rgba(255,210,63,.4);font-size:19px}
+.ov{position:fixed;left:0;right:0;bottom:0;padding:12px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:linear-gradient(0deg,rgba(5,8,14,.94),rgba(5,8,14,.75) 70%,rgba(5,8,14,0));display:flex;flex-direction:column;gap:8px;z-index:6}
+.ov[hidden],#skip[hidden]{display:none}
+.ov .r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ov .ib{min-width:48px;height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.1);font:800 15px Barlow,sans-serif;padding:0 12px}
+.ov .ib.p{background:var(--acc);color:#14210f;border:0}
+.ov input[type=range]{flex:1;accent-color:var(--acc);height:30px}
+.ov .tm{font:800 18px 'Barlow Condensed',sans-serif;color:var(--acc);min-width:36px}
+</style>
+<div id="hud"><span id="k0"></span><span id="n0">ARS</span><span class="sc" id="sc">0 – 0</span><span id="n1">CHE</span><span id="k1"></span><span class="ck" id="ck">0'</span><span class="pe" id="pe"></span></div><div id="pre" hidden></div><div id="swipe" hidden></div><div id="uclv" hidden><video id="uclvid" src="assets/ucl-intro.mp4" playsinline preload="auto"></video><div class="uskip"></div></div><div id="rtg" hidden><b id="rtv">6.0</b><div id="rtf"></div></div>
+<span id="rpl" hidden></span>
+<button class="hb" id="cb" aria-label="Câmera"><svg viewBox="0 0 64 64"><path d="M6 18h14l5-7h14l5 7h14v34H6z" fill="currentColor"/><circle cx="32" cy="34" r="11" fill="#0c1420"/><circle cx="32" cy="34" r="6" fill="currentColor"/></svg></button>
+<button class="hb" id="pz" aria-label="Pausa">II</button>
+<button id="skip" data-act="skip" hidden>Skip ›</button>
+<div id="msg"></div><div id="toast"></div><div id="flash"></div>
+<div id="touch">
+  <div id="pad"><div id="base"><div id="knob"></div></div></div>
+  <button class="tb" id="bS" data-b="sprint">Correr</button>
+  <button class="tb" id="bC" data-b="c">Lançar</button>
+  <button class="tb" id="bB" data-b="b">Passe</button>
+  <button class="tb" id="bA" data-b="a">Chute</button>
+</div>
+<div class="ov" id="ph" hidden><div class="r" id="phc"></div><div class="r"><button class="ib" data-act="phBack">‹</button><button class="ib p" data-act="shot" style="flex:1">📸</button></div></div>
+<div class="ov" id="rv" hidden>
+  <div class="r"><button class="ib p" id="rvp" data-act="rvPlay">❚❚</button><input type="range" id="rvs" min="0" max="100" value="0" aria-label="Replay"><span class="tm" id="rvt">0'</span></div>
+  <div class="r"><span class="r" id="rvsp"><button class="ib" data-act="rvSpeed" data-v="0.25">¼×</button><button class="ib" data-act="rvSpeed" data-v="0.5">½×</button><button class="ib" data-act="rvSpeed" data-v="1">1×</button></span><span class="r" id="rvc"></span></div>
+  <div class="r"><button class="ib" data-act="rvClose">‹</button><button class="ib" data-act="rvShot">📸</button><button class="ib" id="rvsave" data-act="rvSave">💾</button></div>
+</div>
+
+<link rel="stylesheet" href="css/ui.css">
+
+<style>
+#ui.load{background:radial-gradient(80% 70% at 50% 40%,#13233a,#05080e);display:grid;place-items:center}
+.ld{text-align:center;width:min(420px,86vw)}
+.ldlogo .logo{font-size:clamp(46px,11vw,72px)}.ldlogo .logo svg{width:1em;height:1em}
+.ldball{width:46px;height:46px;margin:26px auto 18px;animation:bounce .7s cubic-bezier(.3,0,.7,1) infinite alternate}
+.ldball svg{width:100%;height:100%;animation:spin 1.4s linear infinite}
+@keyframes bounce{to{transform:translateY(-18px)}}@keyframes spin{to{transform:rotate(360deg)}}
+.ldbar{height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}.ldbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd23f,#ff8a3c);border-radius:3px}
+.ldt{color:var(--mut);font-size:15px;min-height:3em;margin-top:14px}
+#ui.lang{display:flex;flex-direction:column;background:radial-gradient(90% 80% at 50% 30%,rgba(19,35,58,.9),rgba(5,8,14,.97));padding-left:0;padding-right:0;overflow:hidden}
+.lhead{text-align:center;padding:0 16px}.lhead h2{font:800 clamp(28px,5vw,40px)/1.1 'Barlow Condensed',sans-serif;margin:10px 0 6px}
+.lwrap{position:relative;flex:1;display:flex;align-items:center;min-height:0}
+.lsc{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 50%;width:100%;align-items:center;height:100%;touch-action:pan-x}
+.lsc::-webkit-scrollbar{display:none}
+.lcard{flex:0 0 auto;height:min(calc(100% - 20px),46vw,340px);scroll-snap-align:center;position:relative;border-radius:20px;overflow:hidden;border:2px solid var(--line);padding:0;aspect-ratio:400/260;background:#000;transition:transform .25s,opacity .25s,border-color .25s;opacity:.55;transform:scale(.9)}
+.lcard.on{opacity:1;transform:scale(1);border-color:var(--acc);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.lcard .scene{position:absolute;inset:0;width:100%;height:100%}
+.lflag{position:absolute;left:16px;top:16px;width:64px;height:45px;border-radius:6px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.4)}.lflag svg{width:100%;height:100%}
+.ltx{position:absolute;left:0;right:0;bottom:0;padding:30px 18px 14px;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);text-align:left}
+.ltx b{display:block;font:800 clamp(28px,4.6vw,42px)/1 'Barlow Condensed',sans-serif}.ltx small{color:#dfe6ee;font-size:15px}
+.larr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(10,16,26,.85);font:800 26px/1 Barlow,sans-serif;left:max(10px,env(safe-area-inset-left))}
+.larr.r{left:auto;right:max(10px,env(safe-area-inset-right))}
+.ldots{display:flex;justify-content:center;gap:8px;padding:8px}.ldots i{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.3);transition:.2s}.ldots i.on{width:22px;background:var(--acc)}
+.lfoot{display:flex;justify-content:flex-end;padding:0 max(16px,env(safe-area-inset-right)) 0 16px}
+.lsel{width:auto;min-width:190px;justify-content:center;margin:4px 0 0}
+@media(max-width:640px){.lcard{height:min(calc(100% - 20px),54vw)}.larr{display:none}}
+@media(max-height:460px){.lhead .logo{display:none}.lhead h2{font-size:26px;margin:2px 0}.lsel{min-height:46px}}
+</style>
+
+<style>
+#msg small{display:block;font:800 clamp(18px,4vw,30px)/1.2 'Barlow Condensed',sans-serif;font-style:normal;margin-top:6px;color:var(--acc)}
+</style>
+<div id="ui"></div>
+
+<div id="rot" role="alert"><svg viewBox="0 0 120 90" aria-hidden="true"><g class="ph1"><rect x="40" y="8" width="40" height="74" rx="7" fill="none" stroke="#ffd23f" stroke-width="5"/><circle cx="60" cy="72" r="3" fill="#ffd23f"/></g><path d="M96 30a30 30 0 0 1-6 30" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M84 58l7 4 2-8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b id="rott">Gire o celular</b><small id="rots">O SoccerGame é jogado só na horizontal.</small></div>
+<script src="js/engine.js"></script><script src="js/rating.js"></script>
+<script src="js/squads.js"></script>
+<script src="js/nations.js"></script><script src="js/squads_ll.js"></script><script src="js/squads_ot.js"></script><script src="js/squads_wc.js"></script>
+<script src="js/world.js"></script><script src="js/sus.js"></script>
+<script src="js/intl.js"></script>
+<script src="js/market.js"></script><script src="js/cl.js"></script><script src="js/wc.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/i18n2.js"></script>
+<script src="js/i18n3.js"></script><script src="js/i18n4.js"></script>
+<script src="js/render.js"></script>
+<script src="js/gallery.js"></script>
+<script src="js/app.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/avatar.js"></script>
+<script src="js/screens.js"></script>
+<script src="js/career.js"></script><script src="js/ucl_ui.js"></script><script src="js/wc_ui.js"></script>
+<script src="js/engine2.js"></script><script src="js/render2.js"></script><script src="js/i18n5.js"></script><script src="js/main.js"></script>
+<script>addEventListener('resize',resize)</script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script>
+</body>
+</html>
