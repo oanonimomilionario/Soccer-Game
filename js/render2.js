@@ -157,7 +157,7 @@ function renderTV(sc,mode,clean){
   if(ctrl){const q=proj(ctrl.x,ctrl.y,22);if(q){arrow(q[0],q[1]-2);if(M.state!=='goal')label(q[0],q[1]-17,ctrl.nm||('#'+ctrl.num))}const g=proj(ctrl.x,ctrl.y,0);
    if(g&&sc.charge>0)powerBar(g[0],g[1]+10,sc.charge);
    // fôlego de quem você controla
-   if(g&&ctrl.en!=null&&ctrl.en<.985){const w=30,x=g[0]-w/2,y=g[1]+(sc.charge>0?20:9),v=ctrl.en;ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(x-1.5,y-1.5,w+3,6);ctx.fillStyle=v>.55?'#3ecf6e':v>.25?'#f2b33a':'#e04848';ctx.fillRect(x,y,w*v,3)}}}
+   if(g&&ctrl.en!=null&&(ctrl.en<.985||(ctrl.cond!=null&&ctrl.cond<.97))){const w=30,x=g[0]-w/2,y=g[1]+(sc.charge>0?20:9),v=ctrl.en,c=ctrl.cond!=null?ctrl.cond:1;ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(x-1.5,y-1.5,w+3,9);ctx.fillStyle=v>.55?'#3ecf6e':v>.25?'#f2b33a':'#e04848';ctx.fillRect(x,y,w*v,3);ctx.fillStyle=c>.6?'#4aa8ff':c>.35?'#f2b33a':'#e04848';ctx.fillRect(x,y+4,w*c,2)}}}
 }
 function liveScene(){
  const b=M.ball,ctrl=!M.demo&&M.state!=='end'?M.ctrl:null;let fx=b.x,fy=b.y;

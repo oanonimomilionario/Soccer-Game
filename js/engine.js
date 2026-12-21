@@ -282,9 +282,8 @@ function userThink(p,dt){
  if(has){
   if(I.down.a){M.charging=true;M.charge=0}
   if(M.charging&&I.held.a)M.charge=Math.min(1,M.charge+dt/.9);
-  if(M.charging&&I.up.a){userShoot(p,Math.max(.25,M.charge));M.charge=0;M.charging=false;return}
-  if(I.down.b){userPass(p,false);return}
-  if(I.down.c){userPass(p,true);return}
+  if(M.charging&&I.up.a){if(I.chip&&typeof userChip==='function')userChip(p,Math.max(.25,M.charge));else userShoot(p,Math.max(.25,M.charge));I.chip=false;M.charge=0;M.charging=false;return}
+  if(I.act){const A=I.act;I.act=null;if(A.k==='thru'&&typeof userThrough==='function')userThrough(p,A.lob);else userPass(p,A.lob);return}
  }else{
   M.charging=false;M.charge=0;
   if(I.down.a&&p.kickCd<=0&&M.state!=='restart')startSlide(p,I.wx,I.wy);
@@ -462,7 +461,7 @@ function offBall(p,dt){
   let c=null;for(const q of near)if(q!==ctrl){c=q;break}
   if(c===p){const dc=ctrl?hyp(ctrl.x-b.x,ctrl.y-b.y):1e9;if(!ctrl||M.pro||p._d<dc-15){intercept(p);return}}
  }else if(poss!==p.team){
-  const n=(ctrl&&!M.pro?1+(I.held.c?1:0):ai.press)+(T.pressAdd||0);let k=0;
+  const n=Math.max(1,(ctrl&&!M.pro?1+(I.held.c?1:0):ai.press)+(T.pressAdd||0));let k=0;
   for(const q of near){if(q===ctrl)continue;if(q===p){pressBall(p,k,dt);return}if(++k>=n)break}
   defend(p);return
  }
@@ -476,10 +475,10 @@ function homeXY(p,att){
  const line=clamp(bd*.5+(att?.1:0)+(T.shift||0)+.02,.07,.58);
  let depth;
  if(p.role===1){depth=line;const fy=wyp(T,p.ky);if(att&&Math.abs(p.ky-.5)>.25&&(fy-H/2)*(b.y-H/2)>0)depth+=.12}
- else if(p.role===2)depth=line+(att?.17:.12)+(p.bx-.4)*.6;
- else depth=line+(att?.33:.26)+(p.bx-.62)*.4;
+ else if(p.role===2)depth=line+(att?.17:.12)*(T.cmp||1)+(p.bx-.4)*.6;
+ else depth=line+(att?.33:.26)*(T.cmp||1)+(p.bx-.62)*.4;
  depth=clamp(depth,.05,.95);
- let x=d>0?depth*W:W-depth*W,y=wyp(T,p.ky);y=H/2+(y-H/2)*(att?1.08:.8);y+=(b.y-H/2)*(att?.18:.32);
+ let x=d>0?depth*W:W-depth*W,y=wyp(T,p.ky);y=H/2+(y-H/2)*(att?1.08:.8)*(T.wid||1);y+=(b.y-H/2)*(att?.18:.32)*(2-(T.cmp||1));y=clamp(y,8,H-8);
  return[x,clamp(y,15,H-15)]}
 const SUP=[[0,0],[45,0],[-35,0],[0,50],[0,-50],[40,40],[40,-40],[-25,45],[-25,-45]];
 function support(p,dt,carrier){
@@ -514,7 +513,7 @@ function pressBall(p,k,dt,user){
  else if(db<34&&hyp(c.vx,c.vy)>45&&ai.slide&&rnd()<ai.slide*dt*4){startSlide(p,M.ball.x-p.x,M.ball.y-p.y);p.tkCd=ai.tkCd*1.6}
 }
 function attemptTackle(p,c){const ai=M.teams[p.team].ai;
- let pr=ai.tkP*clamp(1+(p.o-c.o)/40+(p.role===1||p.pos==='DM'?.12:0),.5,1.6);
+ let pr=ai.tkP*clamp(1+((p.tkv||p.o)-(c.drv||c.o))/40+(p.role===1||p.pos==='DM'?.12:0),.5,1.6);
  if(c.sprint&&c.vx*(c.x-p.x)+c.vy*(c.y-p.y)>0)pr*=.75;if(c.feint>0)pr*=.4;
  p.tkCd=ai.tkCd*(.8+rnd()*.5);
  const ex=M.ball.x-p.x,ey=M.ball.y-p.y,n=hyp(ex,ey)||1;p.vx+=ex/n*55;p.vy+=ey/n*55;
@@ -533,7 +532,7 @@ function move(p,dt){
  if(p.role===0)bs*=(.9+T.ai.gk*.35)*(p.dive?1.8:1);
  if(p.sprint)bs*=1.45;if(M.ball.owner===p)bs*=p.feint>0?1:.86;
  let dx=0,dy=0;
- if(p.manual){dx=p.mx;dy=p.my;const m=hyp(dx,dy);if(m>1){dx/=m;dy/=m}}
+ if(p.manual){dx=p.mx;dy=p.my;const m=hyp(dx,dy);if(m>.01){const k=(p.sprint?1:m<.6?.42:.8)/m;dx*=k;dy*=k}}
  else if(p.want){const ex=p.tx-p.x,ey=p.ty-p.y,dd=hyp(ex,ey);if(dd>2){const s=Math.min(1,dd/25);dx=ex/dd*s;dy=ey/dd*s}}
  const k=Math.min(1,6*dt);p.vx+=(dx*bs-p.vx)*k;p.vy+=(dy*bs-p.vy)*k;
  p.x+=p.vx*dt;p.y+=p.vy*dt;
@@ -603,7 +602,7 @@ function capture(){const b=M.ball;if(b.z>16)return;
 // desarme por aproximação do jogador controlado (a CPU desarma com botes em pressBall)
 function steal(dt){const b=M.ball,o=b.owner;if(M.state==='restart'||o.rt)return;if(o.role===0&&o.hold>0)return;if(o.protect>0)return;
  const q=!M.demo&&M.ctrl&&M.ctrl.team!==o.team?M.ctrl:null;if(!q||q.stun>0||q.slide>0)return;if(hyp(q.x-b.x,q.y-b.y)>13)return;
- let rate=1.6*clamp(1+(q.o-o.o)/40,.6,1.5);if(o.feint>0)rate*=.4;
+ let rate=1.6*clamp(1+((q.tkv||q.o)-(o.drv||o.o))/40,.6,1.5);if(o.feint>0)rate*=.4;
  if(rnd()<rate*dt)winBall(q,o)}
 function lines(){const b=M.ball;
  if(b.owner&&M.state==='restart')return;

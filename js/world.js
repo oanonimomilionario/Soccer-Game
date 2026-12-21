@@ -26,7 +26,7 @@ function pname(w,id){return pbase(w,id).n}
 // uniforme e comemoração: o jogador criado escolhe; os reais têm um estilo fixo derivado do id
 function plook(w,id){const b=pbase(w,id);if(b.sl!=null)return b;const h=(typeof id==='number'?id:7)*2654435761>>>0;
  return{sk:b.sk,hc:b.hc,hs:b.hs,bd:b.bd,ey:b.ey|0,sl:h%11===0?1:0,so:(h>>4)%9===0?1:0,tu:(h>>8)%3===0?1:0,bc:(h>>12)%BOOTS.length,cel:1+(h>>16)%N_CEL}}
-function pcard(w,id){const b=pbase(w,id),d=w.pl[id],l=plook(w,id);return{id,nm:b.n,pos:b.pos,num:d.n,o:Math.round(d.o),sk:l.sk,hc:l.hc,hs:l.hs,bd:l.bd,ey:l.ey,sl:l.sl,so:l.so,tu:l.tu,bc:l.bc,cel:l.cel,f:d.f}}
+function pcard(w,id){const b=pbase(w,id),d=w.pl[id],l=plook(w,id);return{id,nm:b.n,pos:b.pos,num:d.n,a:d.a,o:Math.round(d.o),sk:l.sk,hc:l.hc,hs:l.hs,bd:l.bd,ey:l.ey,sl:l.sl,so:l.so,tu:l.tu,bc:l.bc,cel:l.cel,f:d.f}}
 
 /* ---------- escalação ---------- */
 function slotPos(f){const[kx,ky,bx,r]=f;if(r===0)return'GK';if(r===1)return ky<.3?'LB':ky>.7?'RB':'CB';

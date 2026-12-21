@@ -38,7 +38,7 @@ function gkReact(){const b=M.ball;if(b.owner||b.kind!=='shot'||b.gkPlan||M.pkSho
  const tt=(gx-b.x)/b.vx,y=b.y+b.vy*tt,z=b.z+b.vz*tt-G*tt*tt/2;
  if(Math.abs(y-H/2)>GW/2+3||z>GH+3||z<-2){b.gkPlan='off';return}
  const sk=M.teams[t].ai.gk,sp=hyp(b.vx,b.vy),lat=Math.abs(y-g.y),high=z>GH*.6;
- const p=clamp(.47+sk*.3+(g.o-75)*.014-lat/GW*.38-(high&&lat>22?.12:0)-Math.max(0,(sp-430)/700)+(dist>200?.1:0),.12,.9);
+ const p=clamp(.47+sk*.3+((g.gkv||g.o)-75)*.014-lat/GW*.38-(high&&lat>22?.12:0)-Math.max(0,(sp-430)/700)+(dist>200?.1:0),.12,.9);
  const save=rnd()<p;b.gkPlan=save?'save':'beat';b.gkTry=g;
  const ty=save?y:y+(y>g.y?-1:1)*(12+rnd()*14);
  g.gd={y0:g.y,y1:clamp(ty,H/2-GW/2-6,H/2+GW/2+6),z:clamp(z,0,GH),t:0,dur:clamp(tt*.75,.16,.42),del:clamp(.12-sk*.08,.02,.12)};
