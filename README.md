@@ -13,7 +13,9 @@ Jogo de futebol que roda no navegador e pode ser instalado no celular ou no comp
 1. Envie esta pasta para um repositório chamado `soccer-game`, na branch `main`.
 2. No repositório, abra **Settings → Pages** e em **Source** escolha **GitHub Actions**.
 3. O workflow `Publicar no GitHub Pages` roda sozinho a cada envio. Ao terminar, o jogo fica em
-   `https://SEU-USUARIO.github.io/soccer-game/`.
+   `https://SEU-USUARIO.github.io/Soccer-Game/`
+
+Este jogo: https://oanonimomilionario.github.io/Soccer-Game/.
 
 ## Instalar
 
