@@ -3,8 +3,7 @@
 
 /* ---------- treino no mesmo botão de ir para o jogo ---------- */
 {const _nm=nextMatchPanel;nextMatchPanel=function(C){let h=_nm(C);if(C.k!=='pc'||!pc)return h;const a=trAvail(C);
- if(a&&!a.done&&ccStat()!=='out'){h=h.replace(/<button class="btn trb"[\s\S]*?<\/button>/,'');const today=hubToday(C.L)>=a.d;
-  h=h.replace(/<button class="btn p big" data-act="hplay"[\s\S]*?<\/button>/,btn(t('trBtn'),'trGo',{cls:'p big',ico:'train',sub:today?t('trNow'):t('trSub',fmtD(a.d,{weekday:'short',day:'numeric',month:'short'})),af:true}))}
+ /* o treino no botão principal agora é feito em part5.js */
  // fora dos relacionados: dá para assistir o jogo
  if(ccStat()==='out'&&fixtureOf(C.L,C.club)&&!h.includes('data-act="watchOut"'))h=h.replace(/<button[^>]*data-act="hsim"/,m=>btn(t('watchOut'),'watchOut',{cls:'p big',ico:'play',sub:t('watchOutSub')})+m);
  return h}}

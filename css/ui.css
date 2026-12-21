@@ -891,3 +891,10 @@ body[data-cmp="cl"] #hud{background:linear-gradient(90deg,#0d1a4a,#16297a)}body[
 .cir{display:grid;grid-template-columns:18px 20px minmax(0,1fr) 28px;align-items:center;gap:5px;padding:2px 4px;border-radius:5px;font-size:12px}.cir .cr{width:18px;height:18px}.cir i{font-style:normal;color:#aab}.cir b{text-align:right}.cir.on{background:rgba(255,210,63,.18);color:#ffd23f}
 .cis{display:flex;align-items:center;gap:8px;padding:2px 0;animation:bdrow .5s both;animation-delay:calc(.4s + var(--i)*.15s)}.cis b{display:block;font-weight:800;font-size:13px}.cis small{display:flex;align-items:center;gap:4px;color:#cfd8e3;font-size:11px}.cis .cr{width:14px;height:14px}
 .cis>:first-child{flex:none;width:40px;height:40px}.cis>:first-child svg{width:100%;height:100%}.cis>div{min-width:0}
+.reqs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}
+.mll .mlr{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.05)}.mll .mlr.nw b{color:#fff}.mll .mlr b{display:block;font-size:13px;color:#cfd8e3}.mll .mlr small{color:var(--mut);font-size:11px}.mll .mlr i{color:#ffd23f;font-style:normal;width:10px}
+.mlbody{font-size:14px;line-height:1.45}
+.mlb{position:absolute;top:2px;right:2px;min-width:15px;height:15px;border-radius:8px;background:#e04848;color:#fff;font:800 10px/15px Barlow,sans-serif;text-align:center;font-style:normal}
+[data-act="htab"]{position:relative}
+.note.trnote{margin:0 0 4px;color:#ffd23f}
+.reqs .btn .tx{font-size:.86em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

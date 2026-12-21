@@ -95,7 +95,7 @@ ACT.trSim=()=>{const C=hctx(),a=trAvail(C);if(!a||a.done)return;const club=C.w.p
  pc.cc=clamp(pc.cc+g,0,100);pc.tr={k:a.k,s,g,sim:true};try{evoGain('t',s/9);evoSync()}catch(e){}const o1=ccStat();if(o1!==o0)addNews(L,o1==='xi'?'nCcXi':o1==='sub'?'nCcUp':'nCcOut',esc(pc.name));
  persist();toast(t('trSimDone',s,(g>=0?'+':'')+g));renderHub(true)};
 {const _nm=nextMatchPanel;nextMatchPanel=function(C){let h=_nm(C);if(C.k!=='pc'||!pc)return h;const a=trAvail(C),club=C.w.pl.me.c,s=pc.trLast&&pc.trLast[club];
- if(a&&!a.done&&s!=null&&hubToday(C.L)>=a.d&&!h.includes('trSim')){const b=btn(t('trSimB'),'trSim',{cls:'big',ico:'sim',sub:t('trSimS',s)});h=h.replace(/(<button[^>]*data-act="trGo"[\s\S]*?<\/button>)/,`$1${b}`)}return h}}
+ if(false){const b=btn(t('trSimB'),'trSim',{cls:'big',ico:'sim',sub:t('trSimS',s)});h=h.replace(/(<button[^>]*data-act="trGo"[\s\S]*?<\/button>)/,`$1${b}`)}return h}}
 
 /* ================= DESARME POR TRÁS: falta (e cartão) ================= */
 attemptTackle=function(p,c){const ai=M.teams[p.team].ai;
