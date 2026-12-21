@@ -1,0 +1,51 @@
+plugins { id 'com.android.application' }
+
+// número da versão vem do GitHub Actions (cada build é uma versão nova, e o celular aceita a atualização)
+def runNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
+
+android {
+    namespace 'com.soccergame.app'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.soccergame.app'
+        minSdk 24
+        targetSdk 35
+        versionCode runNumber
+        versionName "1.0.${runNumber}"
+    }
+    // a mesma chave em todos os builds: assim cada APK novo instala por cima do anterior sem apagar os dados
+    signingConfigs {
+        game {
+            storeFile file('../soccergame.keystore')
+            storePassword 'soccergame'
+            keyAlias 'soccergame'
+            keyPassword 'soccergame'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.game
+        }
+        debug { signingConfig signingConfigs.game }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    // o jogo (index.html, js, css, logos...) é copiado para cá pelo workflow antes do build
+    sourceSets { main { assets.srcDirs = ['build/gameassets'] } }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}
+
+// copia os arquivos do jogo da raiz do repositório para dentro do APK
+tasks.register('copyGame', Copy) {
+    from(rootProject.file('..')) {
+        include 'index.html', 'manifest.webmanifest', 'css/**', 'js/**', 'logos/**', 'assets/**', 'icons/**'
+    }
+    into layout.buildDirectory.dir('gameassets/www')
+}
+preBuild.dependsOn copyGame

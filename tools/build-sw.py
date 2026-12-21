@@ -5,7 +5,7 @@ os.chdir(os.path.join(os.path.dirname(__file__),'..'))
 SKIP={'sw.js','README.md','.nojekyll','.gitignore','LICENSE'}
 files=[]
 for root,dirs,fs in os.walk('.'):
-    dirs[:]=[d for d in dirs if d not in('.git','.github','tools')]
+    dirs[:]=[d for d in dirs if d not in('.git','.github','tools','android','build')]
     for f in fs:
         p=os.path.join(root,f)[2:].replace(os.sep,'/')
         if p not in SKIP:files.append(p)

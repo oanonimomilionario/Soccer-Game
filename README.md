@@ -8,7 +8,17 @@ Jogo de futebol que roda no navegador e pode ser instalado no celular ou no comp
 - Faltas, cartões e suspensões, pênaltis e faltas com o chute desenhado com o dedo
 - 6 idiomas: português, inglês, espanhol, francês, italiano e alemão
 
-## Publicar no GitHub Pages
+## Instalar no Android (APK)
+
+1. Abra **https://github.com/oanonimomilionario/Soccer-Game/releases/latest** no celular.
+2. Toque em **SoccerGame.apk** para baixar.
+3. Abra o arquivo baixado e toque em **Instalar**. Se o Android pedir, permita instalar apps do navegador ou do gerenciador de arquivos.
+
+O jogo abre em tela cheia, na horizontal, e roda sem internet. O progresso (carreiras, copas, galeria, opções) fica salvo na memória do celular, dentro do app. Cada versão nova instala por cima da anterior e mantém o progresso; só desinstalar o app apaga os dados.
+
+O APK é gerado automaticamente pelo GitHub Actions (workflow `Gerar APK Android`) a cada envio para a branch `main` e aparece na página de Releases.
+
+## Versão web (GitHub Pages)
 
 1. Envie esta pasta para um repositório chamado `soccer-game`, na branch `main`.
 2. No repositório, abra **Settings → Pages** e em **Source** escolha **GitHub Actions**.
@@ -17,7 +27,7 @@ Jogo de futebol que roda no navegador e pode ser instalado no celular ou no comp
 
 Este jogo: https://oanonimomilionario.github.io/Soccer-Game/.
 
-## Instalar
+## Instalar a versão web
 
 - **Android (Chrome):** abra o link do jogo e toque em **Instalar app** (ou menu ⋮ → **Adicionar à tela inicial**).
 - **iPhone/iPad (Safari):** toque em **Compartilhar → Adicionar à Tela de Início**.
