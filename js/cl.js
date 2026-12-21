@@ -9,7 +9,8 @@ let CL_DRAWS=[['ann','08-26'],['dlp','08-27'],['dpo','01-29'],['dko','02-26']];c
 // configuração da competição ativa (a Europa League e a Conference League trocam estes valores)
 let CL_NAME='Champions League',CL_LOGO='ucl-white',CL_SK='cs',CL_POTS=4,CL_KEY='cl',CL_ONE=false,CL_FSHOW=true;// CL_ONE: copas em jogo único
 const isDraw=e=>CL_DK.includes(e.k);
-const clD=(season,md)=>`${+md.slice(0,2)>=7?season:season+1}-${md}`;
+// datas no mesmo dia da semana de 2026/27 (como as rodadas da liga), deslocadas 52 semanas por temporada
+const clD=(season,md)=>{const d=`${+md.slice(0,2)>=7?2026:2027}-${md}`;if(season===2026)return d;const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+364*(season-2026));return x.toISOString().slice(0,10)};
 const shufA=a=>{for(let i=a.length-1;i>0;i--){const j=(rnd()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 /* ---------- sorteio da fase de liga: 2 adversários de cada pote (1 em casa, 1 fora) ---------- */
 function clConf(a,b){const la=lgOf(a),lb=lgOf(b);return la&&la===lb&&la!=='ot'}
@@ -131,8 +132,8 @@ function clStage(C,club){if(!C||!C.teams.includes(club))return null;if(C.ch===cl
 
 // próximo anúncio/sorteio que o usuário deve ver (antes da próxima data da liga)
 function myClDraw(L){const C=L&&L.cl;if(!C)return null;const e=clNextEv(C);if(!e||!isDraw(e))return null;
- if(e.k==='ann'||e.k==='dlp'&&L.mode!=='ucl')return e;if(!C.teams.includes(L.team))return null;const st=clStage(C,L.team);if(st&&st.startsWith('out_'))return null;
+ if(!C.teams.includes(L.team))return L.mode==='ucl'&&e.k==='ann'?e:null;// só as competições que disputamosconst st=clStage(C,L.team);if(st&&st.startsWith('out_'))return null;
  return e}
 
 // final que o usuário assiste mesmo sem jogar (vídeo + campeão)
-function clFinalShow(L,e){return CL_FSHOW&&L.mode!=='ucl'&&!e.done&&!clMyMatch(L.cl,e,L.team)&&clNextEv(L.cl)===e}
+function clFinalShow(L,e){return false&&CL_FSHOW&&L.mode!=='ucl'&&!e.done&&!clMyMatch(L.cl,e,L.team)&&clNextEv(L.cl)===e}

@@ -1,5 +1,5 @@
 // SoccerGame — escolher time: logo grande da liga (setas ou deslize para os lados), depois a lista de times rolando para baixo
-const PK_ORDER=['pl','ll','de','it','l1','nl','ot','sel'];
+const PK_ORDER=['pl','ll','de','it','l1','nl','sel'];
 function pkGroup(i){return TEAMS[i].g||'sel'}
 function pkInfo(k){if(k==='sel')return{n:t('nations'),logo:'wc26'};if(k==='ot')return{n:GROUPS.ot.n==='Outros'?t('others'):GROUPS.ot.n,logo:'ucl-white'};return LEAGUES[k]}
 openPicker=function(o){PICK={...o,step:'lg'};const gs=pkGroups();PICK.gk=o.sel!=null&&gs.includes(pkGroup(o.sel))?pkGroup(o.sel):gs[0];pickerScreen()};
@@ -20,7 +20,7 @@ ACT.pkLgBack=()=>{PICK.step='lg';pickerScreen()};
 // carreira de jogador: o clube inicial também usa o seletor
 {const _pcs=pcClubScreen;pcClubScreen=function(){_pcs();const left=document.querySelector('#ui .stage .pnl');if(!left)return;const T=TEAMS[PCF.club];
  left.innerHTML=`<div class="pkcur"><span class="ph0">${t('startClub')}</span><button class="lgbig sm" data-act="pcClubPick">${chip(T)}<b>${tn(PCF.club)}</b><small>${esc(pkInfo(pkGroup(PCF.club)).n)}</small></button>${btn(t('chooseTeam'),'pcClubPick',{cls:'p',chev:true})}</div>`}}
-ACT.pcClubPick=()=>openPicker({title:t('pickClub'),list:CLUBS.concat(OT),sel:PCF.club,dis:-1,back:pcClubScreen,cb:i=>{PCF.club=i;PCF.lg=lgOf(i);pcClubScreen()}});
+ACT.pcClubPick=()=>openPicker({title:t('pickClub'),list:CLUBS,sel:PCF.club,dis:-1,back:pcClubScreen,cb:i=>{PCF.club=i;PCF.lg=lgOf(i);pcClubScreen()}});
 [['nTeams','{0} times','{0} teams','{0} equipos','{0} équipes','{0} squadre','{0} Teams'],['seeTeams','Ver os times','See the teams','Ver equipos','Voir les équipes','Vedi le squadre','Teams ansehen'],
  ['nations','Seleções','National teams','Selecciones','Sélections','Nazionali','Nationalteams'],['others','Outros','Others','Otros','Autres','Altri','Andere'],['startClub','Clube inicial','Starting club','Club inicial','Club de départ','Club iniziale','Startverein']].forEach(a=>K(...a));
 // amistoso/liga/champions: seu time pode vir de qualquer liga do modo; o adversário segue a liga escolhida

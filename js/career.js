@@ -7,6 +7,8 @@ const HB={k:'liga',tab:'home',cm:null,sel:null,rk:'g'};
 const TABS={liga:['home','cal','table','rank','squad','market'],pc:['home','me','nat','cal','table','rank','squad','market','offers','hist','opts'],mc:['home','cal','table','rank','squad','market','tactic','board','hist','opts']};
 function hctx(k=HB.k){if(k==='liga')return{k,L:camp,club:camp.team,w:camp.w};if(k==='pc')return{k,L:pc.lg,club:pcClub(),w:pc.lg.w};return{k,L:mc.lg,club:mc.lg.team,w:mc.lg.w}}
 function addNews(L,k,...a){L.news=L.news||[];L.news.unshift({d:curDate(L),k,a});if(L.news.length>20)L.news.length=20}
+// jogador recém-criado: uniforme padrão preto, números e letras brancos, sem escudo
+const NOCLUB_KIT={c1:'#141414',c2:'#ffffff',s:'',logo:null,kit:null,shc:'#141414',so:'#141414',nocrest:true};
 const kitOf=i=>({c1:TEAMS[i].c1,c2:TEAMS[i].c2,s:TEAMS[i].s,logo:TEAMS[i].logo,kit:TEAMS[i].kit});
 function crx(i){return`<span class="crx">${chip(TEAMS[i])}</span>`}
 function btn(label,act,o={}){return`<button class="btn ${o.cls||''}" data-act="${act}" ${o.v!=null?`data-v="${o.v}"`:''} ${o.dis?'disabled':''} ${o.af?'autofocus':''}>${o.ico?ico(o.ico):''}${o.pre||''}<span class="tx">${label}${o.sub?`<small>${o.sub}</small>`:''}</span>${o.chev?'<span class="chev">›</span>':''}</button>`}
@@ -378,9 +380,9 @@ function pcEditor(){RER=pcEditor;
  else if(PCF.tab==='look')body=[['sk',t('skin'),SKIN.length,i=>sw(SKIN[i])],['hs',t('hairS'),N_HS,i=>t('hs'+i)],['hc',t('hairC'),HAIR.length,i=>sw(HAIR[i])+t('hcol'+i)],['bd',t('beard'),N_BD,i=>t('bd'+i)],['ey',t('eyes'),EYES.length,i=>sw(EYES[i])+t('ey'+i)]].map(([k,l,n,f])=>spin(l,f(PCF[k]),'pcSpin_'+k)).join('');
  else if(PCF.tab==='kit')body=[['sl',t('sleeves'),2,i=>t('sl'+i)],['so',t('socks'),3,i=>t('so'+i)],['tu',t('shirtT'),2,i=>t('tu'+i)],['bc',t('boots'),BOOTS.length,i=>sw(BOOTS[i])+t(BOOT_N[i])]].map(([k,l,n,f])=>spin(l,f(PCF[k]),'pcSpin_'+k)).join('');
  else body=spin(t('celebration'),t('cel'+PCF.cel),'pcSpin_cel')+`<div class="celd">${t('cel'+PCF.cel+'D')}</div>`;
- const kit=kitOf(PCF.club),nm=PCF.name||t('pNamePh');
+ const kit=PCF.mode==='edit'?kitOf(PCF.club):NOCLUB_KIT,nm=PCF.name||t('pNamePh');
  const next=PCF.mode==='edit'?btn(t('save'),'pcSave',{cls:'p w',chev:true}):btn(t('next'),'pcNext',{cls:'p w',chev:true,sub:t('pClub')});
- const left=pnl(null,`<div class="figbox fill">${figureSVG(pcLook(),kit,{num:PCF.mode==='edit'?pc.lg.w.pl.me.n:31,cel:PCF.tab==='cel'?PCF.cel:0})}<div class="nm" id="pcNm">${esc(nm)}</div></div>${next}`,{cls:'grow'});
+ const left=pnl(null,`<div class="figbox fill">${figureSVG(pcLook(),kit,{num:PCF.mode==='edit'?pc.lg.w.pl.me.n:31,cel:PCF.tab==='cel'?PCF.cel:0})}<div class="nm" id="pcNm">${esc(nm)}</div>${PCF.mode==='edit'?'':`<div class="noclub">${t('noClub')}</div>`}</div>${next}`,{cls:'grow'});
  const right=pnl(null,`<div class="seg etabs">${tabs.map(([k,l])=>`<button class="${PCF.tab===k?'sel':''}" data-act="pcTab" data-v="${k}">${t(l)}</button>`).join('')}</div><div class="ebody">${body}</div>`,{cls:'grow'});
  scr(layout({title:PCF.mode==='edit'?t('editPlayer'):t('createPlayer'),back:PCF.mode==='edit'?'hback':'pcEntry',stage:'g12',body:left+right}),{cls:'sub'})}
 function pcKeep(){const n=$('pcName');if(n)PCF.name=n.value}

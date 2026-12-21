@@ -72,7 +72,7 @@ function faceSVG(b,id){const sk=SKIN[b.sk|0]||SKIN[1],hc=HAIR[b.hc|0]||HAIR[0],e
   `<path d="M55.4 48.6Q57.8 47.4 60 48.2Q62.2 47.4 64.6 48.6Q60 49.5 55.4 48.6Z" fill="${lipU}"/><path d="M56.2 48.9Q60 51.8 63.8 48.9Q60 49.8 56.2 48.9Z" fill="${lipL}"/>`}
 // b: {sk,hc,hs,bd,ey,sl,so,tu,bc}; kit: {c1,c2,logo}; o: {num, cel (1..7 anima), crop (busto), w}
 function figureSVG(b,kit,o={}){
- const id='fg'+(++FIG_N),sk=SKIN[b.sk|0]||SKIN[1],hc=HAIR[b.hc|0]||HAIR[0],c1=kit.c1,c2=kit.c2,sh=(c2==='#ffffff'||c2==='#f4f4f4')?'#f2f2f2':c2,boot=BOOTS[b.bc|0]||BOOTS[0];
+ const id='fg'+(++FIG_N),sk=SKIN[b.sk|0]||SKIN[1],hc=HAIR[b.hc|0]||HAIR[0],c1=kit.c1,c2=kit.c2,sh=kit.shc||((c2==='#ffffff'||c2==='#f4f4f4')?'#f2f2f2':c2),boot=BOOTS[b.bc|0]||BOOTS[0];
  const hair=figHair(b.hs|0,hc),bootLt=lightC(boot),bootD=bootLt?'#3a3f47':'#050505',bootA=bootLt?'#1d4ed8':'#f2f2f2',
   // chuteira igual à do campo: calcanhar arredondado, cano baixo, bico afinando, solado com travas e o risco da marca
   shoe=`<path d="M63.5 175.5Q62 184 64.5 188.5L85 188.8Q90.5 188.4 89.6 184.2Q88.4 180.6 79.5 179.2Q75.2 178 73.8 175Z" fill="${boot}"/><path d="M63.8 186.2H89.3Q89 189.6 85 190.2H65.2Q63.6 189 63.8 186.2Z" fill="${bootD}"/><path d="M66.5 190.2v1.4M72 190.2v1.4M78 190.2v1.4M84 190.2v1.4" stroke="${bootD}" stroke-width="1.6"/><path d="M66 183.4Q74 185.6 84 182" fill="none" stroke="${bootA}" stroke-width="1.5" stroke-linecap="round"/>`,
@@ -82,7 +82,7 @@ function figureSVG(b,kit,o={}){
  const arm=(s)=>{const x0=s<0?40:80,sleeve=b.sl?`<path d="M${x0} 60L${x0+s*9} 64L${x0+s*11} 104L${x0+s*5} 104Z" fill="${c1}"/><path d="M${x0+s*5} 100L${x0+s*11} 100" stroke="${c2}" stroke-width="3"/>`:`<path d="M${x0+s*4} 78L${x0+s*10} 76L${x0+s*11} 104L${x0+s*5} 104Z" fill="${sk}"/><path d="M${x0} 60L${x0+s*10} 64L${x0+s*11} 80L${x0+s*3} 82Z" fill="${c1}"/><path d="M${x0+s*3} 81L${x0+s*11} 79" stroke="${c2}" stroke-width="2.6"/>`;
   return`<g class="arm ${s<0?'aL':'aR'}" style="transform-origin:${x0+s*3}px 64px">${sleeve}<circle cx="${x0+s*8}" cy="108" r="4.6" fill="${sk}"/></g>`};
  // escudo no peito esquerdo de quem veste (à direita de quem olha)
- const crest=kit.logo?`<image href="logos/${kit.logo}.png" x="65" y="64" width="10" height="10"/>`:`<circle cx="70" cy="70" r="3.6" fill="${c2}" opacity=".9"/>`;
+ const crest=kit.nocrest?'':kit.logo?`<image href="logos/${kit.logo}.png" x="65" y="64" width="10" height="10"/>`:`<circle cx="70" cy="70" r="3.6" fill="${c2}" opacity=".9"/>`;
  const torso=`<path d="M40 58Q60 52 80 58L82 ${b.tu?102:110}Q60 ${b.tu?106:114} 38 ${b.tu?102:110}Z" fill="${c1}"/>${kitPatSVG(kit,b.tu,id)}<path d="M52 55Q60 62 68 55" fill="none" stroke="${c2}" stroke-width="3.2"/><path d="M40 60L38 ${b.tu?102:110}M80 60L82 ${b.tu?102:110}" stroke="${c2}" stroke-width="2.4" opacity=".8"/>${o.num!=null?`<text x="60" y="94" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="18" fill="${lightC(c1)?'#1a1a1a':'#ffffff'}" stroke="${lightC(c1)?'#ffffff':'#000000'}" stroke-opacity=".5" stroke-width="1.4" paint-order="stroke">${o.num}</text>`:''}${crest}`;
  const heart=`<path class="hrt" d="M60 84C50 76 52 68 57 68C59 68 60 70 60 71C60 70 61 68 63 68C68 68 70 76 60 84Z" fill="#ff3b5c"/>`;
  const vb=o.crop?'22 0 76 78':'14 0 92 196';

@@ -2,16 +2,16 @@
 // Todas usam o motor da Champions (cl.js): cada competição fica em L.el, L.ecl ou L['cup_'+liga]
 // e, enquanto é usada, "entra no lugar" de L.cl com a sua configuração (withComp).
 const EU_CFG={
- el:{key:'el',name:'Europa League',logo:'uel-white',sk:'es',pots:4,one:false,fshow:true,
+ el:{key:'el',short:'UEL',name:'Europa League',logo:'uel-white',sk:'es',pots:4,one:false,fshow:true,
   md:['09-10','10-08','10-22','11-05','11-26','12-10','01-21','01-28'],
   ko:[['po',1,'02-18'],['po',2,'02-25'],['r16',1,'03-11'],['r16',2,'03-18'],['qf',1,'04-08'],['qf',2,'04-15'],['sf',1,'04-29'],['sf',2,'05-06'],['f',1,'05-26']],
   dr:[['dlp','08-28'],['dpo','01-29'],['dko','02-26']],rd:['po','r16','qf','sf','f'],vid:'assets/v-el.mp4',intro:'assets/i-el.mp4'},
- ecl:{key:'ecl',name:'Conference League',logo:'uecl-white',sk:'us',pots:6,one:false,fshow:true,
+ ecl:{key:'ecl',short:'UECL',name:'Conference League',logo:'uecl-white',sk:'us',pots:6,one:false,fshow:true,
   md:['09-10','10-08','10-22','11-26','12-10','12-17'],
   ko:[['po',1,'02-18'],['po',2,'02-25'],['r16',1,'03-11'],['r16',2,'03-18'],['qf',1,'04-08'],['qf',2,'04-15'],['sf',1,'04-29'],['sf',2,'05-06'],['f',1,'05-19']],
   dr:[['dlp','08-28'],['dpo','01-29'],['dko','02-26']],rd:['po','r16','qf','sf','f'],vid:'assets/v-ecl.mp4',intro:'assets/i-ecl.mp4'}};
 const CUP_INFO={pl:['FA Cup','cup-pl'],ll:['Copa del Rey','cup-ll'],de:['DFB-Pokal','cup-de'],it:['Coppa Italia','cup-it'],l1:['Coupe de France','cup-l1'],nl:['KNVB Beker','cup-nl']};
-const CL_BASE={key:'cl',name:CL_NAME,logo:CL_LOGO,sk:'cs',pots:4,one:false,fshow:true,md:CL_MD,ko:CL_KO,dr:CL_DRAWS,rd:CL_RD,vid:'assets/v-cl.mp4',intro:'assets/ucl-intro.mp4'};
+const CL_BASE={key:'cl',short:'UCL',name:CL_NAME,logo:CL_LOGO,sk:'cs',pots:4,one:false,fshow:true,md:CL_MD,ko:CL_KO,dr:CL_DRAWS,rd:CL_RD,vid:'assets/v-cl.mp4',intro:'assets/ucl-intro.mp4'};
 // vagas por liga (depois dos classificados da Champions)
 const EL_N={pl:3,ll:3,de:3,it:3,l1:3,nl:3},ECL_N={pl:2,ll:2,de:2,it:2,l1:2,nl:3};
 
@@ -73,7 +73,7 @@ function cupDates(L,k){const busy=new Set(),add=d=>{for(const x of[-1,0,1])busy.
   while(d<=end){const wd=new Date(d+'T12:00:00Z').getUTCDay();if(wd>=2&&wd<=4&&!busy.has(d)){pick=d;break}d=isoAdd(d,1)}
   if(!pick){d=clD(L.season,a);while(d<=end){if(!busy.has(d)){pick=d;break}d=isoAdd(d,1)}}
   pick=pick||clD(L.season,b);add(pick);return[r,1,pick.slice(5)]})}
-function mkCup(L,k){const[name,logo]=CUP_INFO[k]||[k,'ucl-white'];const cfg={key:'cup_'+k,name,logo,sk:'ks',pots:0,one:true,fshow:false,md:[],ko:cupDates(L,k),dr:[],rd:['r1','r16','qf','sf','f'],vid:null,intro:null};
+function mkCup(L,k){const[name,logo]=CUP_INFO[k]||[k,'ucl-white'];const cfg={key:'cup_'+k,short:t('tab_cup').toUpperCase(),name,logo,sk:'ks',pots:0,one:true,fshow:false,md:[],ko:cupDates(L,k),dr:[],rd:['r1','r16','qf','sf','f'],vid:null,intro:null};
  const ids=LEAGUES[k].ids.slice().sort((a,b)=>clubStr(L.w,b)-clubStr(L.w,a));
  return withCfg(cfg,()=>{const C=newCL(L.season,ids,L.w);C.cfg=cfg;C.key=cfg.key;C.lg=k;for(const e of C.ev)e.c=cfg.key;
   const n=Math.max(0,ids.length-16),low=shufA(ids.slice(ids.length-2*n));C.bye=ids.slice(0,ids.length-2*n);C.ko.r1=[];
