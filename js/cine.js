@@ -204,7 +204,7 @@ function cineSkipIntro(){if(!M)return;if(M.cine){const C=M.cine;M.cine=null;docu
  if(M.intro){M.intro.warmDone=true;M.intro.walkDone=true;cam.init=false;introEnd()}}
 
 /* ---------- 3. técnico orienta o time nas saídas de bola ---------- */
-{const _sk=setKickoff;setKickoff=function(team){_sk(team);try{if(!cineFull()||M.intro||!M.started||M.cine)return;
+{const _sk=setKickoff;setKickoff=function(team){_sk(team);try{if(!cineFull()||M.intro||!M.started||M.cine||M.ffSub||(M.speed||1)>1)return;
  const t0=rnd()<.6?team:team^1,co=coachOf(t0),d=M.score[t0]-M.score[t0^1],late=curMin()>70;
  const g=d<0?40:d>0&&late?42:d>0?(rnd()<.5?42:41):(rnd()<.5?41:40);setP(co,g);co.say=t(g===40?'cnAdv':g===42?'cnBack':'cnMid');co.sayT=2.4;co.fx=t0?-.4:.4;co.fy=.9;co._view='f';
  cineStart({kind:'coach',dur:2.3,cam:{x:co.x,y:co.y-8,h:52,back:150,vw:110,lerp:.25},cut:true,run(dt,T){co.poseT+=0}})
@@ -213,7 +213,7 @@ function cineSkipIntro(){if(!M)return;if(M.cine){const C=M.cine;M.cine=null;docu
 {const _ie2=introEnd;introEnd=function(){const r=_ie2();if(M&&!M.intro)M.started=true;return r}}
 
 /* ---------- 4. substituição: sai um, quarto árbitro com a placa, entra o outro ---------- */
-{const _sw=swapIn;swapIn=function(p,c){const old=M&&!M.demo&&!M.ff?{skin:p.skin,hair:p.hair,hs:p.hs,bd:p.bd,ey:p.ey,num:p.num,nm:p.nm,sl:p.sl,so:p.so,tu:p.tu,bc:p.bc,team:p.team,role:p.role,x:p.x,y:p.y}:null;
+{const _sw=swapIn;swapIn=function(p,c){const old=M&&!M.demo&&!M.ff&&(!M.ffSub||c&&c.id==='me')?{skin:p.skin,hair:p.hair,hs:p.hs,bd:p.bd,ey:p.ey,num:p.num,nm:p.nm,sl:p.sl,so:p.so,tu:p.tu,bc:p.bc,team:p.team,role:p.role,x:p.x,y:p.y}:null;
  const r=_sw(p,c);if(old&&cineOK()&&M.started!==false){(M.subQ=M.subQ||[]).push({p,old})}return r}}
 function subCine(){const Q=M.subQ.splice(0,3),bx=W/2,off=actor({role:9,team:-1,skin:2,hair:1,hs:1,bd:1,x:bx,y:H+15,fx:0,fy:1,tu:1});
  off.board={out:Q.map(q=>q.old.num).join('·'),in:Q.map(q=>q.p.num).join('·')};setP(off,36);
@@ -237,7 +237,7 @@ ACT.ffSubGo=()=>{if(!M||!M.subAt)return;M.speed=24;M.ffSub=true;spdUI()};
 {const _di=doSubIn;doSubIn=function(){const r=_di();if(M){M.ffSub=false;M.speed=1;spdUI()}return r}}
 
 /* ---------- 5. intervalo: times saem para o vestiário ---------- */
-{const _ep=endPeriod;endPeriod=function(){const p0=M.period;_ep();if(!cineFull()||M.state!=='break'||p0!==1)return;M.halfShown=true;tunnelCine(t('cnHT'),()=>{M.halfShown=false})}}
+{const _ep=endPeriod;endPeriod=function(){const p0=M.period;_ep();if(M.ffSub&&M.state==='break'){M.halfShown=true;return}if(!cineFull()||M.state!=='break'||p0!==1)return;M.halfShown=true;tunnelCine(t('cnHT'),()=>{M.halfShown=false})}}
 function tunnelCine(cap,onDone){const all=M.players.slice(),R=M.ref;all.forEach((p,i)=>{p._td=rnd()*1.2;p._tx=W/2+(p.team?10:-10)+(rnd()-.5)*30;setP(p,0)});
  const C={kind:'tunnel',cap,capT:3,hideBall:true,cam:{x:M.ball.x,y:M.ball.y,h:150,back:330,vw:520,lerp:.04},
   run(dt,T){for(const p of all){if(T<p._td){stand(p);continue}goTo(p,p._tx,H+48,p.team===0&&M.score[0]<M.score[1]||p.team===1&&M.score[1]<M.score[0]?58:70,dt)}
@@ -268,7 +268,7 @@ const DERBIES=['ARS-TOT','ARS-CHE','CHE-TOT','LIV-EVE','LIV-MUN','MCI-MUN','MUN-
  'RMA-BAR','RMA-ATM','BAR-RCD','SEV-BET','ATH-RSO','VAL-LEV','CEL-DEP','OVI-SPO','BAY-BVB','BVB-S04','HSV-STP','KOE-BMG','SGE-D98','INT-MIL','ROM-LAZ','JUV-INT','JUV-TOR','GEN-SAM','NAP-ROM','HVE-CHI',
  'PSG-OLM','OLM-OLY','RCL-LIL','NIC-ASM','OLY-ASE','NAN-REN','AJA-FEY','AJA-PSV','FEY-PSV','SLB-SCP','SLB-FCP','FCP-SCP','GAL-FEN','GAL-BJK','FEN-BJK','OLP-PAO','CLT-HEA','ARG-BRA','ING-ALE','ESP-POR','HOL-ALE','ARG-URU'];
 function hotMatch(){if(!M||!M.teams)return null;const a=TEAMS[M.teams[0].i].s,b=TEAMS[M.teams[1].i].s;if(DERBIES.includes(a+'-'+b)||DERBIES.includes(b+'-'+a))return'derby';if(M.knock||M.agg)return'ko';return null}
-{const _fs=foulStep;foulStep=function(dt){const F=M.foul;if(F&&!F.fc){F.fc=1;const hot=hotMatch();if(cineFull()&&hot&&F.f&&F.v&&F.f!==F.v&&rnd()<(F.card?.65:hot==='derby'?.3:.18)){fightCine(F);return}}return _fs(dt)}}
+{const _fs=foulStep;foulStep=function(dt){const F=M.foul;if(F&&!F.fc){F.fc=1;const hot=hotMatch();if(cineFull()&&!M.ffSub&&(M.speed||1)===1&&hot&&F.f&&F.v&&F.f!==F.v&&rnd()<(F.card?.65:hot==='derby'?.3:.18)){fightCine(F);return}}return _fs(dt)}}
 function fightCine(F){const a=F.f,b=F.v,R=M.ref;b.down=0;const mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
  const helpA=M.tp[a.team].filter(p=>p!==a&&p.role!==0).sort((p,q)=>hyp(p.x-mid.x,p.y-mid.y)-hyp(q.x-mid.x,q.y-mid.y)).slice(0,2),helpB=M.tp[b.team].filter(p=>p!==b&&p.role!==0).sort((p,q)=>hyp(p.x-mid.x,p.y-mid.y)-hyp(q.x-mid.x,q.y-mid.y)).slice(0,2);
  const C={kind:'fight',cap:t('cnHot'),capT:2.6,capC:'#ff4d4d',cam:{x:mid.x,y:mid.y,h:70,back:220,vw:170,lerp:.15},
@@ -281,7 +281,7 @@ function fightCine(F){const a=F.f,b=F.v,R=M.ref;b.down=0;const mid={x:(a.x+b.x)/
  C.done=()=>{for(const p of[a,b,...helpA,...helpB]){p.pose=0;p.vx=p.vy=0}if(R)R.pose=0;M.stateT=0};cineStart(C)}
 
 /* ---------- 8. invasão de campo (rara) ---------- */
-function invStep(dt){if(!M.invAt||M.inv&&M.inv.gone)return;
+function invStep(dt){if(!M.invAt||M.inv&&M.inv.gone||M.ffSub)return;
  if(!M.inv){if(M.state!=='play'||curMin()<M.invAt||!cineOK())return;const b=M.ball,sx=clamp(b.x+(rnd()-.5)*240,80,W-80);
   M.inv={t:0,actors:[actor({team:2,skin:(rnd()*SKIN.length)|0,hair:0,hs:[2,0,5][(rnd()*3)|0],bd:(rnd()*4)|0,sl:1,x:sx,y:H+28,fan:true}),
    actor({team:3,skin:(rnd()*SKIN.length)|0,hair:0,hs:1,bd:1,sl:1,x:sx-40,y:H+36}),actor({team:3,skin:(rnd()*SKIN.length)|0,hair:1,hs:0,bd:0,sl:1,x:sx+46,y:H+38})]};return}
@@ -311,3 +311,12 @@ K('cineD_full','Entrada em campo, cumprimentos, aquecimento, técnicos, interval
 K('cineD_short','Só substituições e invasões de campo; o jogo começa direto.','Only substitutions and pitch invaders; kick-off right away.','Solo cambios e invasiones; el partido empieza directo.','Seulement remplacements et envahisseurs ; coup d’envoi direct.','Solo sostituzioni e invasioni; si parte subito.','Nur Wechsel und Flitzer; direkt Anstoß.');
 K('cineD_off','Sem animações: o jogo vai direto ao ponto.','No cutscenes.','Sin animaciones.','Sans animations.','Nessuna animazione.','Keine Animationen.');
 if(!S.cine)S.cine='full';
+
+/* ---------- "Pular até entrar": a partida abre com a sua substituição (sai o companheiro, você entra) ---------- */
+{const _pm=playMatch;playMatch=function(a,b,opt,...r){let out=null;
+ try{if(opt&&opt.start&&opt.proId==='me'&&opt.lu0&&!opt.spect){const C=hctx(),w=C&&C.w;if(w&&C.club!=null){const slot=opt.lu0.findIndex(c=>c&&c.id==='me');
+  const orig=pickXI(w,C.club,opt.form0||clubForm(C.club),{ids:clubIds(w,C.club).filter(id=>id!=='me')}),inLu=new Set(opt.lu0.map(c=>c&&c.id));
+  const id=orig[slot]!=null&&!inLu.has(orig[slot])?orig[slot]:orig.find(x=>!inLu.has(x));if(id!=null)out=pcard(w,id)}}}catch(e){}
+ const res=_pm(a,b,opt,...r);
+ try{if(out&&M&&!M.demo&&M.pro&&cineOK()){const p=M.pro;(M.subQ=M.subQ||[]).push({p,old:{skin:clamp(out.sk|0,0,SKIN.length-1),hair:clamp(out.hc|0,0,HAIR.length-1),hs:out.hs|0,bd:out.bd|0,ey:out.ey|0,num:out.num,nm:out.nm,sl:out.sl|0,so:out.so|0,tu:out.tu|0,bc:out.bc|0,team:p.team,role:p.role,x:p.x,y:p.y}})}}catch(e){}
+ return res}}

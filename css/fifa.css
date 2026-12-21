@@ -74,3 +74,28 @@ body.cinema #hud,body.cinema #touch,body.cinema #pz,body.cinema #cb{visibility:h
 .luinfo{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin:2px 0 4px;font:700 10.5px Barlow,sans-serif;color:rgba(255,255,255,.8)}
 .luinfo .lfm{background:#f5c518;color:#0b1220;box-shadow:inset 3px 0 0 var(--c,#f5c518);padding:1px 7px;border-radius:4px;font:900 12px 'Barlow Condensed',sans-serif;letter-spacing:.04em}
 .luinfo b{color:#fff}.luinfo .lcap{color:#ffd23f}
+/* avançar até entrar: botão largo embaixo, no centro (assistindo do banco os controles ficam escondidos) */
+#ffsub{top:auto;bottom:max(14px,env(safe-area-inset-bottom));left:50%;right:auto;transform:translateX(-50%);width:auto;height:40px;padding:0 18px;border-radius:99px;background:linear-gradient(90deg,#f5c518,#ffdf5a);color:#111;font:900 14px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.04em;z-index:5;border:0;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+#ffsub:not([hidden]){display:grid}
+body.intro #ffsub,body.cinema #ffsub{visibility:hidden}
+/* página de treino */
+.trs{display:flex;flex-direction:column;gap:3px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);border-left:3px solid #8a94a6;margin-bottom:6px}
+.trs b{font:800 14px Barlow,sans-serif}.trs small{font:600 11px Barlow,sans-serif;opacity:.75}
+.trs.now{border-color:#3ecf6e;background:rgba(62,207,110,.1)}.trs.now b{color:#3ecf6e}.trs.ok{border-color:#f5c518}.trs.miss{border-color:#e04848}.trs.miss b{color:#ff8a8a}
+.trs .up{color:#3ecf6e;font-weight:800}.trs .dn{color:#ff6b6b;font-weight:800}
+.trrec{display:flex;align-items:center;gap:4px;margin:6px 0}.trrec small{font:700 10px Barlow,sans-serif;text-transform:uppercase;opacity:.6;margin-right:4px}
+.trrec i{font:800 11px Barlow,sans-serif;font-style:normal;color:#0b1220;padding:2px 6px;border-radius:5px}
+.evbig.has{animation:evpulse 1.6s ease-in-out infinite}@keyframes evpulse{50%{filter:brightness(1.25)}}
+.trnote.today{color:#3ecf6e;font-weight:800;cursor:pointer}
+/* escolha do capitão (técnico) */
+.cpkb{width:min(760px,96vw);max-height:94vh;display:flex;flex-direction:column}
+.cpkg{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin:6px 0}
+.cpki{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 4px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#fff;cursor:pointer}
+.cpki b{font:800 12px Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.cpki small{font:600 10px Barlow,sans-serif;opacity:.7}
+.cpki em{position:absolute;top:4px;left:4px;font:800 8.5px Barlow,sans-serif;font-style:normal;text-transform:uppercase;background:#3ecf6e;color:#0b1220;padding:1px 5px;border-radius:99px}
+.cpki.c1{border-color:#f5c518;background:rgba(245,197,24,.15)}.cpki.c2{border-color:#9fb4d8;background:rgba(159,180,216,.12)}
+.cpkbust{position:relative}.cpkbust .cband{position:absolute;right:-6px;bottom:0}
+.cpkbtn{margin:0 0 6px;position:relative}.cpkbtn.need{border-color:#f5c518;color:#f5c518}.cpkbtn .dot{position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:#ff4d4d}
+.capbox.cpkb{width:min(780px,96vw)!important;max-width:none!important;align-items:stretch!important}
+.cpkb .cpkg{width:100%;align-self:stretch;max-height:58vh}
+.cpkb .caph{align-self:center}.cpkb>.note{text-align:center}
