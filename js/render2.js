@@ -127,7 +127,8 @@ function drawMan(p,kit,sx,sy,k,dirO){
  if(u>1.1&&!ref&&view!=='b'&&(view==='f'||dir>0)){const im=crestImg(kit.logo);if(im){const cs=Math.max(1.55*u,2.6);const cx=view==='f'?tw*u*.17:dir*(tw/2*u-.35*u)-cs;ctx.drawImage(im,cx,-15.2*u+low,cs,cs)}}
  if(pose===7)arms();
  if(pose!==7)arms('f');
- if(view==='s'||!drawHeadImg(p,0,-17.8*u+low,2.05*u,view,'h'))drawHead(dir*.3*u,-17.8*u+low,2.05*u,dir,p);
+ // de perto (closes, "fique de olho") usa o rosto do perfil também de lado
+ if((view==='s'&&u<2.4)||!drawHeadImg(p,0,-17.8*u+low,2.05*u,view==='s'?'f':view,'h'))drawHead(dir*.3*u,-17.8*u+low,2.05*u,dir,p);
  if(pose===7&&pt>.2){const a=.88+.14*Math.sin(pt*6),r=1.5*u*a,hx=0,hy=-25*u;ctx.fillStyle='#ff3b5c';ctx.beginPath();ctx.moveTo(hx,hy+r*1.1);ctx.bezierCurveTo(hx-r*2,hy-r*.4,hx-r*.9,hy-r*1.8,hx,hy-r*.6);ctx.bezierCurveTo(hx+r*.9,hy-r*1.8,hx+r*2,hy-r*.4,hx,hy+r*1.1);ctx.fill()}
  ctx.restore();ctx.restore()}
 

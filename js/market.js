@@ -19,7 +19,7 @@ function freeNum(w,club,pref,pos){const tk=takenNums(w,club,null);if(pref&&!tk[p
 // tenta fechar um negócio: o comprador busca reforçar o setor mais fraco do time titular
 function tryDeal(L,x,W,nx){const w=L.w,mk=w.mk,clubs=ALLC.filter(c=>!mk.lock.includes(c));
  const tot=clubs.reduce((s,c)=>s+Math.max(0,mk.bud[c]||0),0);if(tot<5e6)return null;let r=rnd()*tot,buyer=clubs[0];for(const c of clubs){r-=Math.max(0,mk.bud[c]||0);if(r<=0){buyer=c;break}}
- if(clubIds(w,buyer).length>=34)return null;
+ if(clubIds(w,buyer).length>=(typeof MK_CAP==='number'?MK_CAP:34))return null;
  const xi=pickXI(w,buyer,clubForm(buyer)).filter(id=>id!=null),busy=new Set(mk.deals.filter(d=>!d.done).map(d=>d.id));
  const weak=xi.slice().sort((a,b)=>w.pl[a].o-w.pl[b].o)[(rnd()*3)|0];if(weak==null)return null;
  const wp=pbase(w,weak).pos,wl=POS_LINE[wp],th=w.pl[weak].o+2,bs=clubStr(w,buyer),top6=c=>mk.rank&&mk.rank.indexOf(c)<6,winter=W&&W.k==='winter';let best=null,bsc=-1e9;
