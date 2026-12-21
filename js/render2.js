@@ -92,25 +92,25 @@ function drawMan(p,kit,sx,sy,k,dirO){
    fx=s*.45*u*(1-run)+dir*Math.sin(a)*stride;fy=-.6*u-up;ang=dir*Math.min(.65,up/(2.4*u))*(Math.sin(a)<0?1:-.45);const r=ik(s*.35*u,hip,fx,fy,4.25*u,4.25*u,-dir);kx=r[0];ky=r[1];fx=r[2];fy=r[3]}
   ctx.strokeStyle=skin;ctx.lineWidth=1.75*u;ctx.beginPath();ctx.moveTo(s*.35*u,hip);ctx.lineTo(kx,ky);ctx.lineTo(fx,fy);ctx.stroke();
   ctx.strokeStyle=sock;ctx.lineWidth=1.9*u;ctx.beginPath();
-  if(p.so===1){ctx.moveTo(s*.35*u+(kx-s*.35*u)*.86,hip+(ky-hip)*.86);ctx.lineTo(kx,ky)}else ctx.moveTo(kx+(fx-kx)*(p.so===2?.8:.22),ky+(fy-ky)*(p.so===2?.8:.22));
+  if(p.so===1){ctx.moveTo(s*.35*u+(kx-s*.35*u)*.86,hip+(ky-hip)*.86);ctx.lineTo(kx,ky)}else ctx.moveTo(kx+(fx-kx)*(p.so===2?.55:.22),ky+(fy-ky)*(p.so===2?.55:.22));
   ctx.lineTo(fx,fy-.2*u);ctx.stroke();
   drawBoot(fx,fy,dir,u,boot,ang)}
  // calção
  ctx.fillStyle=shorts;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(-2.8*u,hip-1.9*u,5.6*u,3.6*u,.8*u);else ctx.rect(-2.8*u,hip-1.9*u,5.6*u,3.6*u);ctx.fill();
  // tronco inclinado na corrida
  ctx.save();ctx.translate(0,hip);ctx.rotate(dir*(.08*run+.14*spr));ctx.translate(0,-hip-bob*.2);
- const arms=()=>{for(const s of[1,-1]){const h=poseHands(pose,pt,s,dir,u,0);let ax,ay,bx,by,ex,ey;
+ const arms=(only)=>{for(const s of[1,-1]){const lay=view==='s'?(s===1?'b':'f'):'f';if(only&&only!==lay)continue;const h=poseHands(pose,pt,s,dir,u,0);let ax,ay,bx,by,ex,ey;
   if(h){ax=h[0];ay=h[1]+low;bx=h[2];by=h[3]+low;if(h.length>4){ex=h[4];ey=h[5]+low}else{ex=ax+(bx-ax)*.5;ey=ay+(by-ay)*.5}}
-  else{const a=p.ph+(s>0?Math.PI:0),th=Math.sin(a)*(.55+.45*spr)*run,be=.25+1.25*run,L1=3.3*u,L2=3*u;ax=s*.5*u;ay=-15*u+low;
-   ex=ax+dir*Math.sin(th)*L1;ey=ay+Math.cos(th)*L1;bx=ex+dir*Math.sin(th+be)*L2;by=ey+Math.cos(th+be)*L2}
+  else{const a=p.ph+(s>0?Math.PI:0),th=Math.sin(a)*(.55+.45*spr)*run,be=.25+1.25*run,L1=3.3*u,L2=3*u;const fv=view!=='s';ax=fv?s*(tw/2*u+.35*u):s*.5*u-dir*.2*u;ay=-15*u+low;
+   ex=ax+(fv?s*.35*u:dir*Math.sin(th)*L1);ey=ay+Math.cos(th)*L1*(fv?.95:1);bx=ex+(fv?s*.2*u:dir*Math.sin(th+be)*L2);by=ey+(fv?Math.cos(th)*L2*.92:Math.cos(th+be)*L2)}
   ctx.strokeStyle=skin;ctx.lineWidth=1.45*u;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(ex,ey);ctx.lineTo(bx,by);ctx.stroke();
   ctx.strokeStyle=ref?'#151515':sleeve;ctx.lineWidth=1.7*u;ctx.beginPath();ctx.moveTo(ax,ay);
   if(p.sl||gk){ctx.lineTo(ex,ey);ctx.lineTo(bx-(bx-ex)*.14,by-(by-ey)*.14)}else ctx.lineTo(ax+(ex-ax)*.62,ay+(ey-ay)*.62);ctx.stroke();
   if(pose===13&&s===dir&&p.card){ctx.fillStyle=p.card==='y'?'#ffd400':'#e0242b';ctx.fillRect(bx-1*u,by-2.6*u,2*u,2.8*u)}
   if(pose===10&&s===1){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-24*u+low,1.7*u,0,7);ctx.fill();ctx.strokeStyle='#333';ctx.lineWidth=.3*u;ctx.stroke()}}};
  if(view==='f'&&!ref)drawHeadImg(p,0,-17.8*u+low,2.05*u,'f','b');
- if(pose!==7)arms();
  const tb=p.tu?-10.1*u:-9.1*u,tw=p.tu?6:6.4,tx0=-tw/2*u,ty0=-16*u+low,th=tb-(-16*u);
+ if(pose!==7)arms('b');
  ctx.fillStyle=shirt;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(tx0,ty0,tw*u,th,1.4*u);else ctx.rect(tx0,ty0,tw*u,th);ctx.fill();
  if(!gk&&!ref&&K.pat&&K.pat!=='plain'&&K.pat!=='sleeves'){ctx.save();ctx.clip();torsoPattern(K,tx0,ty0,tw*u,th,u);ctx.restore()}
  ctx.strokeStyle=trim;ctx.lineWidth=.6*u;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(tx0,ty0,tw*u,th,1.4*u);else ctx.rect(tx0,ty0,tw*u,th);ctx.stroke();
@@ -125,6 +125,7 @@ function drawMan(p,kit,sx,sy,k,dirO){
  // escudo no peito esquerdo de quem veste: aparece de frente e, de lado, só quando esse lado está virado para a câmera
  if(u>1.1&&!ref&&view!=='b'&&(view==='f'||dir>0)){const im=crestImg(kit.logo);if(im){const cs=Math.max(1.55*u,2.6);const cx=view==='f'?tw*u*.17:dir*(tw/2*u-.35*u)-cs;ctx.drawImage(im,cx,-15.2*u+low,cs,cs)}}
  if(pose===7)arms();
+ if(pose!==7)arms('f');
  if(view==='s'||!drawHeadImg(p,0,-17.8*u+low,2.05*u,view,'h'))drawHead(dir*.3*u,-17.8*u+low,2.05*u,dir,p);
  if(pose===7&&pt>.2){const a=.88+.14*Math.sin(pt*6),r=1.5*u*a,hx=0,hy=-25*u;ctx.fillStyle='#ff3b5c';ctx.beginPath();ctx.moveTo(hx,hy+r*1.1);ctx.bezierCurveTo(hx-r*2,hy-r*.4,hx-r*.9,hy-r*1.8,hx,hy-r*.6);ctx.bezierCurveTo(hx+r*.9,hy-r*1.8,hx+r*2,hy-r*.4,hx,hy+r*1.1);ctx.fill()}
  ctx.restore();ctx.restore()}
@@ -166,7 +167,7 @@ function liveScene(){
  if(M.state==='goal'&&M.cel&&M.cel.p&&M.stateT>.5){const c=M.cel.p;fx=c.x;fy=c.y}
  if(M.state==='foul'&&M.foul){fx=M.foul.x;fy=M.foul.y}
  if(M.intro&&M.intro.sp){const c=M.intro.sp,k=M.intro.k||0;fx=W/2+(c.x-W/2)*k;fy=H/2+(c.y-H/2)*k}
- return{players:M.players,ball:b,kits:[M.teams[0].kit,M.teams[1].kit],ctrl:M.spCam?null:ctrl,charge:M.charging?M.charge:0,fx,fy,ref:M.ref}}
+ return{players:M.players,ball:b,kits:[M.teams[0].kit,M.teams[1].kit],ctrl:M.spCam?null:ctrl,charge:M.charging?M.charge:(M.pch!=null?Math.max(.02,M.pch):0),fx,fy,ref:M.ref}}
 // trilha do dedo e dica na cobrança
 const _drawScene=drawScene;
 drawScene=function(sc,mode,clean){_drawScene(sc,mode,clean);if(!M||M.demo||mode!=='set')return;const sp=M.sp;if(!sp)return;

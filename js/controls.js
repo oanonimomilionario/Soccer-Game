@@ -4,19 +4,19 @@
 I.act=null;I.chip=false;
 function bindAct(id,b){const old=$(id);if(!old)return;const el=old.cloneNode(true);old.replaceWith(el);let y0=0,lob=false;
  el.insertAdjacentHTML('beforeend','<i class="tup">⇡</i>');
- el.addEventListener('pointerdown',e=>{sfx.init();el.setPointerCapture(e.pointerId);y0=e.clientY;lob=false;el.classList.add('on');el.classList.remove('up');if(b!=='b')press(b);e.preventDefault()});
+ el.addEventListener('pointerdown',e=>{sfx.init();el.setPointerCapture(e.pointerId);y0=e.clientY;lob=false;el.classList.add('on');el.classList.remove('up');if(b!=='b')press(b);if(b!=='a'&&M&&M.ctrl&&M.ball.owner===M.ctrl)M.pch=0;e.preventDefault()});
  el.addEventListener('pointermove',e=>{if(!el.classList.contains('on'))return;if(y0-e.clientY>26){if(!lob){lob=true;el.classList.add('up')}}else if(y0-e.clientY<14&&lob){lob=false;el.classList.remove('up')}});
  const up=()=>{if(!el.classList.contains('on'))return;el.classList.remove('on','up');
   if(b==='a'){I.chip=lob;release('a')}
-  else if(b==='b'){I.act={k:'pass',lob};press('b');setTimeout(()=>release('b'),50)}
-  else{I.act={k:'thru',lob};release('c')}};
+  else if(b==='b'){I.act={k:'pass',lob,pw:M&&M.pch!=null?M.pch:.45};if(M)M.pch=null;press('b');setTimeout(()=>release('b'),50)}
+  else{I.act={k:'thru',lob,pw:M&&M.pch!=null?M.pch:.45};if(M)M.pch=null;release('c')}};
  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('lostpointercapture',up)}
 bindAct('bA','a');bindAct('bB','b');bindAct('bC','c');
 // teclado: J passe, L cruzamento, H enfiada, Y enfiada alta, K chute, U cavadinha
 Object.assign(KB,{KeyH:'c',KeyY:'c',KeyU:'a'});
-addEventListener('keydown',e=>{if(e.repeat||!M)return;const c=e.code;
- if(c==='KeyJ'||c==='Space'||c==='KeyZ')I.act={k:'pass',lob:false};else if(c==='KeyL'||c==='KeyC')I.act={k:'pass',lob:true};
- else if(c==='KeyH')I.act={k:'thru',lob:false};else if(c==='KeyY')I.act={k:'thru',lob:true};else if(c==='KeyU')I.chip=true;else if(c==='KeyK'||c==='KeyX')I.chip=false},true);
+const KACT={KeyJ:['pass',0],Space:['pass',0],KeyZ:['pass',0],KeyL:['pass',1],KeyC:['pass',1],KeyH:['thru',0],KeyY:['thru',1]};
+addEventListener('keydown',e=>{if(e.repeat||!M)return;const c=e.code;if(KACT[c]){if(M.ctrl&&M.ball.owner===M.ctrl)M.pch=0}else if(c==='KeyU')I.chip=true;else if(c==='KeyK'||c==='KeyX')I.chip=false},true);
+addEventListener('keyup',e=>{if(!M)return;const k=KACT[e.code];if(k){I.act={k:k[0],lob:!!k[1],pw:M.pch!=null?M.pch:.45};M.pch=null}},true);
 {const _stC=step;step=function(dt){_stC(dt);I.act=null}}
 // bola enfiada: no espaço à frente de quem pode correr, na direção do analógico
 function userThrough(p,lob){const T=M.teams[p.team],d=T.dir;let dx=I.wx,dy=I.wy;if(hyp(dx,dy)<.25){dx=d;dy=0}const n=hyp(dx,dy)||1;dx/=n;dy/=n;
