@@ -60,6 +60,7 @@ function torsoPattern(kit,x,y,w,h,u){const c2=kit.c2;ctx.fillStyle=c2;
   case'vstripes':{const n=5,sw=w/n;for(let i=1;i<n;i+=2)ctx.fillRect(x+i*sw,y,sw,h);break}
   case'hoops':{const n=5,sh=h/n;for(let i=1;i<n;i+=2)ctx.fillRect(x,y+i*sh,w,sh);break}
   case'halves':ctx.fillRect(x+w/2,y,w/2,h);break;
+  case'diag':ctx.beginPath();ctx.moveTo(x+w,y);ctx.lineTo(x+w,y+h);ctx.lineTo(x,y+h);ctx.closePath();ctx.fill();break;
   case'band':ctx.fillRect(x,y+h*.24,w,h*.22);break;
   case'cband':ctx.fillRect(x+w*.36,y,w*.28,h);break;
   case'sash':ctx.beginPath();ctx.moveTo(x,y+h*.05);ctx.lineTo(x+w*.32,y);ctx.lineTo(x+w,y+h*.75);ctx.lineTo(x+w,y+h);ctx.lineTo(x+w*.7,y+h);ctx.lineTo(x,y+h*.3);ctx.fill();break;
@@ -83,17 +84,16 @@ function drawMan(p,kit,sx,sy,k,dirO){
  ctx.lineCap='round';ctx.lineJoin='round';
  const bob=Math.abs(Math.cos(p.ph))*.6*u*run,hip=-8.6*u+low-bob;
  // pernas: coxa e canela com joelho dobrando para a frente; o pé sobe quando a perna volta
- for(const s of[1,-1]){let kx,ky,fx,fy;
+ for(const s of[1,-1]){let kx,ky,fx,fy,ang=0;
   if(pose===2){kx=s*1.5*u;ky=-1*u;fx=-dir*3.6*u+s*.5*u;fy=-.5*u}
   else if(pose===3&&pt>=.6){fx=s*2.6*u;fy=-.6*u;kx=s*1.9*u;ky=-4.6*u}
   else{const a=p.ph+(s>0?0:Math.PI),stride=(3.9+2.4*spr)*u*run,up=Math.max(0,Math.cos(a-.5))*(1.5+2.2*spr)*u*run;
-   fx=s*.45*u*(1-run)+dir*Math.sin(a)*stride;fy=-.6*u-up;const r=ik(s*.35*u,hip,fx,fy,4.25*u,4.25*u,-dir);kx=r[0];ky=r[1];fx=r[2];fy=r[3]}
+   fx=s*.45*u*(1-run)+dir*Math.sin(a)*stride;fy=-.6*u-up;ang=dir*Math.min(.65,up/(2.4*u))*(Math.sin(a)<0?1:-.45);const r=ik(s*.35*u,hip,fx,fy,4.25*u,4.25*u,-dir);kx=r[0];ky=r[1];fx=r[2];fy=r[3]}
   ctx.strokeStyle=skin;ctx.lineWidth=1.75*u;ctx.beginPath();ctx.moveTo(s*.35*u,hip);ctx.lineTo(kx,ky);ctx.lineTo(fx,fy);ctx.stroke();
   ctx.strokeStyle=sock;ctx.lineWidth=1.9*u;ctx.beginPath();
-  if(p.so===1){ctx.moveTo(s*.35*u+(kx-s*.35*u)*.86,hip+(ky-hip)*.86);ctx.lineTo(kx,ky)}else ctx.moveTo(kx+(fx-kx)*(p.so===2?.62:.22),ky+(fy-ky)*(p.so===2?.62:.22));
+  if(p.so===1){ctx.moveTo(s*.35*u+(kx-s*.35*u)*.86,hip+(ky-hip)*.86);ctx.lineTo(kx,ky)}else ctx.moveTo(kx+(fx-kx)*(p.so===2?.8:.22),ky+(fy-ky)*(p.so===2?.8:.22));
   ctx.lineTo(fx,fy-.2*u);ctx.stroke();
-  if(p.so===2){ctx.strokeStyle='#f2f2f2';ctx.lineWidth=1.25*u;ctx.beginPath();ctx.moveTo(kx+(fx-kx)*.4+dir*.25*u,ky+(fy-ky)*.4);ctx.lineTo(kx+(fx-kx)*.6+dir*.25*u,ky+(fy-ky)*.6);ctx.stroke()}
-  ctx.fillStyle=boot;ctx.beginPath();ctx.ellipse(fx+dir*.75*u,fy+.15*u,1.5*u,.72*u,0,0,7);ctx.fill()}
+  drawBoot(fx,fy,dir,u,boot,ang)}
  // calção
  ctx.fillStyle=shorts;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(-2.8*u,hip-1.9*u,5.6*u,3.6*u,.8*u);else ctx.rect(-2.8*u,hip-1.9*u,5.6*u,3.6*u);ctx.fill();
  // tronco inclinado na corrida
@@ -172,3 +172,15 @@ function unprojGoal(sx,sy){const sd=(sx-cw/2)/cam.F,up=(cam.cy-sy)/cam.F,sp=M.sp
  // P(dep) = C + dep*(fwd*ca + right*sd + upv*up) com fwd horizontal (fxh,fyh), upv inclui a componente horizontal sa
  const ax=cam.fxh*(cam.ca+up*cam.sa)+cam.rx*sd,ay=cam.fyh*(cam.ca+up*cam.sa)+cam.ry*sd,az=-cam.sa+up*cam.ca;
  if(Math.abs(ax)<1e-4)return null;const dep=(gx-cam.Cx)/ax;if(dep<=0)return null;return[cam.Cy+ay*dep,cam.Cz+az*dep]}
+
+// chuteira de verdade: calcanhar arredondado, cano baixo no tornozelo, bico afinando, solado com travas
+function drawBoot(x,y,dir,u,col,ang){ctx.save();ctx.translate(x,y+.05*u);ctx.rotate(ang||0);ctx.scale(dir,1);
+ const dark=lightC(col)?'#3a3f47':'#050505',acc=lightC(col)?'#1d4ed8':'#f2f2f2';
+ ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(-.55*u,-1.05*u);ctx.quadraticCurveTo(-1.2*u,-.85*u,-1.05*u,-.05*u);ctx.quadraticCurveTo(-1*u,.32*u,-.6*u,.34*u);
+ ctx.lineTo(1.85*u,.34*u);ctx.quadraticCurveTo(2.55*u,.3*u,2.45*u,-.12*u);ctx.quadraticCurveTo(2.25*u,-.5*u,1.35*u,-.68*u);ctx.quadraticCurveTo(.65*u,-.82*u,.35*u,-1.1*u);ctx.closePath();ctx.fill();
+ // solado e travas
+ ctx.fillStyle=dark;ctx.beginPath();ctx.moveTo(-.95*u,.12*u);ctx.lineTo(2.35*u,.14*u);ctx.quadraticCurveTo(2.5*u,.3*u,1.85*u,.42*u);ctx.lineTo(-.6*u,.42*u);ctx.quadraticCurveTo(-.95*u,.38*u,-.95*u,.12*u);ctx.fill();
+ if(u>1.6)for(const sx of[-.55,.35,1.15,1.85]){ctx.fillRect((sx-.12)*u,.4*u,.24*u,.22*u)}
+ // detalhe lateral da marca
+ if(u>1.2){ctx.strokeStyle=acc;ctx.lineWidth=Math.max(.6,.26*u);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-.45*u,-.3*u);ctx.quadraticCurveTo(.6*u,.02*u,1.7*u,-.38*u);ctx.stroke()}
+ ctx.restore()}

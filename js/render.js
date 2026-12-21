@@ -47,7 +47,7 @@ function drawStadium(kits){
  const top=proj(W/2,-40-10*15,90);if(top){ctx.fillStyle='#0a0d14';ctx.fillRect(0,0,cw,Math.max(0,top[1]));
   for(const lx of[-150,W/2-260,W/2+260,W+150]){const q=proj(lx,-200,140);if(!q)continue;const r=Math.max(6,q[2]*14);const gg=ctx.createRadialGradient(q[0],q[1],0,q[0],q[1],r*4);gg.addColorStop(0,'rgba(255,255,240,.9)');gg.addColorStop(.2,'rgba(255,255,220,.25)');gg.addColorStop(1,'rgba(255,255,220,0)');ctx.fillStyle=gg;ctx.fillRect(q[0]-r*4,q[1]-r*4,r*8,r*8)}}
  // placas de publicidade
- const lgA=M&&M.teams&&lgOf(M.teams[0].i)==='ll'?['#ff4b44','LALIGA']:M&&M.teams&&!TEAMS[M.teams[0].i].g?['#c8102e','SELEÇÕES']:['#c8102e','PREMIER'],ads=[['#1a3d8f','SOCCERGAME'],lgA,['#111','SOCCERGAME'],['#f2b705','GOL!'],['#0b8a3e','SOCCERGAME']];
+ const lgA=M&&M.teams&&lgOf(M.teams[0].i)==='ll'?['#ff4b44','LALIGA']:M&&M.teams&&lgOf(M.teams[0].i)==='l1'?['#091c3e','LIGUE 1']:M&&M.teams&&!TEAMS[M.teams[0].i].g?['#c8102e','SELEÇÕES']:['#c8102e','PREMIER'],ads=[['#1a3d8f','SOCCERGAME'],lgA,['#111','SOCCERGAME'],['#f2b705','GOL!'],['#0b8a3e','SOCCERGAME']];
  for(let i=0;i<13;i++){const x0=-60+i*100,x1=x0+98,a=ads[i%ads.length];poly([[x0,-14,0],[x1,-14,0],[x1,-14,9],[x0,-14,9]]);ctx.fillStyle=a[0];ctx.fill();
   const q=proj(x0+49,-14,4.5);if(q){ctx.fillStyle=a[0]==='#f2b705'?'#111':'#fff';ctx.font=`800 ${Math.max(6,q[2]*6.2)}px 'Barlow Condensed',sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(a[1],q[0],q[1])}}
  ctx.textBaseline='alphabetic';

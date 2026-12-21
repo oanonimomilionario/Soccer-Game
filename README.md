@@ -3,7 +3,7 @@
 Jogo de futebol que roda no navegador e pode ser instalado no celular ou no computador como um app (funciona offline depois da primeira abertura).
 
 - 5 níveis de dificuldade, partidas 11 contra 11, câmera de transmissão e replays
-- Premier League e LaLiga 26/27 com elencos completos, Champions League no formato atual e Copa do Mundo com 48 seleções
+- Premier League, LaLiga e Ligue 1 26/27 com elencos completos, Champions League no formato atual e Copa do Mundo com 48 seleções
 - Carreira de jogador e de técnico, mercado de transferências, evolução dos jogadores
 - Faltas, cartões e suspensões, pênaltis e faltas com o chute desenhado com o dedo
 - 6 idiomas: português, inglês, espanhol, francês, italiano e alemão

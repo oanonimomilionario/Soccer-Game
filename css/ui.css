@@ -522,3 +522,4 @@ body.setp #touch{visibility:hidden}
 .drbig b{font-size:clamp(17px,min(5.4vh,2.9vw),40px)!important;min-width:0}
 .drow b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .btn.big .tx{min-width:0}.btn.big .tx>span,.btn.big .tx{overflow:hidden;text-overflow:ellipsis}
+.seg img.lgi{height:20px;width:auto;max-width:56px;object-fit:contain;display:block;margin:auto}.seg button.sel img.lgi{filter:invert(1)}

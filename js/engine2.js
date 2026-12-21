@@ -394,3 +394,8 @@ function aiPass(p,mode){
  if(!best){if(mode==='cross'){const gx=d>0?W:0;kickAt(p,gx-d*(90+rnd()*40),H/2+(rnd()-.5)*90,380,140,ai.passErr,'pass');return true}return false}
  const dist=hyp(best.x-p.x,best.y-p.y),pt=passPt(p,best,false);
  passTo(p,best,mode==='cross'||dist>270||laneTo(p.x,p.y,pt[0],pt[1],p.team)<11,ai.passErr*p.pas);p.run=mode==='fwd'||mode==='any'?(rnd()<.4*ai.crea?1.3:0):0;return true}
+
+// Ligue 1: calção, meião e padrão das camisas
+Object.assign(KITS,{OLM:{sh:'#ffffff',so:'#ffffff'},ASM:{p:'diag',sh:'#ffffff',so:'#e30613'},OLY:{sh:'#ffffff',so:'#ffffff'},NIC:{p:'vstripes',sh:'#111111',so:'#111111'},REN:{sh:'#111111',so:'#111111'},
+ STR:{sh:'#ffffff',so:'#009fe3'},BST:{sh:'#e2001a',so:'#e2001a'},TOU:{sh:'#5c2d91',so:'#5c2d91'},PFC:{sh:'#1b2a4e',so:'#1b2a4e'},AUX:{sh:'#ffffff',so:'#ffffff'},ANG:{p:'vstripes',sh:'#111111',so:'#111111'},
+ LOR:{sh:'#111111',so:'#f58220'},HAC:{p:'halves',sh:'#0b2a4a',so:'#0b2a4a'},LMF:{sh:'#e2001a',so:'#e2001a'},TRO:{sh:'#1d4f91',so:'#ffffff'},LIL:{sh:'#1d2a5b',so:'#e01e13'},PSG:{p:'cband',sh:'#004170',so:'#004170'}});
