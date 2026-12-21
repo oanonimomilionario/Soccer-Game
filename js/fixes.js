@@ -51,5 +51,5 @@ K('watchOutSub','Fora da lista · 1× a 3×, formações na pausa','Not in the s
 K('pickClubFirst','Escolha um clube para assinar','Pick a club to sign for','Elige un club para firmar','Choisis un club','Scegli un club','Wähle einen Verein');
 /* ---------- botões das telas sobrepostas (capitão, Bola de Ouro, taça, ⏭) ---------- */
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.disabled)return;
- const own=new Set(['ui','rv','ph','pz','cb','skip','bnch','arr','spd','trn']);if(!el.isConnected||e.composedPath().some(n=>n&&n.id&&own.has(n.id)))return;// esses já têm o próprio tratamento
+ const own=new Set(['ui','rv','ph','pz','cb','skip','bnch','arr','spd','trn','cfm']);if(!el.isConnected||e.composedPath().some(n=>n&&n.id&&own.has(n.id)))return;// esses já têm o próprio tratamento
  try{sfx.init();sfx.click()}catch(x){}const f=ACT[el.dataset.act];if(f){e.preventDefault();f(el.dataset.v,el)}});

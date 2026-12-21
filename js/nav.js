@@ -1,7 +1,8 @@
 // SoccerGame — navegação dos modos: "voltar" leva à tela inicial do modo; fechar o modo pede confirmação
-function confirmBox(msg,yes,onYes){let el=$('cfm');if(!el){el=document.createElement('div');el.id='cfm';document.body.appendChild(el)}
- el.hidden=false;el.innerHTML=`<div class="cfb"><b>${msg}</b><p>${t('closeModeD')}</p><div class="row">${btn(t('cancel'),'cfNo',{cls:'ghost'})}${btn(yes,'cfYes',{cls:'p'})}</div></div>`;
- el.onclick=e=>{const b=e.target.closest('[data-act]');if(e.target===el||b&&b.dataset.act==='cfNo'){el.hidden=true;return}if(b&&b.dataset.act==='cfYes'){el.hidden=true;onYes()}}}
+function confirmBox(msg,yes,onYes){let desc=t('closeModeD');if(typeof yes==='function'){onYes=yes;yes=t('confirm');desc=''}// aceita (pergunta, ação) e (pergunta, rótulo, ação)
+ let el=$('cfm');if(!el){el=document.createElement('div');el.id='cfm';document.body.appendChild(el)}
+ el.hidden=false;el.innerHTML=`<div class="cfb"><b>${msg}</b>${desc?`<p>${desc}</p>`:''}<div class="row">${btn(t('cancel'),'cfNo',{cls:'ghost'})}${btn(yes,'cfYes',{cls:'p'})}</div></div>`;
+ el.onclick=e=>{const b=e.target.closest('[data-act]');if(e.target===el||b&&b.dataset.act==='cfNo'){el.hidden=true;return}if(b&&b.dataset.act==='cfYes'){el.hidden=true;if(typeof onYes==='function')onYes()}}}
 // põe o botão fechar (X) na barra e troca o voltar
 function navBar(backAct,closeAct){const bar=document.querySelector('#ui .bar');if(!bar)return;const bk=bar.querySelector('.back');if(bk)bk.dataset.act=backAct;
  if(!bar.querySelector('.xclose')){const x=document.createElement('button');x.className='xclose';x.dataset.act=closeAct;x.setAttribute('aria-label',t('closeMode'));x.textContent='✕';bar.appendChild(x)}}
