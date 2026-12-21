@@ -955,3 +955,22 @@ body[data-cmp="cl"] #hud{background:linear-gradient(90deg,#0d1a4a,#16297a)}body[
 /* barra de abas da pausa: o botão de continuar nunca é cortado */
 .pzt{max-width:calc(100vw - 16px)}.pzt button{white-space:nowrap}.pzt .go{flex:none;padding:0 12px}
 .pzt button{flex:none!important;padding:0 10px}.pzt button span{overflow:visible}
+/* ===== segundas divisões: zonas, destino do clube, painel de acessos ===== */
+.zup>span:first-child{box-shadow:inset 3px 0 #3ecf6e}.zpo>span:first-child{box-shadow:inset 3px 0 #4c8dff}
+.zdn>span:first-child{box-shadow:inset 3px 0 #e04848}.zpd>span:first-child{box-shadow:inset 3px 0 #ff9f1c}
+.divtg{flex:none;min-width:30px;border-radius:8px;background:rgba(255,255,255,.08);color:#fff;font:800 13px Barlow,sans-serif;border:1px solid rgba(255,255,255,.16);margin-left:4px}
+.divtg.on{background:#ffd23f;color:#111}
+.divfate{display:flex;align-items:center;gap:8px;font-weight:700}.divfate img{width:22px;height:22px;object-fit:contain}
+.divfate.up{color:#3ecf6e;border-color:rgba(62,207,110,.5)}.divfate.dn{color:#ff6b6b;border-color:rgba(255,107,107,.5)}
+#divov{position:fixed;inset:0;z-index:80;background:rgba(4,7,12,.82);display:flex;align-items:center;justify-content:center;padding:12px}
+.divbox{width:min(760px,96vw);max-height:92vh;display:flex;flex-direction:column;gap:8px;background:#0e1522;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px}
+.divbox h3{margin:0;font:800 20px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.divsc{overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px}
+.divrow{background:rgba(255,255,255,.04);border-radius:10px;padding:8px}.divrow header{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.divrow header img{width:22px;height:22px;object-fit:contain}.divrow header b{font-size:12px}.divrow header span{opacity:.5}
+.divl{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:12px;margin:2px 0}.divl i{font-style:normal;margin-right:6px}
+.divl span{font-weight:800;min-width:58px}.divl .up{color:#3ecf6e}.divl .dn{color:#ff6b6b}.divl .cr{width:18px;height:18px}
+.divpo{display:flex;flex-direction:column;font-size:11px;opacity:.85;margin-top:3px}.divpo span{font-weight:800;color:#4c8dff}
+.pkr.noint{opacity:.38;filter:grayscale(.8)}.pkr .nint{font:700 10px Barlow,sans-serif;color:#ff8a8a;text-transform:uppercase;margin-left:6px}
+.nintc{font:700 12px Barlow,sans-serif;color:#3ecf6e;text-transform:none;letter-spacing:0}
+.pkr.noint .stars{display:none}.pkr.noint em{display:none}

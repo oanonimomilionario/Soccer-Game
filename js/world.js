@@ -117,7 +117,7 @@ function switchLeague(L,lg){if(!lg||L.lg===lg||!L.ox||!L.ox[lg])return;const O=L
  L.lgh=O.hist;L.lg=lg;L.teams=O.teams;L.rounds=O.rounds;L.res=O.res}
 // saves antigos: cria as outras ligas e simula as rodadas que já passaram
 function ensureLeagues(L){if(!L||L.mode!=='liga')return;if(!L.lg)L.lg=lgOf(L.team)||'pl';if(!L.ox)L.ox={};ensureWorld(L.w);
- if(L.w.mk&&typeof mkInit==='function')mkInit(L.w,L.season);if(!L.cl&&typeof newCL==='function'){L.cl=newCL(L.season,CL_START,L.w);const D=curDate(L);for(const e of L.cl.ev)if(e.d<D)clRunEvent(L,e,null,null)}for(const k of LG_KEYS){if(k===L.lg||L.ox[k])continue;const O=L.ox[k]=newOx(k);for(let r=0;r<Math.min(L.round,O.rounds.length);r++)O.res.push(O.rounds[r].map(p=>{const m=simDetailed(L.w,p[0],p[1]);return{a:m.a,b:m.b,ga:m.ga,gb:m.gb}}))}}
+ if(L.w.mk&&typeof mkInit==='function')mkInit(L.w,L.season);if(!L.cl&&typeof newCL==='function'){L.cl=newCL(L.season,CL_START,L.w);const D=curDate(L);for(const e of L.cl.ev)if(e.d<D)clRunEvent(L,e,null,null)}for(const k of LG_KEYS){if(k===L.lg||L.ox[k])continue;const O=L.ox[k]=newOx(k);for(let r=0;r<Math.min(Math.round(L.round*O.rounds.length/Math.max(1,L.rounds.length)),O.rounds.length);r++)O.res.push(O.rounds[r].map(p=>{const m=simDetailed(L.w,p[0],p[1]);return{a:m.a,b:m.b,ga:m.ga,gb:m.gb}}))}}
 function fixtureOf(L,team){return L.rounds[L.round]&&L.rounds[L.round].find(p=>p.includes(team))}
 function table(L){const R={};for(const i of L.teams)R[i]={i,j:0,v:0,e:0,d:0,gp:0,gc:0,p:0,fm:[]};
  for(const rd of L.res)for(const m of rd){const A=R[m.a],B=R[m.b];A.j++;B.j++;A.gp+=m.ga;A.gc+=m.gb;B.gp+=m.gb;B.gc+=m.ga;
@@ -133,7 +133,8 @@ function advanceRound(L,userRes,ctx={}){
   const keep=p.includes(L.team)||(ctx.club!=null&&p.includes(ctx.club));
   out.push(keep?{a:r.a,b:r.b,ga:r.ga,gb:r.gb,pa:null,pb:null,ev:r.ev,motm:r.motm,rt:r.rt}:{a:r.a,b:r.b,ga:r.ga,gb:r.gb,pa:null,pb:null})}
  L.res.push(out);
- for(const k in L.ox||{}){const O=L.ox[k],rd=O.rounds[L.round];if(!rd||O.res.length>L.round)continue;O.res.push(rd.map(p=>{const r=simDetailed(w,p[0],p[1]);return{a:r.a,b:r.b,ga:r.ga,gb:r.gb}}))}
+ // as outras ligas andam na mesma proporção (ligas com 30, 34, 38 ou 46 rodadas terminam juntas)
+ for(const k in L.ox||{}){const O=L.ox[k],tg=Math.min(O.rounds.length,Math.round((L.round+1)*O.rounds.length/L.rounds.length));while(O.res.length<tg){const rd=O.rounds[O.res.length];O.res.push(rd.map(p=>{const r=simDetailed(w,p[0],p[1]);return{a:r.a,b:r.b,ga:r.ga,gb:r.gb}}))}}
  L.round++;
  if(L.round>=L.rounds.length){L.done=true;for(const k in L.ox||{}){const O=L.ox[k];while(O.res.length<O.rounds.length)O.res.push(O.rounds[O.res.length].map(p=>{const r=simDetailed(w,p[0],p[1]);return{a:r.a,b:r.b,ga:r.ga,gb:r.gb}}));const tb=table(O);O.hist.push({s:L.season,ch:tb[0].i,top:topOf(L,'g',1,k)[0]})}if(typeof worldTick==='function')worldTick(L,addDays(L.dates[L.dates.length-1],1));const tb=table(L);L.hist=L.hist||[];L.hist.push({s:L.season,pos:tb.findIndex(r=>r.i===L.team)+1,ch:tb[0].i,top:topOf(L,'g',1,L.lg||'pl')[0]})}
  return out}

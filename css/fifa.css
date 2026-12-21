@@ -1,0 +1,50 @@
+/* ===== NOVO VISUAL (estilo FIFA): menu com arte dos jogadores, navegação agrupada ===== */
+.fifa-bg{background:radial-gradient(120% 90% at 85% 10%,rgba(56,97,251,.22),transparent 55%),radial-gradient(90% 80% at 0% 100%,rgba(245,197,24,.12),transparent 60%),linear-gradient(160deg,#0a1324 0%,#060a14 70%)!important}
+.scr.fifa{display:flex;flex-direction:column;gap:8px;height:100%;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 6px max(14px,env(safe-area-inset-left));box-sizing:border-box}
+.ftop{display:flex;align-items:center;justify-content:space-between;flex:none}
+.fgrid{flex:1;min-height:0;display:grid;gap:10px;grid-template-columns:1.45fr 1fr 1fr;grid-template-rows:1fr 1fr;grid-template-areas:"a b c" "a d e"}
+.fgrid>.ft:nth-child(1){grid-area:a}.fgrid>.ft:nth-child(2){grid-area:b}.fgrid>.ft:nth-child(3){grid-area:c}.fgrid>.ft:nth-child(4){grid-area:d}.fgrid>.ft:nth-child(5){grid-area:e}
+.fgrid.sub{grid-template-areas:none;grid-template-rows:1fr;height:100%}
+.fgrid.sub.n2{grid-template-columns:1fr 1fr}.fgrid.sub.n3{grid-template-columns:1fr 1fr 1fr}
+.fgrid.sub>.ft{grid-area:auto!important}
+.ft{position:relative;overflow:hidden;border:0;padding:0;border-radius:14px;background:none;color:#fff;cursor:pointer;text-align:left;isolation:isolate;
+ clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%);transition:transform .18s ease,filter .18s ease}
+.ftbg{position:absolute;inset:0;z-index:-2;background:linear-gradient(135deg,var(--c) 0%,color-mix(in srgb,var(--c) 45%,var(--c2)) 38%,var(--c2) 100%)}
+.ftbg::before{content:'';position:absolute;inset:-20%;background:repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 2px,transparent 2px 22px);mix-blend-mode:overlay}
+.ftbg::after{content:'';position:absolute;left:-30%;top:-60%;width:80%;height:220%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:rotate(20deg)}
+.ft::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(3,6,12,.85) 0%,rgba(3,6,12,.35) 34%,transparent 60%),linear-gradient(90deg,rgba(3,6,12,.35),transparent 55%);pointer-events:none}
+.fart{position:absolute;z-index:-1;right:-2%;bottom:0;height:112%;width:auto;max-width:none;filter:drop-shadow(0 6px 18px rgba(0,0,0,.55));transition:transform .35s cubic-bezier(.2,.8,.2,1);transform-origin:bottom right;pointer-events:none}
+.fart.wide{height:100%;right:-6%}
+.ft:hover .fart,.ft:focus-visible .fart{transform:scale(1.05)}
+.ft:hover,.ft:focus-visible{transform:translateY(-2px);filter:brightness(1.08)}
+.ft:active{transform:scale(.985)}
+.ftx{position:absolute;left:14px;right:40%;bottom:12px;display:flex;flex-direction:column;gap:2px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.ft.big .ftx{right:45%}
+.ftx em{align-self:flex-start;font:800 10px/1 Barlow,sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;background:var(--c);color:#111;padding:4px 8px;border-radius:3px;margin-bottom:4px;text-shadow:none}
+.ftx b{font:900 clamp(18px,5.2vh,30px)/.95 'Barlow Condensed',Barlow,sans-serif;font-style:italic;text-transform:uppercase;letter-spacing:.01em}
+.ft.big .ftx b{font-size:clamp(28px,9.5vh,52px)}
+.ft.sm .ftx b{font-size:clamp(16px,4.4vh,24px)}
+.ftx small{font:600 clamp(10px,2.8vh,12.5px)/1.25 Barlow,sans-serif;opacity:.88;max-width:28ch}
+.ftbadge{position:absolute;top:10px;left:12px;font:800 10px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.06em;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25);padding:3px 8px;border-radius:99px}
+.fcont{display:flex;align-items:center;gap:8px;flex:none;overflow-x:auto;scrollbar-width:none}
+.fcl{font:800 10px Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.6;flex:none}
+.fci{display:flex;align-items:center;gap:8px;flex:none;background:linear-gradient(90deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14);border-left:3px solid #f5c518;border-radius:8px;padding:5px 12px 5px 8px;color:#fff;cursor:pointer}
+.fci .cr{width:24px;height:24px}.fci b{display:block;font:800 12px Barlow,sans-serif}.fci small{display:block;font:600 10px Barlow,sans-serif;opacity:.7}.fci i{font-style:normal;opacity:.6;margin-left:4px}
+.scr.fifa .mfoot{margin:0;flex:none}
+@media (max-height:420px){.fgrid{gap:7px}.ftx{left:11px;bottom:9px}.scr.fifa{gap:6px}}
+
+/* central: seções + subseções */
+.htabs.fnav{display:flex;gap:2px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:0 6px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));border-bottom:1px solid rgba(255,255,255,.08)}
+.htabs.fnav::-webkit-scrollbar{display:none}
+.htabs.fnav button{flex:none;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:rgba(255,255,255,.62);font:800 12px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.06em;position:relative;cursor:pointer}
+.htabs.fnav button .ico{width:16px;height:16px}
+.htabs.fnav button.sel{color:#fff;border-bottom-color:var(--acc,#f5c518);background:linear-gradient(0deg,color-mix(in srgb,var(--acc,#f5c518) 22%,transparent),transparent)}
+.htabs.fnav button:hover{color:#fff}
+.htabs.fnav .dot,.fsub .dot{position:absolute;top:6px;right:4px;width:7px;height:7px;border-radius:50%;background:#ff4d4d}
+.fsub{display:flex;gap:6px;padding:5px 10px;overflow-x:auto;scrollbar-width:none;flex:none}
+.fsub button{flex:none;position:relative;height:24px;padding:0 12px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:rgba(255,255,255,.8);font:700 11px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.05em;cursor:pointer}
+.fsub button.sel{background:#fff;color:#0b1220;border-color:#fff}
+.fsub .dot{top:-2px;right:-2px}
+.scr.hub.hasfsub{grid-template-rows:auto auto minmax(0,1fr);row-gap:4px}
+.scr.hub>.fsub{grid-column:1/-1;grid-row:2;padding:0 2px}
+.scr.hub.hasfsub>.stage{grid-row:3}
