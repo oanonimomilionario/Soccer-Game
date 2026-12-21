@@ -32,7 +32,7 @@ ACT.hadv=()=>{if(!HB.sel)return;const s=HB.sel;HB.sel=null;advAnim(s)};
 {const _nm2=nextMatchPanel;nextMatchPanel=function(C){let h=_nm2(C);const L=C.L;if(L.done)return h;const td=hubToday(L),nd=L.dates[L.round];if(!nd)return h;
  const left=Math.round((new Date(nd)-new Date(td))/864e5);const tag=left>0?`<div class="tag adt">${t('inDays',left)}</div>`:`<div class="tag adt up">${t('matchToday')}</div>`;
  h=h.replace('<div class="tag">',tag+'<div class="tag">');
- if(left>0){const st=nextStop(C,null),ab=btn(t('advance'),'advGo',{cls:'advb',ico:'cal',sub:st?t('ev_'+st.k):''});if(h.includes('<div class="row">'))h=h.replace('<div class="row">',`<div class="row">${ab}`);else h=h.replace(/<button[^>]*data-act="hsim"/,m=>`<div class="row">${ab}</div>`+m)}
+ if(left>0){const st=nextStop(C,null),ab=btn(t('advance'),'advGo',{cls:'advb',ico:'cal',sub:st?t('ev_'+st.k):''});if(h.includes('<div class="row">'))h=h.replace('<div class="row">',`<div class="row advr">${ab}</div><div class="row">`);else h=h.replace(/<button[^>]*data-act="hsim"/,m=>`<div class="row">${ab}</div>`+m)}
  return h}}
 // o treino só abre a partir do dia do treino (3 dias antes do jogo)
 {const _ta=trAvail;trAvail=function(C){const a=_ta(C);if(a&&!a.done&&hubToday(C.L)<a.d)a.locked=true;return a}}
