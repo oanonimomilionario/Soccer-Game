@@ -16,10 +16,10 @@ TABF.home=(base=>C=>{const r=base(C),{k,L,club,w}=C;if(k!=='pc'&&k!=='mc'&&k!=='
  else b=pnl(t('form'),`<div class="fm">${(table(L).find(x=>x.i===club)||{fm:[]}).fm.slice(-5).map(x=>`<i class="f${x}">${t('fm'+x)}</i>`).join('')}</div>`,{cls:'grow'});
  // tabela da competição do dia
  const cm=typeof myClEv==='function'&&!(k==='mc'&&mc.fired)?myClEv(L):null,nd=L.done?null:L.dates[L.round],clDay=cm&&L.cl&&(!nd||cm.e.d<=nd)&&cm.e.k==='lp';
- const rows=clDay?clTable(L.cl):table(L),ttl=clDay?'Champions League':LEAGUES[L.lg||'pl'].n;
+ const rows=clDay?(typeof compTable==='function'?compTable(L,cm):clTable(L.cl)):table(L),ttl=clDay?(typeof compName==='function'?compName(compOfEv(cm.e),L):'Champions League'):LEAGUES[L.lg||'pl'].n;
  const lg=L.lg||'pl',g=topOf(L,'g',5,lg),as=topOf(L,'a',5,lg);
  const news=(L.news||[]).slice(-6).reverse().map(n=>`<div class="hnw"><small>${fmtD(n.d,{day:'2-digit',month:'2-digit'})}</small><span>${t(n.k,...n.a.map(x=>typeof x==='string'?esc(x):x))}</span></div>`).join('')||`<p class="note">${t('noNews')}</p>`;
- const pages=[[t('topScorers'),podium(w,g,'g')],[t('topAssists'),podium(w,as,'a')],[t('news'),`<div class="hnws">${news}</div>`]];
+ const pages=[[t('topScorers'),podium(w,g,'g')],[t('topAssists'),podium(w,as,'a')],[t('news'),`<div class="hnws">${news}</div>`],...(typeof natTop==='function'?[[t('natTop',hubToday(L).slice(0,4)),podium(w,natTop(w,hubToday(L).slice(0,4),'g',5),'g')]]:[])];
  const car=`<div class="hcar" id="hcar">${pages.map(([h,x])=>`<div class="hpg"><h4>${h}</h4>${x}</div>`).join('')}</div><div class="hdots" id="hdots">${pages.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`;
  const c=pnl(ttl,miniTable(rows,club)+car,{cls:'grow hcol'});
  setTimeout(()=>{const el=$('hcar');if(!el)return;el.onscroll=()=>{const i=Math.round(el.scrollLeft/el.clientWidth);document.querySelectorAll('#hdots i').forEach((d,k)=>d.classList.toggle('on',k===i))}},0);

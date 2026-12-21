@@ -57,7 +57,7 @@ function money(v){const L=S.lang||'pt',dec=L==='en'?'.':',';if(v>=1e6){const m=v
 /* ---------- simulação detalhada ---------- */
 const WG={ST:4.6,LW:3,RW:3,AM:2.5,CM:1.2,DM:.55,CB:.55,LB:.4,RB:.4,GK:0},WA={AM:4,LW:3.4,RW:3.4,CM:2.4,ST:2,LB:1.6,RB:1.6,DM:1,CB:.4,GK:.05};
 function wpick(w,xi,tab,excl){let tot=0;const ws=xi.map(id=>{if(id==null||id===excl)return 0;const d=w.pl[id];const v=(tab[pbase(w,id).pos]||0)*Math.pow(d.o/80,3.2)*Math.pow(d.f/6.6,1.5);tot+=v;return v});let r=rnd()*tot;for(let i=0;i<xi.length;i++){r-=ws[i];if(r<=0&&ws[i]>0)return xi[i]}return xi.find(x=>x!=null)}
-function simDetailed(w,a,b,opt={}){const pc0=w._comp;if(opt.sk==='cs')w._comp='cl';try{return simDetailed_(w,a,b,opt)}finally{w._comp=pc0}}
+function simDetailed(w,a,b,opt={}){const pc0=w._comp;if(SK2C[opt.sk])w._comp=SK2C[opt.sk];try{return simDetailed_(w,a,b,opt)}finally{w._comp=pc0}}
 function simDetailed_(w,a,b,opt={}){
  const xa=opt.xiA||pickXI(w,a,opt.formA||clubForm(a),opt.optA||{}),xb=opt.xiB||pickXI(w,b,opt.formB||clubForm(b),opt.optB||{});
  const ra=xiStr(w,xa)+(opt.modA||0),rb=xiStr(w,xb)+(opt.modB||0);
@@ -154,7 +154,7 @@ function rolloverWorld(w){w.sus={};w._ret=typeof returnLoans==='function'?return
    if(a<=23&&ap>=15)dv+=.8;dv+=(d.f-6.6)*.6;if(dv>0)dv*=clamp((d.pt-d.o)/3,0,1);d.o=clamp(Math.round(d.o+dv),45,94);d.o0=d.o;
    // aposentadoria
    if(d.c>=0&&(a>=38||(a>=35&&d.o<72&&rnd()<.5)||(a>=33&&d.o<64))){w._retired.push({id:+id,c:d.c});d.c=-1}}
-  d.s=[0,0,0,0,0,0];delete d.cs;d.l=[];d.f=6.6}
+  d.s=[0,0,0,0,0,0];delete d.cs;delete d.es;delete d.us;delete d.ks;d.l=[];d.f=6.6}
  for(const c of ALLC)youthIntake(w,c)}
 /* ---------- base: jovens promovidos quando o elenco fica curto ---------- */
 const YN={pl:{f:['Jack','Harry','Oliver','Charlie','George','Alfie','Freddie','Archie','Leo','Noah','Kai','Josh','Ethan','Tyler','Callum','Rhys','Jayden','Kian','Mason','Reece'],l:['Smith','Walker','Clarke','Hughes','Turner','Ward','Bennett','Foster','Hayes','Barnes','Lloyd','Mitchell','Doyle','Carter','Morgan','Price','Reid','Murray','Shaw','Webb'],nat:'ING'},
