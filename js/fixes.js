@@ -49,3 +49,7 @@ K('trNow','Dia de treino: 3 desafios antes do jogo','Training day: 3 drills befo
 K('watchOut','Assistir ao jogo','Watch the match','Ver el partido','Regarder le match','Guarda la partita','Spiel ansehen');
 K('watchOutSub','Fora da lista · 1× a 3×, formações na pausa','Not in the squad · 1×–3×, line-ups in pause','Fuera de la lista · 1× a 3×','Hors du groupe · 1× à 3×','Fuori lista · da 1× a 3×','Nicht im Kader · 1×–3×');
 K('pickClubFirst','Escolha um clube para assinar','Pick a club to sign for','Elige un club para firmar','Choisis un club','Scegli un club','Wähle einen Verein');
+/* ---------- botões das telas sobrepostas (capitão, Bola de Ouro, taça, ⏭) ---------- */
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.disabled)return;
+ const own=new Set(['ui','rv','ph','pz','cb','skip','bnch','arr','spd','trn']);if(!el.isConnected||e.composedPath().some(n=>n&&n.id&&own.has(n.id)))return;// esses já têm o próprio tratamento
+ try{sfx.init();sfx.click()}catch(x){}const f=ACT[el.dataset.act];if(f){e.preventDefault();f(el.dataset.v,el)}});

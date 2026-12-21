@@ -82,7 +82,7 @@ function bdoRun(L){const w=L.w,y=+hubToday(L).slice(0,4);let top;
   if(L.w.bdoDone!==y&&hubToday(L)>=BDO_DATE(y)){const res=bdoRun(L);persist();bdoShow(L.w,res)}}}catch(e){console.error(e)}return r}}
 
 /* ---------- animação: vencedor de terno levantando a Bola de Ouro, cartinha no canto, depois o top 5 ---------- */
-function suitSVG(b){const sk=SKIN[b.sk|0]||SKIN[1],head=headSVG(b,'f').replace('<svg ','<svg x="28" y="-4" width="64" height="84" ');
+function bdoSuitSVG(b){const sk=SKIN[b.sk|0]||SKIN[1],head=headSVG(b,'f').replace('<svg ','<svg x="28" y="-4" width="64" height="84" ');
  return`<svg class="suit" viewBox="0 -40 120 240" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="gball" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff6c4"/><stop offset=".35" stop-color="#ffd23f"/><stop offset=".8" stop-color="#b8860b"/><stop offset="1" stop-color="#7a5600"/></radialGradient></defs>
   <path d="M40 60L30 30L36 2L44 4L44 32L50 58Z" fill="#14161c"/><path d="M80 60L90 30L84 2L76 4L76 32L70 58Z" fill="#14161c"/>
   <circle cx="40" cy="0" r="4.6" fill="${sk}"/><circle cx="80" cy="0" r="4.6" fill="${sk}"/>
@@ -100,7 +100,7 @@ function bdoShow(w,res){const wn=res.top[0],ov=document.createElement('div');ov.
    const kit=TT?{c1:TT.c1,c2:TT.c2,s:TT.s,logo:TT.logo,kit:TT.kit}:{c1:'#f7b5cd',c2:'#111111',s:'',logo:null,kit:null,nocrest:true};
    return`<div class="bdr ${k===0?'gold':''}" style="--i:${k}"><span class="bdp">${k+1}</span><span class="bdb">${bustSVG(lk,kit,44)}</span><div class="bdn"><b>${esc(r.n)}</b><small>${TT?chip(TT)+tn(r.c):esc((r.ext&&r.ext.club)||'')}</small></div><div class="bdv"><i style="width:${Math.round(r.v/max*100)}%"></i><em data-v="${r.v}">0</em></div></div>`}).join('');
  ov.innerHTML=`<div class="bd1"><div class="bdspot"></div><div class="bdsp">${sparks}</div><div class="bdtt"><small>${t('bdoT')}</small><b>${res.y}</b></div>
-  <div class="bdfig">${suitSVG(look)}</div><div class="bdwin"><small>${t('bdoWin')}</small><b>${esc(wn.n)}</b><span>${T?chip(T)+tn(wn.c):esc((wn.ext&&wn.ext.club)||'')}</span></div>${card}</div>
+  <div class="bdfig">${bdoSuitSVG(look)}</div><div class="bdwin"><small>${t('bdoWin')}</small><b>${esc(wn.n)}</b><span>${T?chip(T)+tn(wn.c):esc((wn.ext&&wn.ext.club)||'')}</span></div>${card}</div>
   <div class="bd2"><h3>${t('bdoTop')} ${res.y}</h3><div class="bdl">${top}</div><button class="btn p" data-act="bdoClose">${t('continue')}</button></div>`;
  document.body.appendChild(ov);requestAnimationFrame(()=>ov.classList.add('on'));
  let step=0;const go2=()=>{if(step)return;step=1;ov.classList.add('dark');setTimeout(()=>{ov.querySelectorAll('.bdv em').forEach((e,k)=>{const v=+e.dataset.v,t0=performance.now()+k*250;const tick=n=>{const f=clamp((n-t0)/1300,0,1);e.textContent=Math.round(v*f)+' '+t('bdoPts');if(f<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})},500)};
