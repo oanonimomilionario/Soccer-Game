@@ -258,7 +258,7 @@ function frame(now){
  if(M){
   if(M.view==='pens')drawPens();
   else if(M.replay){const R=M.replay,sc=clipScene(R.clip,R.t*.7*30,R.proxy);R.proxy=sc;sc.snap=R.first;R.first=false;drawScene(sc,S.cam,true);badge()}
-  else{$('skip').hidden=true;const mode=M.intro&&M.intro.sp?'spot':PH?PH.cam:M.spCam?'set':(M.demo&&S.cam==='aerial'?'tv':S.cam);drawScene(liveScene(),mode,!!PH||M.demo||!!M.intro||mode==='set')}
+  else{$('skip').hidden=true;const mode=M.intro&&M.intro.sp?'spot':PH?PH.cam:M.spCam&&(M.sp?M.sp.user:M._spUser)?'set':(M.demo&&S.cam==='aerial'?'tv':S.cam);drawScene(liveScene(),mode,!!PH||M.demo||!!M.intro||mode==='set')}
  }
  hudUpdate(dt);
 }

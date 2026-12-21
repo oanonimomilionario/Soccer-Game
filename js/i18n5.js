@@ -96,3 +96,35 @@ K('bnSimAll','Simular a partida','Simulate the match','Simular el partido','Simu
 K('bnSimAllSub','Só ver o resultado','Just see the result','Solo ver el resultado','Voir le résultat','Solo il risultato','Nur das Ergebnis');
 K('advTitle','Avançando no calendário','Moving through the calendar','Avanzando en el calendario','Avancée dans le calendrier','Avanzamento nel calendario','Kalender läuft');
 K('arrWelcome','Bem-vindo ao {0}!','Welcome to {0}!','¡Bienvenido al {0}!','Bienvenue à {0} !','Benvenuto al {0}!','Willkommen bei {0}!');
+// cabelos, barbas e olhos novos
+[['hs14','Degradê com franja','Fade crop','Degradado con flequillo','Dégradé frange','Sfumato con frangia','Fade mit Fransen'],
+ ['hs15','Cachos em cima','Curly top','Rizos arriba','Bouclé dessus','Ricci sopra','Locken oben'],
+ ['hs16','Penteado para trás','Slicked back','Peinado hacia atrás','Plaqué en arrière','Tirati indietro','Zurückgegelt'],
+ ['hs17','Risca lateral','Side part','Raya al lado','Raie sur le côté','Riga laterale','Seitenscheitel'],
+ ['hs18','Repartido no meio','Middle part','Raya al medio','Raie au milieu','Riga in mezzo','Mittelscheitel'],
+ ['hs19','Coque com undercut','Man bun','Moño con undercut','Chignon undercut','Codino con undercut','Dutt mit Undercut'],
+ ['hs20','Tranças rente','Cornrows','Trenzas pegadas','Tresses plaquées','Treccine','Cornrows'],
+ ['hs21','Twists curtos','Short twists','Twists cortos','Twists courts','Twist corti','Kurze Twists'],
+ ['hs22','Longo ondulado','Long wavy','Largo ondulado','Long ondulé','Lunghi mossi','Lang gewellt'],
+ ['hs23','Mullet','Mullet','Mullet','Mulet','Mullet','Mullet'],
+ ['hs24','Bagunçado','Messy','Despeinado','Décoiffé','Spettinati','Zerzaust'],
+ ['hs25','Máquina com risco','Buzz with part','Rapado con raya','Ras avec trait','Rasato con riga','Kurz mit Linie'],
+ ['hs26','Com entradas','Receding','Con entradas','Dégarni','Stempiato','Geheimratsecken'],
+ ['hs27','Topo descolorido','Bleached top','Puntas decoloradas','Dessus décoloré','Punte decolorate','Blondiertes Deckhaar'],
+ ['hs28','Longo com tiara','Long with headband','Largo con diadema','Long avec bandeau','Lunghi con fascia','Lang mit Haarreif'],
+ ['hs29','Dreads presos','Tied-up locs','Rastas recogidas','Locks attachées','Dread legati','Hochgebundene Locs'],
+ ['bd7','Barba por fazer','Heavy stubble','Barba de días','Barbe de trois jours','Barba incolta','Dreitagebart'],
+ ['bd8','Barba curta','Short beard','Barba corta','Barbe courte','Barba corta','Kurzer Bart'],
+ ['bd9','Barba de contorno','Chinstrap','Barba de contorno','Collier','Barba sottile','Kinnbart-Linie'],
+ ['bd10','Barba cheia grande','Big full beard','Barba poblada','Grande barbe','Barba folta','Vollbart groß'],
+ ['bd11','Âncora','Anchor','Ancla','Ancre','Ancora','Anker'],
+ ['bd12','Mosca','Soul patch','Mosca','Mouche','Mosca','Fliege'],
+ ['bd13','Bigode e barba rala','Mustache & stubble','Bigote y barba ligera','Moustache et barbe légère','Baffi e barba leggera','Schnurrbart & Stoppeln'],
+ ['eyes','Olhos','Eyes','Ojos','Yeux','Occhi','Augen'],
+ ['ey0','Castanho-escuro','Dark brown','Marrón oscuro','Marron foncé','Castano scuro','Dunkelbraun'],
+ ['ey1','Castanho','Brown','Marrón','Marron','Castano','Braun'],
+ ['ey2','Mel','Hazel','Miel','Noisette','Nocciola','Haselnuss'],
+ ['ey3','Verde','Green','Verde','Vert','Verde','Grün'],
+ ['ey4','Azul','Blue','Azul','Bleu','Azzurro','Blau'],
+ ['ey5','Cinza','Grey','Gris','Gris','Grigio','Grau']].forEach(a=>K(...a));
+K('mKoPass','Na saída, passe, cruze ou chute','At kick-off you must pass, cross or shoot','En el saque, pasa, centra o chuta','Au coup d\'envoi, passez, centrez ou tirez','Al calcio d\'inizio passa, crossa o tira','Beim Anstoß: passen, flanken oder schießen');

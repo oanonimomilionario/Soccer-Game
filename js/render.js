@@ -47,7 +47,7 @@ function drawStadium(kits){
  const top=proj(W/2,-40-10*15,90);if(top){ctx.fillStyle='#0a0d14';ctx.fillRect(0,0,cw,Math.max(0,top[1]));
   for(const lx of[-150,W/2-260,W/2+260,W+150]){const q=proj(lx,-200,140);if(!q)continue;const r=Math.max(6,q[2]*14);const gg=ctx.createRadialGradient(q[0],q[1],0,q[0],q[1],r*4);gg.addColorStop(0,'rgba(255,255,240,.9)');gg.addColorStop(.2,'rgba(255,255,220,.25)');gg.addColorStop(1,'rgba(255,255,220,0)');ctx.fillStyle=gg;ctx.fillRect(q[0]-r*4,q[1]-r*4,r*8,r*8)}}
  // placas de publicidade
- const lgA=M&&M.teams&&lgOf(M.teams[0].i)==='ll'?['#ff4b44','LALIGA']:M&&M.teams&&lgOf(M.teams[0].i)==='l1'?['#091c3e','LIGUE 1']:M&&M.teams&&!TEAMS[M.teams[0].i].g?['#c8102e','SELEÇÕES']:['#c8102e','PREMIER'],ads=[['#1a3d8f','SOCCERGAME'],lgA,['#111','SOCCERGAME'],['#f2b705','GOL!'],['#0b8a3e','SOCCERGAME']];
+ const lgA=M&&M.teams&&{de:['#d20515','BUNDESLIGA'],it:['#0a6cff','SERIE A'],nl:['#0b2c5d','EREDIVISIE']}[lgOf(M.teams[0].i)]||(M&&M.teams&&lgOf(M.teams[0].i)==='ll'?['#ff4b44','LALIGA']:M&&M.teams&&lgOf(M.teams[0].i)==='l1'?['#091c3e','LIGUE 1']:M&&M.teams&&!TEAMS[M.teams[0].i].g?['#c8102e','SELEÇÕES']:['#c8102e','PREMIER']),ads=[['#1a3d8f','SOCCERGAME'],lgA,['#111','SOCCERGAME'],['#f2b705','GOL!'],['#0b8a3e','SOCCERGAME']];
  for(let i=0;i<13;i++){const x0=-60+i*100,x1=x0+98,a=ads[i%ads.length];poly([[x0,-14,0],[x1,-14,0],[x1,-14,9],[x0,-14,9]]);ctx.fillStyle=a[0];ctx.fill();
   const q=proj(x0+49,-14,4.5);if(q){ctx.fillStyle=a[0]==='#f2b705'?'#111':'#fff';ctx.font=`800 ${Math.max(6,q[2]*6.2)}px 'Barlow Condensed',sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(a[1],q[0],q[1])}}
  ctx.textBaseline='alphabetic';
@@ -145,13 +145,23 @@ function drawHead(hx,hy,r,dir,p){
  else if(hs===9){ctx.beginPath();ctx.ellipse(hx-dir*r*.38,hy+r*.35,r*.95,r*1.35,0,0,7);ctx.fill()}
  else if(hs===10){ctx.beginPath();ctx.ellipse(hx-dir*r*1.3,hy+r*.15,r*.38,r*.9,dir*.5,0,7);ctx.fill()}
  else if(hs===11){ctx.strokeStyle=hc;ctx.lineWidth=r*.34;ctx.lineCap='round';for(let i=0;i<4;i++){const x=hx-dir*r*(.2+i*.28);ctx.beginPath();ctx.moveTo(x,hy-r*.5);ctx.lineTo(x-dir*r*.25,hy+r*(1.05+i*.12));ctx.stroke()}}
+ else if(hs===19){ctx.beginPath();ctx.arc(hx-dir*r*.55,hy-r*1.12,r*.42,0,7);ctx.fill()}
+ else if(hs===22||hs===28){ctx.beginPath();ctx.ellipse(hx-dir*r*.38,hy+r*.3,r*.95,r*1.3,0,0,7);ctx.fill()}
+ else if(hs===23){ctx.fillRect(hx-dir*r*.95-r*.32,hy-r*.1,r*.64,r*1.45)}
+ else if(hs===29){ctx.strokeStyle=hc;ctx.lineWidth=r*.3;ctx.lineCap='round';for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(hx-dir*r*.1,hy-r*.85);ctx.lineTo(hx-dir*r*(.2+i*.35),hy-r*(1.95-i*.12));ctx.stroke()}}
+ else if(hs===16){ctx.beginPath();ctx.ellipse(hx-dir*r*.72,hy-r*.35,r*.5,r*.62,0,0,7);ctx.fill()}
  ctx.fillStyle=skin;ctx.beginPath();ctx.arc(hx,hy,r,0,7);ctx.fill();
+ // olho e sobrancelha (vistos de lado)
+ if(r>=2.6){const ex=hx+dir*r*.5,ey_=hy-r*.06;ctx.fillStyle='#f4f0e8';ctx.beginPath();ctx.ellipse(ex,ey_,r*.2,r*.13,0,0,7);ctx.fill();
+  ctx.fillStyle=EYES[p.ey|0]||EYES[0];ctx.beginPath();ctx.arc(ex+dir*r*.07,ey_,r*.1,0,7);ctx.fill();
+  ctx.strokeStyle=HAIR[p.hair]||HAIR[0];ctx.lineWidth=r*.11;ctx.beginPath();ctx.moveTo(ex-dir*r*.2,ey_-r*.27);ctx.lineTo(ex+dir*r*.22,ey_-r*.3);ctx.stroke()}
  // barba
  if(bd){ctx.fillStyle=hc;
-  if(bd===1||bd===2||bd===5){ctx.globalAlpha=bd===1?.38:.92;ctx.beginPath();ctx.arc(hx+dir*r*.18,hy+r*.28,r*.78,Math.PI*.02,Math.PI*.98);ctx.fill();
-   if(bd===5){ctx.beginPath();ctx.ellipse(hx+dir*r*.3,hy+r*1,r*.55,r*.6,0,0,7);ctx.fill()}ctx.globalAlpha=1}
-  if(bd===3||bd===6){ctx.beginPath();ctx.ellipse(hx+dir*r*.5,hy+r*.82,r*.34,r*.3,0,0,7);ctx.fill()}
-  if(bd===4||bd===6){ctx.fillRect(hx+dir*r*.25-(dir<0?r*.62:0),hy+r*.22,r*.62,r*.2)}}
+  if(bd===1||bd===2||bd===5||bd===7||bd===8||bd===10||bd===13){ctx.globalAlpha=bd===1||bd===13?.38:bd===7?.6:.92;ctx.beginPath();ctx.arc(hx+dir*r*.18,hy+r*.28,r*.78,Math.PI*.02,Math.PI*.98);ctx.fill();
+   if(bd===5||bd===10){ctx.beginPath();ctx.ellipse(hx+dir*r*.3,hy+r*1,r*.55,r*.6,0,0,7);ctx.fill()}ctx.globalAlpha=1}
+  if(bd===9){ctx.strokeStyle=hc;ctx.lineWidth=r*.2;ctx.beginPath();ctx.arc(hx+dir*r*.1,hy+r*.1,r*.9,Math.PI*.1,Math.PI*.9);ctx.stroke()}
+  if(bd===3||bd===6||bd===11||bd===12){ctx.beginPath();ctx.ellipse(hx+dir*r*.5,hy+r*.82,r*.34,r*.3,0,0,7);ctx.fill()}
+  if(bd===4||bd===6||bd===11||bd===13||bd===2||bd===8){ctx.fillRect(hx+dir*r*.25-(dir<0?r*.62:0),hy+r*.22,r*.62,r*.2)}}
  // topo
  ctx.fillStyle=hc;const cap=(y,rr,a0,a1)=>{ctx.beginPath();ctx.arc(hx,hy-y*r,rr*r,Math.PI*a0,Math.PI*a1);ctx.fill()};
  switch(hs){
@@ -164,6 +174,15 @@ function drawHead(hx,hy,r,dir,p){
   case 8:case 11:cap(.1,1.02,1.05,1.95);for(let i=0;i<6;i++){const a=Math.PI*(1.08+i*.17);ctx.beginPath();ctx.arc(hx+Math.cos(a)*r*.98,hy-r*.12+Math.sin(a)*r*.98,r*(hs===8?.42:.3),0,7);ctx.fill()}break;
   case 12:ctx.globalAlpha=.35;cap(0,1.02,1.1,1.9);ctx.globalAlpha=1;cap(.32,.98,1.12,1.88);break;
   case 13:cap(.12,1.06,1.03,1.97);ctx.beginPath();ctx.moveTo(hx-dir*r*.1,hy-r*1.05);ctx.lineTo(hx+dir*r*1.1,hy-r*.55);ctx.lineTo(hx+dir*r*.85,hy-r*.18);ctx.lineTo(hx+dir*r*.1,hy-r*.45);ctx.fill();break;
+  case 14:case 15:case 19:case 21:case 25:case 27:case 29:ctx.globalAlpha=.45;cap(0,1.02,1.08,1.92);ctx.globalAlpha=1;
+   if(hs!==25){ctx.fillStyle=hs===27?'#efe3a8':hc;cap(.38,.9,1.12,1.88);ctx.fillStyle=hc}
+   if(hs===15||hs===21)for(let i=0;i<4;i++){const a=Math.PI*(1.2+i*.2);ctx.beginPath();ctx.arc(hx+Math.cos(a)*r*.75,hy-r*.35+Math.sin(a)*r*.75,r*(hs===15?.36:.26),0,7);ctx.fill()}break;
+  case 16:cap(.1,1.08,1.0,2.0);break;
+  case 18:cap(.15,1.06,1.03,1.97);ctx.beginPath();ctx.moveTo(hx+dir*r*.2,hy-r*.95);ctx.lineTo(hx+dir*r*.98,hy-r*.35);ctx.lineTo(hx+dir*r*.5,hy-r*.75);ctx.fill();break;
+  case 20:cap(.12,1.05,1.03,1.97);ctx.strokeStyle='rgba(0,0,0,.3)';ctx.lineWidth=r*.09;for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(hx,hy-r*.12,r*(.75+i*.1),Math.PI*1.15,Math.PI*1.85);ctx.stroke()}break;
+  case 22:case 28:cap(.12,1.07,1.0,2.0);if(hs===28){ctx.strokeStyle='#f4f4f4';ctx.lineWidth=r*.22;ctx.beginPath();ctx.arc(hx,hy-r*.05,r*1.02,Math.PI*1.25,Math.PI*1.75);ctx.stroke()}break;
+  case 24:cap(.15,1.06,1.03,1.97);for(let i=0;i<4;i++){const a=Math.PI*(1.15+i*.22);ctx.beginPath();ctx.moveTo(hx+Math.cos(a)*r*.8,hy-r*.15+Math.sin(a)*r*.8);ctx.lineTo(hx+Math.cos(a+.15)*r*1.38,hy-r*.15+Math.sin(a+.15)*r*1.38);ctx.lineTo(hx+Math.cos(a+.32)*r*.8,hy-r*.15+Math.sin(a+.32)*r*.8);ctx.fill()}break;
+  case 26:ctx.globalAlpha=.9;ctx.beginPath();ctx.arc(hx,hy-r*.15,r*1.06,dir>0?Math.PI*1.03:Math.PI*1.35,dir>0?Math.PI*1.65:Math.PI*1.97);ctx.lineTo(hx,hy);ctx.fill();ctx.globalAlpha=1;break;
   default:cap(.15,1.06,1.03,1.97);
  }}
 function drawBall3D(b){
@@ -260,7 +279,7 @@ function drawScene(sc,mode,clean){
 const REC_STRIDE=22*7+8,REC_CAP=30*30;
 const REC={buf:new Float32Array(REC_CAP*REC_STRIDE),n:0,meta:null};
 function recReset(){REC.n=0;REC.meta={kits:[M.teams[0].kit,M.teams[1].kit],teams:[M.teams[0].i,M.teams[1].i],
- pl:M.players.map(p=>({team:p.team,role:p.role,skin:p.skin,hair:p.hair,hs:p.hs,bd:p.bd,num:p.num,nm:p.nm||'',sl:p.sl,so:p.so,tu:p.tu,bc:p.bc}))}}
+ pl:M.players.map(p=>({team:p.team,role:p.role,skin:p.skin,hair:p.hair,hs:p.hs,bd:p.bd,ey:p.ey,num:p.num,nm:p.nm||'',sl:p.sl,so:p.so,tu:p.tu,bc:p.bc}))}}
 function recFrame(){if(!REC.meta)return;const o=(REC.n%REC_CAP)*REC_STRIDE,B=REC.buf;let j=o;
  for(const p of M.players){B[j++]=p.x;B[j++]=p.y;B[j++]=p.fx;B[j++]=p.fy;B[j++]=p.pose?p.poseT:p.ph;B[j++]=hyp(p.vx,p.vy);B[j++]=(p.slide>0?1:0)+(p.stun>0?2:0)+(p.pose|0)*4}
  const b=M.ball;B[j++]=b.x;B[j++]=b.y;B[j++]=b.z;B[j++]=b.rot;B[j++]=M.ctrl&&!M.demo?M.players.indexOf(M.ctrl):-1;B[j++]=M.score[0];B[j++]=M.score[1];B[j++]=curMin();

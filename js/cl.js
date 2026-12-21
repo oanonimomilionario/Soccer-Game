@@ -98,7 +98,7 @@ function clFinish(L){const C=L.cl;if(!C||C.fin)return;C.fin=1;for(const e of C.e
  L.w.clq=clQualify(L);(L.w.clh=L.w.clh||[]).push({s:C.season,ch:C.ch})}
 // próximos classificados: top 5 da Premier League e da LaLiga + clubes de "Outros" + campeão
 function clQualify(L){const set=new Set();const tbs={[L.lg]:table(L)};for(const k in L.ox||{})tbs[k]=table(L.ox[k]);
- for(const k of LG_KEYS)if(tbs[k])tbs[k].slice(0,k==='l1'?4:5).forEach(r=>set.add(r.i));for(const c of OT)set.add(c);
+ for(const k of LG_KEYS)if(tbs[k])tbs[k].slice(0,{pl:5,ll:5,de:4,it:4,l1:4,nl:2}[k]||4).forEach(r=>set.add(r.i));for(const c of OT)set.add(c);
  const ch=L.cl&&L.cl.ch;if(ch!=null&&!set.has(ch)){const weak=OT.slice().sort((a,b)=>clubStr(L.w,a)-clubStr(L.w,b))[0];set.delete(weak);set.add(ch)}
  const arr=[...set];while(arr.length>36){const weak=arr.filter(i=>lgOf(i)==='ot').sort((a,b)=>clubStr(L.w,a)-clubStr(L.w,b))[0];arr.splice(arr.indexOf(weak),1)}
  return arr}

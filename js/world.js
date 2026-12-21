@@ -6,7 +6,7 @@ const BASE_DATES=['2026-08-22','2026-08-29','2026-09-05','2026-09-12','2026-09-1
 function isoD(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
 function pDate(s){return new Date(s+'T12:00:00')}
 function seasonDates(season){const k=season-2026;return BASE_DATES.map(d=>{const x=pDate(d);x.setDate(x.getDate()+364*k);return isoD(x)})}
-function clubForm(i){return CLUBFORM[TEAMS[i].s]||'4-4-2'}
+function clubForm(i){return CLUBFORM[TEAMS[i].s]||X_FORM[TEAMS[i].s]||'4-4-2'}
 
 /* ---------- jogadores ---------- */
 function newWorld(){const w={pl:{}};ensureWorld(w);return w}
@@ -25,8 +25,8 @@ function pname(w,id){return pbase(w,id).n}
 // ficha que o motor da partida usa
 // uniforme e comemoração: o jogador criado escolhe; os reais têm um estilo fixo derivado do id
 function plook(w,id){const b=pbase(w,id);if(b.sl!=null)return b;const h=(typeof id==='number'?id:7)*2654435761>>>0;
- return{sk:b.sk,hc:b.hc,hs:b.hs,bd:b.bd,sl:h%11===0?1:0,so:(h>>4)%9===0?1:0,tu:(h>>8)%3===0?1:0,bc:(h>>12)%BOOTS.length,cel:1+(h>>16)%N_CEL}}
-function pcard(w,id){const b=pbase(w,id),d=w.pl[id],l=plook(w,id);return{id,nm:b.n,pos:b.pos,num:d.n,o:Math.round(d.o),sk:l.sk,hc:l.hc,hs:l.hs,bd:l.bd,sl:l.sl,so:l.so,tu:l.tu,bc:l.bc,cel:l.cel,f:d.f}}
+ return{sk:b.sk,hc:b.hc,hs:b.hs,bd:b.bd,ey:b.ey|0,sl:h%11===0?1:0,so:(h>>4)%9===0?1:0,tu:(h>>8)%3===0?1:0,bc:(h>>12)%BOOTS.length,cel:1+(h>>16)%N_CEL}}
+function pcard(w,id){const b=pbase(w,id),d=w.pl[id],l=plook(w,id);return{id,nm:b.n,pos:b.pos,num:d.n,o:Math.round(d.o),sk:l.sk,hc:l.hc,hs:l.hs,bd:l.bd,ey:l.ey,sl:l.sl,so:l.so,tu:l.tu,bc:l.bc,cel:l.cel,f:d.f}}
 
 /* ---------- escalação ---------- */
 function slotPos(f){const[kx,ky,bx,r]=f;if(r===0)return'GK';if(r===1)return ky<.3?'LB':ky>.7?'RB':'CB';
@@ -161,10 +161,11 @@ const YN={pl:{f:['Jack','Harry','Oliver','Charlie','George','Alfie','Freddie','A
  ot:{f:['Luka','Mateo','Elias','Jonas','Milan','Nikola','Rui','Tiago','Lars','Emre','Arda','Ivan','Tomas','Filip','Marco','Lucas','Adam','David','Ali','Kerem'],l:['Novak','Horvat','Kovač','Jensen','Hansen','Silva','Costa','Yılmaz','Demir','Petrov','Popescu','Nagy','Dvořák','Berg','Moretti','Bianchi','Müller','Weber','Aliyev','Huseynov'],nat:null},
  ll:{f:['Pablo','Hugo','Álvaro','Mario','Iker','Unai','Marc','Pol','Adrián','Diego','Javi','Sergio','Rubén','Aitor','Gonzalo','Nico','Dani','Carlos','Óscar','Jon'],l:['García','Martínez','López','Sánchez','Romero','Navarro','Gil','Serrano','Molina','Ortega','Delgado','Castro','Ramos','Vidal','Iglesias','Herrera','Moreno','Rubio','Medina','Garrido'],nat:'ESP'}};
 YN.l1={f:['Lucas','Hugo','Théo','Nathan','Enzo','Louis','Mathis','Noah','Yanis','Rayan','Ethan','Maxime','Kylian','Bastien','Mehdi','Ibrahima','Moussa','Adam'],l:['Martin','Bernard','Dubois','Thomas','Robert','Petit','Durand','Leroy','Moreau','Simon','Laurent','Lefebvre','Fontaine','Diallo','Camara','Traoré','Mendy','Gomis']};
+Object.assign(YN,X_YN);
 function youthIntake(w,c){const ids=clubIds(w,c),N=YN[lgOf(c)]||YN.pl,_y=w._youth||(w._youth=[]),str=TEAMS[c].r||75,cnt=[0,0,0,0];for(const id of ids)cnt[POS_LINE[pbase(w,id).pos]]++;
  const MIN=[2,7,7,4],POS=[['GK'],['CB','CB','LB','RB'],['CM','DM','AM','CM'],['ST','LW','RW']];let n=ids.length;
  const mk=l=>{const id=1e5+(w.gn=(w.gn||0)+1),pos=POS[l][(rnd()*POS[l].length)|0],a=17+((rnd()*3)|0),o=Math.round(clamp(str-20+rnd()*8,52,72));
-  w.gx[id]={n:N.f[(rnd()*N.f.length)|0]+' '+N.l[(rnd()*N.l.length)|0],pos,num:0,sk:(rnd()*6)|0,hc:(rnd()*3)|0,hs:(rnd()*7)|0,bd:0,code:TEAMS[c].s,nat:rnd()<.7?N.nat:null,yth:1};
+  w.gx[id]={n:N.f[(rnd()*N.f.length)|0]+' '+N.l[(rnd()*N.l.length)|0],pos,num:0,sk:(rnd()*6)|0,hc:(rnd()*3)|0,hs:(rnd()*7)|0,bd:0,code:TEAMS[c].s,nat:rnd()<.7?N.nat:null,yth:1};{const g=w.gx[id],l=genLook(g,g.n,17,g.nat,TEAMS[c].g);g.hs=l.hs;g.bd=l.bd;g.ey=l.ey}
   w.pl[id]={c,o,a,n:0,f:6.6,s:[0,0,0,0,0,0],l:[],pt:Math.min(90,o+8+Math.round(rnd()*14)),o0:o};w.pl[id].n=typeof freeNum==='function'?freeNum(w,c,0,pos):40+n;w._youth.push(id);cnt[l]++;n++};
  for(let l=0;l<4;l++)while(cnt[l]<MIN[l])mk(l);
  while(n<22)mk(1+((rnd()*3)|0))}

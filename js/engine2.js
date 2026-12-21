@@ -269,7 +269,7 @@ function startPens(){sfx.whistle(3);M.state='pens';M.view='field';M.spCam=1;M.ch
  lineUpPens();showMsg(t_('mPens'),false,1.8)}
 function lineUpPens(){M.tp.forEach((tp,t)=>tp.forEach((p,i)=>{if(M.sp&&(p===M.sp.taker||p===M.sp.g))return;p.x=W/2-20+i*4;p.y=H/2-40+t*80+(i%2)*10;p.fx=1;p.fy=0;p.vx=p.vy=0}))}
 function nextKick(){const P=M.pens;P.turn=P.k[0].length<=P.k[1].length?0:1;const t=P.turn,o=P.ord[t],tk=o[P.idx[t]%o.length];P.idx[t]++;
- M.teams[t].dir=1;M.teams[t^1].dir=-1;startSpot('pk',t,0,0,tk);const g=M.sp.g;lineUpPens();for(const p of[tk,g])0;M.state='pens';tk.x=M.sp.x-16;tk.y=H/2+5;tk.fx=1;tk.fy=0;g.x=W-3;g.y=H/2;g.fx=-1;g.fy=0;M.sp.so=true;M.sp.user=userSide(t);M.sp.udef=userSide(t^1);P.phase='kick';P.t=0;P.res='';M.spCam=1}
+ M.teams[t].dir=1;M.teams[t^1].dir=-1;startSpot('pk',t,0,0,tk);const g=M.sp.g;lineUpPens();for(const p of[tk,g])0;M.state='pens';tk.x=M.sp.x-16;tk.y=H/2+5;tk.fx=1;tk.fy=0;g.x=W-3;g.y=H/2;g.fx=-1;g.fy=0;M.sp.so=true;M.sp.user=userSide(t);M.sp.udef=false;P.phase='kick';P.t=0;P.res='';M.spCam=1}
 function pensDone(){const P=M.pens,a=P.k[0].filter(Boolean).length,b=P.k[1].filter(Boolean).length,na=P.k[0].length,nb=P.k[1].length;
  if(na<=5&&nb<=5){if(a+5-na<b||b+5-nb<a)return true;if(na===5&&nb===5)return a!==b;return false}return na===nb&&a!==b}
 function pensStep(dt){const P=M.pens;P.t+=dt;
@@ -311,7 +311,7 @@ function recFrame(){if(!REC.meta)return;const o=(REC.n%REC_CAP)*REC_STRIDE,B=REC
  const b=M.ball;B[j++]=b.x;B[j++]=b.y;B[j++]=b.z;B[j++]=b.rot;B[j++]=M.ctrl&&!M.demo?M.all.indexOf(M.ctrl):-1;B[j++]=M.score[0];B[j++]=M.score[1];B[j++]=curMin();
  REC.n++}
 function recReset(){REC.n=0;REC.meta={kits:[M.teams[0].kit,M.teams[1].kit],teams:[M.teams[0].i,M.teams[1].i],
- pl:M.all.map(p=>({team:p.team,role:p.role,skin:p.skin,hair:p.hair,hs:p.hs,bd:p.bd,num:p.num,nm:p.nm||'',sl:p.sl,so:p.so,tu:p.tu,bc:p.bc}))}}
+ pl:M.all.map(p=>({team:p.team,role:p.role,skin:p.skin,hair:p.hair,hs:p.hs,bd:p.bd,ey:p.ey,num:p.num,nm:p.nm||'',sl:p.sl,so:p.so,tu:p.tu,bc:p.bc}))}}
 function finishMatch(){
  if(M.demo){newDemo();return}
  const all=M.all;
@@ -399,3 +399,5 @@ function aiPass(p,mode){
 Object.assign(KITS,{OLM:{sh:'#ffffff',so:'#ffffff'},ASM:{p:'diag',sh:'#ffffff',so:'#e30613'},OLY:{sh:'#ffffff',so:'#ffffff'},NIC:{p:'vstripes',sh:'#111111',so:'#111111'},REN:{sh:'#111111',so:'#111111'},
  STR:{sh:'#ffffff',so:'#009fe3'},BST:{sh:'#e2001a',so:'#e2001a'},TOU:{sh:'#5c2d91',so:'#5c2d91'},PFC:{sh:'#1b2a4e',so:'#1b2a4e'},AUX:{sh:'#ffffff',so:'#ffffff'},ANG:{p:'vstripes',sh:'#111111',so:'#111111'},
  LOR:{sh:'#111111',so:'#f58220'},HAC:{p:'halves',sh:'#0b2a4a',so:'#0b2a4a'},LMF:{sh:'#e2001a',so:'#e2001a'},TRO:{sh:'#1d4f91',so:'#ffffff'},LIL:{sh:'#1d2a5b',so:'#e01e13'},PSG:{p:'cband',sh:'#004170',so:'#004170'}});
+Object.assign(KITS,X_KITS);
+Object.assign(KITS,{PSV:{p:'vstripes',sh:'#111111',so:'#dd0000'},VIK:{sh:'#1d3f94',so:'#1d3f94'}});

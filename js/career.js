@@ -7,7 +7,7 @@ const HB={k:'liga',tab:'home',cm:null,sel:null,rk:'g'};
 const TABS={liga:['home','cal','table','rank','squad','market'],pc:['home','me','nat','cal','table','rank','squad','market','offers','hist','opts'],mc:['home','cal','table','rank','squad','market','tactic','board','hist','opts']};
 function hctx(k=HB.k){if(k==='liga')return{k,L:camp,club:camp.team,w:camp.w};if(k==='pc')return{k,L:pc.lg,club:pcClub(),w:pc.lg.w};return{k,L:mc.lg,club:mc.lg.team,w:mc.lg.w}}
 function addNews(L,k,...a){L.news=L.news||[];L.news.unshift({d:curDate(L),k,a});if(L.news.length>20)L.news.length=20}
-const kitOf=i=>({c1:TEAMS[i].c1,c2:TEAMS[i].c2});
+const kitOf=i=>({c1:TEAMS[i].c1,c2:TEAMS[i].c2,s:TEAMS[i].s,logo:TEAMS[i].logo,kit:TEAMS[i].kit});
 function crx(i){return`<span class="crx">${chip(TEAMS[i])}</span>`}
 function btn(label,act,o={}){return`<button class="btn ${o.cls||''}" data-act="${act}" ${o.v!=null?`data-v="${o.v}"`:''} ${o.dis?'disabled':''} ${o.af?'autofocus':''}>${o.ico?ico(o.ico):''}${o.pre||''}<span class="tx">${label}${o.sub?`<small>${o.sub}</small>`:''}</span>${o.chev?'<span class="chev">›</span>':''}</button>`}
 
@@ -358,12 +358,12 @@ ACT.pcReal=()=>overwrite(()=>{RP.club=RP.club!=null?RP.club:PL[0];RP.id=null;pcR
 
 /* ---------- criação e edição do jogador ---------- */
 const PRO_POS=['ST','LW','RW','AM','CM','DM','CB','LB','RB'];
-const PCF0=()=>({name:'',dd:15,mm:4,yy:2008,pos:'ST',nat:'BRA',sk:2,hc:0,hs:0,bd:0,sl:0,so:0,tu:0,bc:0,cel:1,club:PL[18]});
+const PCF0=()=>({name:'',dd:15,mm:4,yy:2008,pos:'ST',nat:'BRA',sk:2,hc:0,hs:0,bd:0,ey:0,sl:0,so:0,tu:0,bc:0,cel:1,club:PL[18]});
 const natLbl=c=>{const T=TEAMS[natIdx(c)];return T&&T.logo?`${chip(T)}${tn(natIdx(c))}`:`<span class="cr flg" style="width:24px;height:24px">${FLAGS[NAT_FLAG[c]]||''}</span>${tn(natIdx(c))}`};
 const PCF=PCF0();
 const BOOT_N=['bt0','bt1','bt2','bt3','bt4','bt5','bt6'];
 function ageAt(dd,mm,yy,iso){const d=pDate(iso);let a=d.getFullYear()-yy;if(d.getMonth()<mm||(d.getMonth()===mm&&d.getDate()<dd))a--;return a}
-function pcLook(){return{sk:PCF.sk,hc:PCF.hc,hs:PCF.hs,bd:PCF.bd,sl:PCF.sl,so:PCF.so,tu:PCF.tu,bc:PCF.bc,cel:PCF.cel}}
+function pcLook(){return{sk:PCF.sk,hc:PCF.hc,hs:PCF.hs,bd:PCF.bd,ey:PCF.ey|0,sl:PCF.sl,so:PCF.so,tu:PCF.tu,bc:PCF.bc,cel:PCF.cel}}
 function startOvr(age){return clamp(60+(age-17)*1.1,58,68)}
 function pcEditor(){RER=pcEditor;
  const tabs=[['prof','tabProf'],['look','look'],['kit','tabKit'],['cel','tabCel']];
@@ -375,7 +375,7 @@ function pcEditor(){RER=pcEditor;
   <div class="spl" style="margin:2px 0 -2px 4px">${t('birth')}</div><div class="dob">${spin('',PCF.dd,'pcDob_d',{cls:'sm'})}${spin('',cap(mon.replace('.','')),'pcDob_m',{cls:'sm'})}${spin('',PCF.yy,'pcDob_y',{cls:'sm'})}</div>
   <div class="sgrid">${spin(t('pPos'),`<span class="plg">${t('pos_'+PCF.pos)}</span><span class="psh">${t('pos_'+PCF.pos).length>9?posS(PCF.pos):t('pos_'+PCF.pos)}</span>`,'pcSpin_pos')}${spin(t('nationality'),natLbl(PCF.nat),'pcSpin_nat')}</div>
   <p class="note">${PCF.mode==='edit'?t('editNote'):t('ageLine',age,Math.round(startOvr(age)))}</p>`;
- else if(PCF.tab==='look')body=[['sk',t('skin'),SKIN.length,i=>sw(SKIN[i])],['hs',t('hairS'),N_HS,i=>t('hs'+i)],['hc',t('hairC'),HAIR.length,i=>sw(HAIR[i])+t('hcol'+i)],['bd',t('beard'),N_BD,i=>t('bd'+i)]].map(([k,l,n,f])=>spin(l,f(PCF[k]),'pcSpin_'+k)).join('');
+ else if(PCF.tab==='look')body=[['sk',t('skin'),SKIN.length,i=>sw(SKIN[i])],['hs',t('hairS'),N_HS,i=>t('hs'+i)],['hc',t('hairC'),HAIR.length,i=>sw(HAIR[i])+t('hcol'+i)],['bd',t('beard'),N_BD,i=>t('bd'+i)],['ey',t('eyes'),EYES.length,i=>sw(EYES[i])+t('ey'+i)]].map(([k,l,n,f])=>spin(l,f(PCF[k]),'pcSpin_'+k)).join('');
  else if(PCF.tab==='kit')body=[['sl',t('sleeves'),2,i=>t('sl'+i)],['so',t('socks'),3,i=>t('so'+i)],['tu',t('shirtT'),2,i=>t('tu'+i)],['bc',t('boots'),BOOTS.length,i=>sw(BOOTS[i])+t(BOOT_N[i])]].map(([k,l,n,f])=>spin(l,f(PCF[k]),'pcSpin_'+k)).join('');
  else body=spin(t('celebration'),t('cel'+PCF.cel),'pcSpin_cel')+`<div class="celd">${t('cel'+PCF.cel+'D')}</div>`;
  const kit=kitOf(PCF.club),nm=PCF.name||t('pNamePh');
@@ -386,7 +386,7 @@ function pcEditor(){RER=pcEditor;
 function pcKeep(){const n=$('pcName');if(n)PCF.name=n.value}
 ui.addEventListener('input',e=>{if(e.target.id==='pcName'){PCF.name=e.target.value;const l=$('pcNm');if(l)l.textContent=e.target.value||t('pNamePh')}});
 ACT.pcTab=v=>{pcKeep();PCF.tab=v;pcEditor()};
-const LIM={sk:SKIN.length,hs:N_HS,hc:HAIR.length,bd:N_BD,sl:2,so:3,tu:2,bc:BOOTS.length};
+const LIM={sk:SKIN.length,hs:N_HS,hc:HAIR.length,bd:N_BD,ey:EYES.length,sl:2,so:3,tu:2,bc:BOOTS.length};
 for(const k in LIM)ACT['pcSpin_'+k]=v=>{pcKeep();PCF[k]=(PCF[k]+(+v)+LIM[k])%LIM[k];pcEditor()};
 ACT.pcSpin_cel=v=>{PCF.cel=((PCF.cel-1+(+v)+N_CEL)%N_CEL)+1;pcEditor()};
 ACT.pcSpin_pos=v=>{pcKeep();PCF.pos=cyc(PRO_POS,PCF.pos,+v);pcEditor()};

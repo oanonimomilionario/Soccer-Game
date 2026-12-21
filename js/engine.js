@@ -103,10 +103,11 @@ const FORMS={
  '3-5-2':[GKR,[.18,.25,.18,1],[.16,.5,.16,1],[.18,.75,.18,1],[.36,.1,.48,2],[.32,.32,.42,2],[.3,.5,.35,2],[.32,.68,.42,2],[.36,.9,.48,2],[.45,.38,.62,3],[.45,.62,.62,3]],
  '4-2-3-1':[GKR,...D4,[.28,.38,.33,2],[.28,.62,.33,2],[.38,.18,.5,3],[.39,.5,.5,2],[.38,.82,.5,3],[.46,.5,.66,3]]};
 const STYLES={def:{shift:-.06,press:0,pass:-.04},bal:{shift:0,press:0,pass:0},att:{shift:.06,press:0,pass:.05},hp:{shift:.04,press:1,pass:.02}};
-const SKIN=['#ffdbac','#f1c27d','#e0ac69','#c68642','#8d5524','#5c3a1e'];
+const SKIN=['#ffdbac','#f1c27d','#e0ac69','#c68642','#8d5524','#5c3a1e','#f7d7c4','#3e2718'];
+const EYES=['#3a2416','#5e3a1f','#7d6a3c','#4f7d45','#3f74ad','#7c8c99'];
 const HAIR=['#141414','#3a2414','#6b4a2b','#c9a15a','#a0522d','#cfcfcf','#efe3a0','#b2441c','#f6f2e8'];
 const BOOTS=['#141414','#f4f4f4','#d8b13a','#ff4fa3','#2f7dff','#ff7a1a','#b6ff3b'];
-const N_HS=14,N_BD=7,N_CEL=7;
+const N_HS=30,N_BD=14,N_CEL=7;
 const POS_SPD={GK:.9,CB:.97,LB:1.04,RB:1.04,DM:.98,CM:1,AM:1.01,LW:1.05,RW:1.05,ST:1.02};
 
 let S={diff:2,dur:5,sound:true,cam:'tv',autoReplay:true,btn:1,mini:true,lang:null};
@@ -167,7 +168,7 @@ function newMatch(t0,t1,opt={}){
   const o=c.o;
   const p={team:t,i,role:f[3],kx:f[0],ky:f[1],bx:f[2],x:0,y:0,vx:0,vy:0,fx:T.dir,fy:0,ph:rnd()*6,stun:0,slide:0,kickCd:0,protect:0,dec:rnd()*.3,hold:0,
    tx:0,ty:0,want:0,manual:false,mx:0,my:0,sprint:false,dive:false,jx:0,jy:0,rt:null,
-   pid:c.id,nm:c.nm||'',pos:c.pos,o,skin:clamp(c.sk|0,0,5),hair:clamp(c.hc|0,0,HAIR.length-1),hs:clamp(c.hs|0,0,N_HS-1),bd:clamp(c.bd|0,0,N_BD-1),num:c.num||(i+1),
+   pid:c.id,nm:c.nm||'',pos:c.pos,o,skin:clamp(c.sk|0,0,SKIN.length-1),ey:clamp(c.ey|0,0,EYES.length-1),hair:clamp(c.hc|0,0,HAIR.length-1),hs:clamp(c.hs|0,0,N_HS-1),bd:clamp(c.bd|0,0,N_BD-1),num:c.num||(i+1),
    sl:c.sl|0,so:c.so|0,tu:c.tu|0,bc:clamp(c.bc|0,0,BOOTS.length-1),cel:clamp(c.cel||1,1,N_CEL),pose:0,poseT:0,_cm:false,_mate:false,
    spd:(.92+(o-75)*.006)*(POS_SPD[c.pos]||1)*(.98+rnd()*.04),acc:clamp(1.35-(o-60)*.014,.55,1.35),pas:clamp(1.35-(o-60)*.014,.55,1.35),tq:clamp((o-60)/30,0,1),
    tkCd:rnd(),feint:0,fdir:1,run:0,supT:rnd(),sx:0,sy:0,assistFrom:null,assistT:-99,st:{g:0,a:0,pa:0,pc:0,tk:0,sh:0,sot:0,sv:0}};

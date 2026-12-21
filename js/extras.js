@@ -56,10 +56,10 @@ updateCtrl=function(dt){if(M.spect){M.ctrl=null;return}_updCtrl(dt)};
 function zeroSt(st){const o={};for(const k in st)o[k]=0;return o}
 // troca a identidade de um jogador em campo (entra outro no mesmo lugar)
 function swapIn(p,c){M.subOff.push({pid:p.pid,team:p.team,st:{...p.st}});
- Object.assign(p,{pid:c.id,nm:c.nm||'',o:c.o,num:c.num||p.num,skin:clamp(c.sk|0,0,5),hair:clamp(c.hc|0,0,HAIR.length-1),hs:clamp(c.hs|0,0,N_HS-1),bd:clamp(c.bd|0,0,N_BD-1),sl:c.sl|0,so:c.so|0,tu:c.tu|0,bc:clamp(c.bc|0,0,BOOTS.length-1),cel:clamp(c.cel||1,1,N_CEL)});
+ Object.assign(p,{pid:c.id,nm:c.nm||'',o:c.o,num:c.num||p.num,skin:clamp(c.sk|0,0,SKIN.length-1),ey:clamp(c.ey|0,0,EYES.length-1),hair:clamp(c.hc|0,0,HAIR.length-1),hs:clamp(c.hs|0,0,N_HS-1),bd:clamp(c.bd|0,0,N_BD-1),sl:c.sl|0,so:c.so|0,tu:c.tu|0,bc:clamp(c.bc|0,0,BOOTS.length-1),cel:clamp(c.cel||1,1,N_CEL)});
  const A=physAttrs({...c,o:c.o});p.pac=A.pac;p.acl=A.acc;p.sta=A.sta;p.spd=(.78+A.pac*.0028);p.accK=3.4+A.acc*.052;p.acc=clamp(1.35-(c.o-60)*.014,.55,1.35);p.pas=p.acc;p.tq=clamp((c.o-60)/30,0,1);
  p.st=zeroSt(p.st);p.en=1;p.yc=0;p.card=null;
- const k=M.all.indexOf(p);if(REC.meta&&REC.meta.pl[k])Object.assign(REC.meta.pl[k],{skin:p.skin,hair:p.hair,hs:p.hs,bd:p.bd,num:p.num,nm:p.nm,sl:p.sl,so:p.so,tu:p.tu,bc:p.bc})}
+ const k=M.all.indexOf(p);if(REC.meta&&REC.meta.pl[k])Object.assign(REC.meta.pl[k],{skin:p.skin,hair:p.hair,hs:p.hs,bd:p.bd,ey:p.ey,num:p.num,nm:p.nm,sl:p.sl,so:p.so,tu:p.tu,bc:p.bc})}
 function deadBall(){return M.state==='walk'||M.state==='restart'||M.state==='kickoff'||M.state==='foul'}
 function doSubIn(){const c=M.subCard;M.subAt=null;if(!c)return;
  const p=M.tp[0].find(q=>q.i===M.subSlot&&q.role!==0)||M.tp[0].filter(q=>q.role!==0).sort((a,b)=>a.o-b.o)[0];if(!p)return;
@@ -73,6 +73,7 @@ step=function(dt){if(!M){return}
  if(M.state==='play'){gkReact();
   if(M.gkShot){const r=spotResolve(M.gkShot,dt);if(r){const sh=M.gkShot;M.gkShot=null;if(r==='save'){if(sh.taker)sh.taker.st.sot++;if(!M.demo)showMsg(t_('mSave'),true,.9);if(M.rt&&sh.taker===M.pro)rtAdd('sot')}}else if(M.ball.owner||M.ball.kind!=='shot')M.gkShot=null}}
  if(M.flag){M.flag.t-=dt;if(M.flag.t<=0)M.flag=null}
+ if(M.sp)M._spUser=!!M.sp.user;
  {const k=(M.spect?1:0)+(M.ff?2:0)+(M.demo?4:0);if(k!==M._spdK){M._spdK=k;spdUI()}}
  // reserva entra no jogo quando chega o minuto e a bola para
  if(M.spect&&M.subAt&&curMin()>=M.subAt&&(deadBall()||curMin()>=M.subAt+5))doSubIn();
@@ -81,7 +82,15 @@ step=function(dt){if(!M){return}
  if(M.wantOff&&M.pro&&deadBall()&&M.state!=='foul'){M.wantOff=false;doSubOff()}
  // expulso: pergunta se quer assistir o resto
  if(M.proOff&&M.proOff.off!==false&&!M.askOff&&M.state!=='foul'){M.askOff=true;M.spect=true;askBench(false)}
- _stepX(dt)};
+ // saída de bola: quem dá a saída não pode sair conduzindo — tem que passar, cruzar ou chutar
+ if(M.state==='kickoff'){const o=M.ball.owner;if(o)M.ko={p:o,x:o.x,y:o.y,t:0,warn:false}}
+ _stepX(dt);
+ if(M&&M.ko){const K=M.ko,p=K.p;
+  if(M.ball.owner!==p||(M.state!=='play'&&M.state!=='kickoff'))M.ko=null;
+  else{p.x=K.x;p.y=K.y;p.vx=p.vy=0;if(M.state==='play'){K.t+=dt;
+   const human=p===M.ctrl&&!M.demo&&!M.spect;
+   if(human){if(K.t>.25&&!K.warn){K.warn=true;showMsg(t_('mKoPass'),true,1.6)}}
+   else if(K.t>.45+rnd()*.3){if(!aiPass(p,'safe')&&!aiPass(p,'any')){const q=M.tp[p.team].filter(x=>x!==p&&x.role!==0).sort((a,b)=>hyp(a.x-p.x,a.y-p.y)-hyp(b.x-p.x,b.y-p.y))[0];if(q)passTo(p,q,false,.02)}M.ko=null}}}}};
 // fim de jogo: estatísticas de quem saiu também contam
 const _finishX=finishMatch;
 finishMatch=function(){if(M&&!M.demo&&M.onEnd&&M.subOff&&M.subOff.length){const f=M.onEnd;M.onEnd=r=>{for(const s of M.subOff)if(s.pid!=null&&!r.pst.some(x=>x[0]===s.pid&&s.pid!=='me'))r.pst.push([s.pid,s.team,s.st]);
@@ -150,7 +159,7 @@ const ARR={on:false};
 function suitSVG(b,o){const sk=SKIN[b.sk|0]||SKIN[1],hc=HAIR[b.hc|0]||HAIR[0],hair=figHair(b.hs|0,hc),js=o.suit||'#16181d',tie=o.tie||'#7a1020',pose=o.pose||'idle';
  const H={idle:[[38,112],[82,112]],shake:[[38,112],[104,92]],shakeL:[[16,92],[82,112]],up:[[36,6],[84,6]],clapA:[[50,84],[70,84]],clapB:[[57,82],[63,82]],wave:[[38,112],[98,20]],hold:[[42,86],[78,86]],holdR:[[38,112],[96,88]]}[pose]||[[38,112],[82,112]];
  const arm=(sx,h)=>`<path d="M${sx} 64Q${(sx+h[0])/2+(sx<60?-6:6)} ${(64+h[1])/2+4} ${h[0]} ${h[1]}" fill="none" stroke="${js}" stroke-width="12" stroke-linecap="round"/><path d="M${h[0]} ${h[1]}l0 0" stroke="#f2f2f2" stroke-width="12.5" stroke-linecap="round" opacity=".9"/><circle cx="${h[0]}" cy="${h[1]}" r="5" fill="${sk}"/>`;
- const face=`<rect x="54" y="48" width="12" height="10" fill="${sk}"/><circle cx="42.5" cy="40" r="3.4" fill="${sk}"/><circle cx="77.5" cy="40" r="3.4" fill="${sk}"/><circle cx="60" cy="38" r="17" fill="${sk}"/><circle cx="53.5" cy="38" r="1.9" fill="#1b1b1b"/><circle cx="66.5" cy="38" r="1.9" fill="#1b1b1b"/><path d="M51 33.5h5M64 33.5h5" stroke="${hc}" stroke-width="2" stroke-linecap="round"/>${figBeard(b.bd|0,hc)}<path d="M55 48.5Q60 52 65 48.5" fill="none" stroke="#6b2e2e" stroke-width="1.8" stroke-linecap="round"/>${o.glasses?`<path d="M48 36h10v5h-10zM62 36h10v5h-10zM58 38h4" fill="#111" stroke="#111" stroke-width="1"/>`:''}`;
+ const face=faceSVG(b,'st'+(++FIG_N))+(o.glasses?`<path d="M48 36h10v5h-10zM62 36h10v5h-10zM58 38h4" fill="#111" stroke="#111" stroke-width="1"/>`:'');
  const body=`<path d="M46 122L44 188H58L60 132L62 188H76L74 122Z" fill="${js}"/><path d="M40 188h20v5H38zM60 188h20l2 5H60z" fill="#0a0a0a"/><path d="M38 60Q60 52 82 60L84 126H36Z" fill="${js}"/><path d="M52 56L60 84L68 56Z" fill="#f4f4f4"/><path d="M58.5 60L61.5 60L63 80L60 86L57 80Z" fill="${tie}"/><path d="M52 56L60 84L46 66M68 56L60 84L74 66" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1.5"/>`;
  const up=pose==='up';
  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 200">${up?'':''}${body}${arm(42,H[0])}${arm(78,H[1])}<g>${hair.b||''}${face}${hair.f||''}</g></svg>`}
@@ -182,7 +191,7 @@ async function arrival(club,then){const w=pc.lg.w,me=w.pl.me,b=me.b||{},o=me.o||
    for(let i=0;i<Wd/3;i++){const cl=[T.c1,T.c2,'#d9d9d9','#3a4458','#8a6a4a'][(Math.random()*5)|0];s.fillStyle=cl;s.globalAlpha=.55+Math.random()*.4;s.fillRect(Math.random()*Wd,y0+Math.random()*(y1-y0-3),2.2,3);s.globalAlpha=1}}
   for(const x of[Wd*.08,Wd*.92]){const g2=s.createRadialGradient(x,Hd*.06,0,x,Hd*.06,Hd*.45);g2.addColorStop(0,'rgba(255,250,220,.55)');g2.addColorStop(1,'rgba(255,250,220,0)');s.fillStyle=g2;s.fillRect(0,0,Wd,Hd)}}
  const welcome=()=>{if(done)return;done=true;const ww=$('arrw');ww.hidden=false;
-  ww.innerHTML=`<div class="arrcard">${T.logo?`<img src="logos/${T.logo}.png" alt="">`:''}<div class="arrbust">${bustSVG(b,{c1:T.c1,c2:T.c2},120,me.n)}</div><b>${t('arrWelcome',tn(club))}</b><small>${esc(pc.name)} · ${me.n}</small>${btn(t('continue'),'arrNext',{cls:'p big',chev:true,af:true})}</div>`;const sk=$('arr').querySelector('.arrskip');if(sk)sk.hidden=true};
+  ww.innerHTML=`<div class="arrcard">${T.logo?`<img src="logos/${T.logo}.png" alt="">`:''}<div class="arrbust">${bustSVG(b,{c1:T.c1,c2:T.c2,s:T.s,logo:T.logo,kit:T.kit},120,me.n)}</div><b>${t('arrWelcome',tn(club))}</b><small>${esc(pc.name)} · ${me.n}</small>${btn(t('continue'),'arrNext',{cls:'p big',chev:true,af:true})}</div>`;const sk=$('arr').querySelector('.arrskip');if(sk)sk.hidden=true};
  ARR.then=()=>{ARR.on=false;el.hidden=true;el.innerHTML='';then()};
  el.onclick=e=>{if(e.target.closest('.arrw'))return;skip=true};
  const frame=now=>{if(!ARR.on||done&&skip)return;let tt=(now-t0)/1000;if(skip)tt=dur+1;
@@ -230,3 +239,7 @@ const _renderTVX=renderTV;
 renderTV=function(sc,mode,clean){_renderTVX(sc,mode,clean);if(!M||!M.flag||mode==='set')return;const y=H+10,q=proj(M.flag.x,y,0),q2=proj(M.flag.x,y,26);if(!q||!q2)return;
  ctx.strokeStyle='#ddd';ctx.lineWidth=Math.max(1.5,q[2]*.8);ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(q2[0],q2[1]);ctx.stroke();const s=Math.max(8,q[2]*8),wv=Math.sin(performance.now()/90)*s*.12;
  for(let i=0;i<2;i++)for(let j=0;j<2;j++){ctx.fillStyle=(i+j)%2?'#ffd400':'#e0242b';ctx.fillRect(q2[0]+i*s/2,q2[1]+j*s*.35+wv*(i+1)/2,s/2,s*.35)}};
+
+// bola parada: a câmera atrás do cobrador só quando é você quem cobra; quando a IA cobra, a câmera fica normal e o goleiro defende sozinho
+const _startSpotX=startSpot;
+startSpot=function(...a){const r=_startSpotX.apply(this,a);if(M&&M.sp&&!M.sp.user){M.sp.udef=false;if(M.state==='setp')M.spCam=0}return r};

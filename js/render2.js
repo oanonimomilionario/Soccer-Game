@@ -63,13 +63,14 @@ function torsoPattern(kit,x,y,w,h,u){const c2=kit.c2;ctx.fillStyle=c2;
   case'diag':ctx.beginPath();ctx.moveTo(x+w,y);ctx.lineTo(x+w,y+h);ctx.lineTo(x,y+h);ctx.closePath();ctx.fill();break;
   case'band':ctx.fillRect(x,y+h*.24,w,h*.22);break;
   case'cband':ctx.fillRect(x+w*.36,y,w*.28,h);break;
+  case'cross':ctx.fillRect(x+w*.4,y,w*.2,h);ctx.fillRect(x,y+h*.28,w,h*.18);break;
   case'sash':ctx.beginPath();ctx.moveTo(x,y+h*.05);ctx.lineTo(x+w*.32,y);ctx.lineTo(x+w,y+h*.75);ctx.lineTo(x+w,y+h);ctx.lineTo(x+w*.7,y+h);ctx.lineTo(x,y+h*.3);ctx.fill();break;
   case'checks':{const n=4,m=5,cw_=w/n,chh=h/m;for(let i=0;i<n;i++)for(let j=0;j<m;j++)if((i+j)%2)ctx.fillRect(x+i*cw_,y+j*chh,cw_+.2,chh+.2);break}
  }}
 function drawMan(p,kit,sx,sy,k,dirO){
  const u=k,pose=p.pose|0,pt=p.poseT||0,spd=hyp(p.vx,p.vy),run=Math.min(1,spd/70),spr=clamp((spd-60)/32,0,1);
  let dir=dirO!=null?dirO:(p.fx>=0?1:-1);
- const ref=p.role===9,gk=p.role===0,K=ref?REF_KIT:kit;
+ const ref=p.role===9,gk=p.role===0,K=ref?REF_KIT:kit;const view=p._view||'s';
  const shirt=gk?kit.gk:K.c1,trim=gk?'#222':K.c2,shorts=gk?'#222':(K.sh||(K.c2==='#ffffff'||K.c2==='#f4f4f4'?'#f2f2f2':K.c2));
  const skin=SKIN[p.skin]||SKIN[1],sock=gk?'#eeeeee':(K.so||K.c1),boot=ref?'#111':BOOTS[p.bc|0]||BOOTS[0],sleeve=!gk&&K.pat==='sleeves'?K.c2:shirt;
  let jy=0,low=0,ox=0;
@@ -107,6 +108,7 @@ function drawMan(p,kit,sx,sy,k,dirO){
   if(p.sl||gk){ctx.lineTo(ex,ey);ctx.lineTo(bx-(bx-ex)*.14,by-(by-ey)*.14)}else ctx.lineTo(ax+(ex-ax)*.62,ay+(ey-ay)*.62);ctx.stroke();
   if(pose===13&&s===dir&&p.card){ctx.fillStyle=p.card==='y'?'#ffd400':'#e0242b';ctx.fillRect(bx-1*u,by-2.6*u,2*u,2.8*u)}
   if(pose===10&&s===1){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-24*u+low,1.7*u,0,7);ctx.fill();ctx.strokeStyle='#333';ctx.lineWidth=.3*u;ctx.stroke()}}};
+ if(view==='f'&&!ref)drawHeadImg(p,0,-17.8*u+low,2.05*u,'f','b');
  if(pose!==7)arms();
  const tb=p.tu?-10.1*u:-9.1*u,tw=p.tu?6:6.4,tx0=-tw/2*u,ty0=-16*u+low,th=tb-(-16*u);
  ctx.fillStyle=shirt;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(tx0,ty0,tw*u,th,1.4*u);else ctx.rect(tx0,ty0,tw*u,th);ctx.fill();
@@ -115,11 +117,15 @@ function drawMan(p,kit,sx,sy,k,dirO){
  // gola
  ctx.strokeStyle=trim;ctx.lineWidth=.55*u;ctx.beginPath();ctx.moveTo(dir*.2*u-1.2*u,ty0+.25*u);ctx.lineTo(dir*.2*u+1.2*u,ty0+.25*u);ctx.stroke();
  if(u>1.6&&!ref){ctx.fillStyle=lightC(shirt)?'#1a1a1a':'#ffffff';if(K.pat==='vstripes'||K.pat==='checks'||K.pat==='halves'){ctx.strokeStyle=lightC(shirt)?'#fff':'#111';ctx.lineWidth=.5*u}
-  ctx.font=`800 ${3.2*u}px 'Barlow Condensed',sans-serif`;ctx.textAlign='center';if(K.pat==='vstripes'||K.pat==='checks'||K.pat==='halves')ctx.strokeText(p.num,-dir*.6*u,-10.9*u+low);ctx.fillText(p.num,-dir*.6*u,-10.9*u+low)}
- // escudo no peito
- if(u>1.1&&!ref){const im=crestImg(kit.logo);if(im){const cs=Math.max(1.9*u,3);ctx.drawImage(im,dir*(tw/2*u-.25*u)-(dir>0?cs:0),-15.3*u+low,cs,cs)}}
+  const ol=K.pat==='vstripes'||K.pat==='checks'||K.pat==='halves'||K.pat==='hoops';ctx.textAlign='center';ctx.textBaseline='alphabetic';
+  if(view==='b'){// costas: número grande no meio e o nome pequeno em cima, dentro da largura do tronco
+   ctx.font=`800 ${3.9*u}px 'Barlow Condensed',sans-serif`;if(ol)ctx.strokeText(p.num,0,-10.2*u+low);ctx.fillText(p.num,0,-10.2*u+low);
+   const nm=(p.nm||'').split(' ').pop().toUpperCase();if(nm&&u>1.9){ctx.font=`700 ${1.25*u}px 'Barlow Condensed',sans-serif`;const mw=tw*u*.78;if(ol)ctx.strokeText(nm,0,-13.9*u+low,mw);ctx.fillText(nm,0,-13.9*u+low,mw)}}
+  else if(view==='s'){ctx.font=`800 ${2.6*u}px 'Barlow Condensed',sans-serif`;if(ol)ctx.strokeText(p.num,-dir*1.2*u,-10.9*u+low);ctx.fillText(p.num,-dir*1.2*u,-10.9*u+low)}}
+ // escudo no peito esquerdo de quem veste: aparece de frente e, de lado, só quando esse lado está virado para a câmera
+ if(u>1.1&&!ref&&view!=='b'&&(view==='f'||dir>0)){const im=crestImg(kit.logo);if(im){const cs=Math.max(1.55*u,2.6);const cx=view==='f'?tw*u*.17:dir*(tw/2*u-.35*u)-cs;ctx.drawImage(im,cx,-15.2*u+low,cs,cs)}}
  if(pose===7)arms();
- drawHead(dir*.3*u,-17.8*u+low,2.05*u,dir,p);
+ if(view==='s'||!drawHeadImg(p,0,-17.8*u+low,2.05*u,view,'h'))drawHead(dir*.3*u,-17.8*u+low,2.05*u,dir,p);
  if(pose===7&&pt>.2){const a=.88+.14*Math.sin(pt*6),r=1.5*u*a,hx=0,hy=-25*u;ctx.fillStyle='#ff3b5c';ctx.beginPath();ctx.moveTo(hx,hy+r*1.1);ctx.bezierCurveTo(hx-r*2,hy-r*.4,hx-r*.9,hy-r*1.8,hx,hy-r*.6);ctx.bezierCurveTo(hx+r*.9,hy-r*1.8,hx+r*2,hy-r*.4,hx,hy+r*1.1);ctx.fill()}
  ctx.restore();ctx.restore()}
 
@@ -135,6 +141,8 @@ function renderTV(sc,mode,clean){
  if(ctrl){const q=proj(ctrl.x,ctrl.y,0);if(q){ctx.strokeStyle='#ffd23f';ctx.lineWidth=Math.max(1.5,q[2]*1.1);ctx.beginPath();ctx.ellipse(q[0],q[1],8*q[2],8*q[2]*cam.sa,0,0,7);ctx.stroke()}}
  for(const it of items){if(it[1]){drawBall3D(it[2]);continue}const p=it[2],kit=p.role===9?REF_KIT:sc.kits[p.team];
   const dd=p.fx*cam.rx+p.fy*cam.ry;let dirO=dd>=0?1:-1;if(Math.abs(dd)<.2&&p._dir)dirO=p._dir;p._dir=dirO;
+  // de frente, de costas ou de lado para a câmera (com folga para não ficar trocando)
+  {const aw=(p.fx||0)*cam.fxh+(p.fy||0)*cam.fyh;let v=p._view||'s';if(aw>.6)v='b';else if(aw<-.6)v='f';else if(Math.abs(aw)<.4)v='s';p._view=v}
   p._rot=0;if(p.gd&&mode==='set'){const D=p.gd,f=clamp((D.t-D.del)/D.dur,0,1),s=Math.sign((D.y1-D.y0)*cam.ry+0)||0;if(Math.abs(D.y1-D.y0)>10)p._rot=s*f*1.25}
   let q=it[3];if(p.dz){const q2=proj(p.x,p.y,p.dz);if(q2)q=q2}
   drawMan(p,kit,q[0],q[1],q[2],dirO)}
