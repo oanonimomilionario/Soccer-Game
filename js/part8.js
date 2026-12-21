@@ -23,7 +23,7 @@ let PK_MO=null;
 // criação do jogador: clubes sem interesse ficam apagados e não podem ser escolhidos
 function markInterest(){if(PCF.mode==='edit')return;let n=0;for(const b of document.querySelectorAll('.pkr[data-v]')){const i=+b.dataset.v;if(clubWants(i)){n++;continue}
  b.classList.add('noint');if(!b.querySelector('.nint'))b.insertAdjacentHTML('beforeend',`<small class="nint">${t('noInterest')}</small>`)}
- const h=document.querySelector('.pkh,.pk h2,.pkt');if(h&&!h.querySelector('.nintc'))h.insertAdjacentHTML('beforeend',` <small class="nintc">· ${t('interestN',n)}</small>`)}
+ const h=document.querySelector('.pkh,.pk h2,.pkt');if(h&&!h.querySelector('.nintc'))h.insertAdjacentHTML('beforeend',` <small class="nintc ${n?'':'zero'}">· ${t('interestN',n)}</small>`)}
 {const _p=ACT.pcClubPick;ACT.pcClubPick=()=>{_p();if(PICK&&PCF.mode!=='edit'){const cb=PICK.cb;PICK.cb=i=>{if(!clubWants(i)){toast(t('noInterestT',tn(i)));ACT.pcClubPick();return}cb(i)};PICK._pc=1;
  setTimeout(markInterest,0);if(PK_MO)PK_MO.disconnect();PK_MO=new MutationObserver(()=>{if(!PICK||!PICK._pc){PK_MO.disconnect();PK_MO=null;return}markInterest()});PK_MO.observe($('ui'),{childList:true,subtree:true})}}}
 {const _s=ACT.pcStart;ACT.pcStart=(...a)=>{if(PCF.mode!=='edit'&&!PCF.real&&PCF.picked!==false&&PCF.club!=null&&!clubWants(PCF.club)){toast(t('noInterestT',tn(PCF.club)));ACT.pcClubPick();return}

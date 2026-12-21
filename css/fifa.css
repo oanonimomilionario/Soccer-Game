@@ -48,3 +48,19 @@
 .scr.hub.hasfsub{grid-template-rows:auto auto minmax(0,1fr);row-gap:4px}
 .scr.hub>.fsub{grid-column:1/-1;grid-row:2;padding:0 2px}
 .scr.hub.hasfsub>.stage{grid-row:3}
+/* foto inteira (técnico) e figura do jogador salvo */
+.fart.full{height:94%;bottom:3%;right:6%}
+.fsvg{position:absolute;z-index:-1;right:4%;bottom:0;height:100%;display:flex;align-items:flex-end}.fsvg svg{height:100%;width:auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5))}
+.nintc.zero{color:#ff8a8a}
+.rpcl{width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2px 10px;text-align:left;padding:6px 10px}
+.rpcl .cr{grid-row:span 2;width:34px;height:34px}.rpcl b{font-size:15px}.rpcl small{grid-column:2}.rpcl i{grid-row:1/span 2;grid-column:3;font:800 11px Barlow,sans-serif;font-style:normal;text-transform:uppercase;color:#f5c518}
+.mcart{position:absolute;right:6px;bottom:0;height:72%;width:auto;opacity:.95;pointer-events:none;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))}
+.lgbig.rpcl{min-height:0;flex:1;flex-direction:row}.lgbig.rpcl .cr{width:38px!important;height:38px!important;margin:0}.lgbig.rpcl b{font-size:16px;margin:0}.lgbig.rpcl small{margin:0;font-size:11px}
+.mcart{left:6px;right:auto;bottom:66px;height:calc(100% - 80px);max-height:300px}
+/* seletores de dificuldade/duração/mercado: textos inteiros */
+.spn .spl{white-space:nowrap;overflow:hidden;text-overflow:clip;font-size:9px!important;letter-spacing:.04em}
+.spn .spv{white-space:nowrap;font-size:clamp(12px,3.8vh,15px)!important}
+.mcart{bottom:auto;top:8px;height:calc(100% - 150px);max-height:250px}
+/* ligas no amistoso e no modo liga: rolagem lateral, nenhuma cortada */
+.pnl .seg:has(.lgi){flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.pnl .seg:has(.lgi)::-webkit-scrollbar{display:none}
+.pnl .seg:has(.lgi)>button{flex:none;min-width:38px}

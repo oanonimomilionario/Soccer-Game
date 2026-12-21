@@ -52,7 +52,7 @@ let RER=null;function rerender(){if(RER)RER()}
 function setup(){RER=setup;
  const m=SU.mode,title=m==='amistoso'?t('kick'):m==='copa'?t('wcName')+' 2026':m==='ucl'?'Champions League '+seasonLbl(2026):LEAGUES[SU.g in LEAGUES?SU.g:'pl'].n+' '+seasonLbl(2026),fr=m==='amistoso';
  const warn=camp&&!camp.done&&!fr?`<p class="note">${t('replaceWarn')}</p>`:'';
- const gs=fr?[...LG_KEYS,'sel']:m==='liga'?LG_KEYS:m==='ucl'?[...LG_KEYS,'ot']:[];const mid=pnl(t('matchSettings'),`${gs.length?`<div class="seg">${gs.map(g=>`<button class="${SU.g===g?'sel':''}" data-act="grp" data-v="${g}">${g==='sel'?t('nations'):g==='ot'?GROUPS[g].n:`<img class="lgi" src="logos/${GROUPS[g].logo}.png" alt="${GROUPS[g].n}">`}</button>`).join('')}</div>`:''}
+ const gs=fr?[...LG_KEYS,...L2_KEYS,'sel']:m==='liga'?[...LG_KEYS,...L2_KEYS]:m==='ucl'?[...LG_KEYS,'ot']:[];const mid=pnl(t('matchSettings'),`${gs.length?`<div class="seg">${gs.map(g=>`<button class="${SU.g===g?'sel':''}" data-act="grp" data-v="${g}">${g==='sel'?`<img class="lgi" src="logos/wc26.png" alt="${t('nations')}" title="${t('nations')}">`:g==='ot'?GROUPS[g].n:`<img class="lgi" title="${GROUPS[g].n}" src="logos/${GROUPS[g].logo}.png" alt="${GROUPS[g].n}">`}</button>`).join('')}</div>`:''}
   ${diffSpins()}${warn}<button class="btn p big w mt-auto" data-act="start" autofocus>${ico('play')}<span class="tx">${fr?t('play'):t('start')}</span><span class="chev">›</span></button>`,{cls:'fill'});
  const body=fr?teamCard(SU.team,t('home'),'tspin','tpick')+mid+teamCard(SU.opp,t('away'),'ospin','opick'):teamCard(SU.team,t('yourTeam'),'tspin','tpick')+mid;
  scr(layout({title,back:fr?'menu':'modes',stage:fr?'kick':'g2',body}),{cls:'sub'})}
