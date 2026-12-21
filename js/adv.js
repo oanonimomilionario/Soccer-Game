@@ -30,8 +30,9 @@ ACT.hadv=()=>{if(!HB.sel)return;const s=HB.sel;HB.sel=null;advAnim(s)};
 // data de hoje no cabeçalho e o botão de avançar no próximo jogo
 {const _hh=hhead;hhead=function(C){let h=_hh(C);if(C.L&&C.L.dates&&!C.L.done&&C.k!=='ucl'&&C.k!=='wc'){const o=fmtD(curDate(C.L),{weekday:'short',day:'numeric',month:'short'}),n=fmtD(hubToday(C.L),{weekday:'short',day:'numeric',month:'short'});h=h.replace(o,n)}return h}}
 {const _nm2=nextMatchPanel;nextMatchPanel=function(C){let h=_nm2(C);const L=C.L;if(L.done)return h;const td=hubToday(L),nd=L.dates[L.round];if(!nd)return h;
- const left=Math.round((new Date(nd)-new Date(td))/864e5);const tag=left>0?`<div class="tag adt">${t('inDays',left)}</div>`:`<div class="tag adt up">${t('matchToday')}</div>`;
- h=h.replace('<div class="tag">',tag+'<div class="tag">');
+ const left=Math.round((new Date(nd)-new Date(td))/864e5);const tag=left>0?`<small class="adt">${left===1?t('inDay1'):t('inDaysS',left)}</small>`:`<small class="adt up">${t('matchTodayS')}</small>`;
+ // contagem regressiva embaixo do "x", sem ocupar uma linha a mais
+ h=h.replace(/(<div class="mid[^"]*">)([^<]*)(<\/div>)/,(m,a,b,c)=>a+b+tag+c);
  if(left>0){const st=nextStop(C,null),ab=btn(t('advance'),'advGo',{cls:'advb',ico:'cal',sub:st?t('ev_'+st.k):''});if(h.includes('<div class="row">'))h=h.replace('<div class="row">',`<div class="row advr">${ab}</div><div class="row">`);else h=h.replace(/<button[^>]*data-act="hsim"/,m=>`<div class="row">${ab}</div>`+m)}
  return h}}
 // o treino só abre a partir do dia do treino (3 dias antes do jogo)
@@ -46,5 +47,5 @@ ACT.hadv=()=>{if(!HB.sel)return;const s=HB.sel;HB.sel=null;advAnim(s)};
  ['arr_match','Dia de jogo!','Match day!','¡Día de partido!','Jour de match !','Giorno della partita!','Spieltag!'],['arr_train','Dia de treino! Mostre serviço ao técnico.','Training day! Impress the coach.','¡Día de entrenamiento!','Jour d\'entraînement !','Giorno di allenamento!','Trainingstag!'],
  ['arr_cl','Dia de Champions!','Champions League day!','¡Día de Champions!','Jour de Ligue des champions !','Giorno di Champions!','Champions-League-Tag!'],['arr_draw','Dia de sorteio!','Draw day!','¡Día de sorteo!','Jour de tirage !','Giorno del sorteggio!','Auslosungstag!'],
  ['arr_nat','Convocação da seleção!','National team duty!','¡Convocatoria!','Sélection nationale !','Convocazione!','Länderspiel!'],
- ['inDays','Jogo em {0} dia(s)','Match in {0} day(s)','Partido en {0} día(s)','Match dans {0} jour(s)','Partita tra {0} giorno/i','Spiel in {0} Tag(en)'],['matchToday','Jogo hoje','Match today','Partido hoy','Match aujourd\'hui','Partita oggi','Spiel heute'],
+ ['inDaysS','em {0} dias','in {0} days','en {0} días','dans {0} j','tra {0} giorni','in {0} Tagen'],['inDay1','amanhã','tomorrow','mañana','demain','domani','morgen'],['matchTodayS','hoje','today','hoy','aujourd\'hui','oggi','heute'],['inDays','Jogo em {0} dia(s)','Match in {0} day(s)','Partido en {0} día(s)','Match dans {0} jour(s)','Partita tra {0} giorno/i','Spiel in {0} Tag(en)'],['matchToday','Jogo hoje','Match today','Partido hoy','Match aujourd\'hui','Partita oggi','Spiel heute'],
  ['trLocked','O treino é na {0}','Training is on {0}','El entrenamiento es el {0}','L\'entraînement est le {0}','L\'allenamento è il {0}','Training am {0}']].forEach(a=>K(...a));

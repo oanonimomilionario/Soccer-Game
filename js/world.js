@@ -102,7 +102,7 @@ function posTxt(L,club){if(!L||!L.res||!L.res.length)return LEAGUES[L&&L.lg||'pl
 
 /* ---------- liga ---------- */
 function genRounds(teams){const arr=teams.slice().sort(()=>rnd()-.5),n=arr.length,half=[];
- for(let r=0;r<n-1;r++){const pr=[];for(let i=0;i<n/2;i++){const a=arr[i],b=arr[n-1-i];pr.push((r+i)%2?[b,a]:[a,b])}half.push(pr);arr.splice(1,0,arr.pop())}
+ for(let r=0;r<n-1;r++){const pr=[];for(let i=0;i<n/2;i++){const a=arr[i],b=arr[n-1-i];pr.push((i?i%2:r%2)?[b,a]:[a,b])}half.push(pr);arr.splice(1,0,arr.pop())}
  return half.concat(half.map(rd=>rd.map(([a,b])=>[b,a])))}
 // as outras ligas andam junto, rodada a rodada (classificação, artilharia e evolução dos jogadores)
 function newOx(lg,hist){const teams=LEAGUES[lg].ids.slice();return{lg,teams,rounds:genRounds(teams),res:[],hist:hist||[]}}

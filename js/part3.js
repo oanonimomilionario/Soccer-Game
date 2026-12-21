@@ -62,16 +62,20 @@ ACT.lnDecline=()=>{pc.loanOff=[];persist();renderHub(true)};
  return{...r,b:r.b.replace(/(<section[^>]*>[\s\S]*?<\/h3>|<div class="ph">[\s\S]*?<\/div>)/,m=>m+h)}}}
 // apresentação do empréstimo: aperto de mão com o presidente, empresário ao lado, flashes
 {const _a=arrival;arrival=function(club,then){if(!pc||!pc.arrLoan)return _a(club,then);const dur=pc.arrLoan;pc.arrLoan=null;
- const w=pc.lg.w,T=TEAMS[club],kit={c1:T.c1,c2:T.c2,s:T.s,logo:T.logo,kit:T.kit},look=plook(w,'me');ARR.on=true;const el=$('arr');el.hidden=false;
- const suit=(sk,hair,tie,x,flip)=>`<g transform="translate(${x} 0)${flip?' scale(-1 1)':''}"><path d="M-16 70Q0 62 16 70L19 150H-19Z" fill="#1a1d24"/><path d="M-6 66L0 92L6 66Z" fill="#f2f2f2"/><path d="M-2 70L0 92L2 70Z" fill="${tie}"/>
-   <rect x="-4" y="52" width="8" height="12" fill="${sk}"/><circle cx="0" cy="44" r="13" fill="${sk}"/><path d="M-13 42Q-12 28 0 28Q12 28 13 42Q8 34 0 34Q-8 34 -13 42Z" fill="${hair}"/>
-   <path d="M-17 150H-3L-2 200H-15ZM3 150H17L15 200H2Z" fill="#14161c"/><path d="M-17 198H-1V206H-20ZM2 198H18L21 206H2Z" fill="#050505"/></g>`;
- el.innerHTML=`<div class="lnarr"><div class="lnwall" style="--c1:${T.c1};--c2:${T.c2}">${Array.from({length:12},()=>`<span>${chip(T)}</span>`).join('')}</div><div class="lnflash"></div>
-  <div class="lnstage"><svg class="lnpres" viewBox="-40 0 120 210">${suit('#e8c39e','#bdbdbd','#8a1c1c',20,false)}<path d="M36 96Q52 100 64 104" stroke="#1a1d24" stroke-width="9" stroke-linecap="round" fill="none"/></svg>
-   <div class="lnme">${figureSVG(look,kit,{num:w.pl.me.n})}</div>
-   <svg class="lnagent" viewBox="-40 0 80 210">${suit('#c68642','#111','#1e3a8a',0,true)}<rect x="-9" y="40" width="18" height="5" rx="2" fill="#0a0a0a"/></svg>
-   <div class="lnhands"></div></div>
-  <div class="lntxt"><small>${t('lnPres')}</small><b>${esc(pc.name)}</b><span>${chip(T)}${tn(club)} · ${t(dur===6?'ln6':'ln12')}</span></div><button class="btn p lnbtn" data-act="arrNext">${t('continue')}</button></div>`;
+ const w=pc.lg.w,me=w.pl.me,T=TEAMS[club],kit={c1:T.c1,c2:T.c2,s:T.s,logo:T.logo,kit:T.kit},look=plook(w,'me');ARR.on=true;const el=$('arr');el.hidden=false;
+ // presidente e empresário com o mesmo rosto/terno das apresentações normais; jogador com a camisa do clube e os dois braços
+ const pres={sk:1,hc:5,hs:1,bd:0},agent={sk:3,hc:0,hs:0,bd:2};
+ const nest=(svg,x,y,wd,ht,cls)=>svg.replace(/^<svg([^>]*)>/,(m,at)=>`<svg${at.replace(/\s(width|height|class)="[^"]*"/g,'')} x="${x}" y="${y}" width="${wd}" height="${ht}"${cls?` class="${cls}"`:''} overflow="visible">`);
+ let fig=figureSVG(look,kit,{num:me.n}).replace(/viewBox="[^"]*"/,'viewBox="-26 0 172 196"').replace(/<g class="arm aL" style="[^"]*">/,'<g class="arm aL" transform="rotate(48 37 64)">');
+ const P=nest(suitSVG(pres,{pose:'shake',suit:'#1d2433',tie:T.c1}),58,12,120,200),
+  ME=nest(fig,134,10,172,196,'lnme2'),
+  AG1=nest(suitSVG(agent,{pose:'clapA',suit:'#4a4f58',tie:'#1f3c88',glasses:true}),262,14,120,200,'lnc1'),
+  AG2=nest(suitSVG(agent,{pose:'clapB',suit:'#4a4f58',tie:'#1f3c88',glasses:true}),262,14,120,200,'lnc2');
+ const wall=Array.from({length:24},(_,i)=>`<span>${i%3===1?`<em>${esc(tn(club))}</em>`:chip(T)}</span>`).join('');
+ el.innerHTML=`<div class="lnarr" style="--c1:${T.c1};--c2:${T.c2}"><div class="lnwall">${wall}</div><div class="lnfloor"></div><div class="lnflash"></div>
+  <svg class="lnstage2" viewBox="40 0 360 216" preserveAspectRatio="xMidYMax meet"><ellipse cx="220" cy="211" rx="170" ry="7" fill="#000" opacity=".35"/>${P}${AG1}${AG2}${ME}</svg>
+  <div class="lntxt"><small>${t('lnPres')}</small><b>${esc(pc.name)}</b><span>${chip(T)}${tn(club)} · ${t(dur===6?'ln6':'ln12')}</span></div>
+  <button class="btn p lnbtn" data-act="arrNext">${t('continue')}</button></div>`;
  ARR.then=()=>{ARR.on=false;el.hidden=true;el.innerHTML='';then()}}}
 
 /* ================= MODOS DE JOGO DO TÉCNICO ================= */

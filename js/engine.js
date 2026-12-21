@@ -195,7 +195,8 @@ function setKickoff(team){
  b.x=W/2;b.y=H/2;b.z=b.vx=b.vy=b.vz=0;b.intended=null;b.owner=null;
  _rtq=true;take(k);_rtq=false;k.rt='kickoff';k.dec=.25;k.protect=1.5;
  b.x=k.x+k.fx*10;b.y=k.y;
- if(!M.demo)M.ctrl=M.pro||(team===0?k:tp[9]);
+ // saída do adversário: o controle fica com o nosso atacante, nunca com o jogador deles
+ if(!M.demo)M.ctrl=M.pro||(team===0?k:(M.tp[0].filter(p=>p.role===3&&!p.off).sort((a,c)=>Math.abs(a.ky-.5)-Math.abs(c.ky-.5))[0]||M.tp[0].find(p=>p.role!==0&&!p.off)));
  M.state='kickoff';M.stateT=0;M.charge=0;M.charging=false;
 }
 

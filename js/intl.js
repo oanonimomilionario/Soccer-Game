@@ -8,7 +8,7 @@ function shiftY(iso,k){const x=pDate(iso);x.setDate(x.getDate()+364*k);return is
 function addDays(iso,n){const x=pDate(iso);x.setDate(x.getDate()+n);return isoD(x)}
 function genIntl(season){const k=season-2026,wins=INTL_WIN.map(W=>({call:shiftY(W.call,k),s:shiftY(W.s,k),e:shiftY(W.e,k),m:W.m.map(d=>shiftY(d,k))}));
  const n=SEL.slice().sort(()=>rnd()-.5),rounds=[];const a=n.slice();if(a.length%2)a.push(-1);
- for(let r=0;r<a.length-1;r++){const pr=[];for(let i=0;i<a.length/2;i++){const x=a[i],y=a[a.length-1-i];if(x<0||y<0)continue;pr.push((r+i)%2?[y,x]:[x,y])}rounds.push(pr);a.splice(1,0,a.pop())}
+ for(let r=0;r<a.length-1;r++){const pr=[];for(let i=0;i<a.length/2;i++){const x=a[i],y=a[a.length-1-i];if(x<0||y<0)continue;pr.push((i?i%2:r%2)?[y,x]:[x,y])}rounds.push(pr);a.splice(1,0,a.pop())}
  const ev=[];let ri=0;wins.forEach((W,wi)=>W.m.forEach(d=>{for(const[x,y]of rounds[ri%rounds.length])ev.push({d,w:wi,a:x,b:y,res:null});ri++}));
  return{wins,ev,sq:{},num:{},cdone:[],cw:-1}}
 function natPool(w,code){const o=[];for(const id in w.pl){const d=w.pl[id];if(d.c===-1)continue;const k=id==='me'?'me':+id;if(pbase(w,k).nat===code)o.push(k)}return o}
