@@ -67,10 +67,14 @@ function coachIdle(dt){for(const c of coaches()){c.poseT+=dt;c.ph+=dt*.6;
  case 41:return[s*.9*u,-15*u,s*2.6*u+dir*2.2*u,-11.2*u+Math.sin(pt*5)*.9*u,s*1.6*u+dir*1.4*u,-12.8*u];// técnico: calma
  case 42:return s===dir?[s*.8*u,-15*u,dir*3.4*u,-10.2*u-Math.abs(Math.sin(pt*7))*2.4*u,dir*2*u,-12.6*u]:[s*.8*u,-15*u,s*1.4*u,-9.8*u];// técnico: recua
  case 43:return[s*.9*u,-15*u,dir*2.4*u+s*.35*u*Math.abs(Math.sin(pt*11)),-13.6*u,dir*1.2*u+s*1.2*u,-13.8*u];// palmas
+ case 44:return s===dir?[s*.9*u,-15*u,dir*3.4*u,-19.2*u,dir*2.2*u+s*.4*u,-16.6*u]:[s*.9*u,-15*u,dir*1.3*u,-18.6*u,s*1.3*u,-16.8*u];// cinegrafista
  }return _ph(pose,pt,s,dir,u,sw)}}
 // objetos na mão: bola do árbitro e a placa luminosa do quarto árbitro
 {const _co=celOverHead;celOverHead=function(pose,pt,dir,u,low,skin,view){
  if(pose===30){const bx=dir*1.4*u,by=-12.4*u+low;ctx.fillStyle='#f7f7f7';ctx.beginPath();ctx.arc(bx,by,1.35*u,0,7);ctx.fill();ctx.fillStyle='#222';ctx.beginPath();ctx.arc(bx+.3*u,by-.2*u,.45*u,0,7);ctx.fill();return}
+ if(pose===44){const v=view||'s',bk='#1b1e24',gr='#3a3f48';
+  if(v==='s'){const x0=dir*.2*u,x1=dir*5.6*u,y=-21*u+low;ctx.fillStyle=bk;ctx.fillRect(Math.min(x0,x1),y,Math.abs(x1-x0),2.6*u);ctx.fillStyle=gr;ctx.fillRect(Math.min(x0,x1)+.6*u,y-1.1*u,2.4*u,1.1*u);ctx.fillStyle='#0b0d10';ctx.beginPath();ctx.arc(x1,y+1.3*u,1.25*u,0,7);ctx.fill();ctx.fillStyle='#5aa9ff';ctx.beginPath();ctx.arc(x1+dir*.1*u,y+1.3*u,.55*u,0,7);ctx.fill();ctx.fillStyle='#e0242b';ctx.fillRect(x0+dir*.6*u-.3*u,y+.4*u,.6*u,.6*u)}
+  else{const x=v==='b'?1.2*u:-1.2*u,y=-21.2*u+low;ctx.fillStyle=bk;ctx.fillRect(x-1.9*u,y,3.8*u,2.8*u);ctx.fillStyle=gr;ctx.fillRect(x-1.2*u,y-1*u,2.4*u,1*u);if(v==='f'){ctx.fillStyle='#0b0d10';ctx.beginPath();ctx.arc(x,y+1.4*u,1.2*u,0,7);ctx.fill();ctx.fillStyle='#5aa9ff';ctx.beginPath();ctx.arc(x,y+1.4*u,.5*u,0,7);ctx.fill()}else{ctx.fillStyle='#e0242b';ctx.fillRect(x+1*u,y+.4*u,.5*u,.5*u)}}return}
  if(pose===36&&celOverHead.board){const b=celOverHead.board,w=8.4*u,h=4.4*u,x=-w/2,y=-29*u+low;ctx.fillStyle='#0b0d12';ctx.fillRect(x-.3*u,y-.3*u,w+.6*u,h+.6*u);ctx.fillStyle='#161a22';ctx.fillRect(x,y,w,h);
   ctx.font=`800 ${2.9*u}px 'Barlow Condensed',sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#ff3b3b';ctx.fillText(b.out,x+w*.27,y+h*.55);ctx.fillStyle='#3ee86a';ctx.fillText(b.in,x+w*.73,y+h*.55);
   ctx.fillStyle='#ff3b3b';ctx.fillRect(x+w*.12,y+.4*u,w*.3,.35*u);ctx.fillStyle='#3ee86a';ctx.fillRect(x+w*.58,y+.4*u,w*.3,.35*u);ctx.textBaseline='alphabetic';return}
@@ -83,7 +87,11 @@ function drawSuit(p,kit,sx,sy,k,dirO){const u=k,pose=p.pose|0,pt=p.poseT||0,spd=
  let dir=dirO!=null?dirO:(p.fx>=0?1:-1);const suit=kit.c1,shirt=kit.shirt||'#f4f4f4',tie=kit.c2,skin=SKIN[p.skin]||SKIN[1];
  ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(sx,sy,4.2*u,4.2*u*cam.sa,0,0,7);ctx.fill();
  ctx.save();ctx.translate(sx,sy);ctx.lineCap='round';ctx.lineJoin='round';const hip=-8.4*u;
- for(const s of[1,-1]){const a=p.ph*1.4+(s>0?0:Math.PI),fx=s*.75*u*(1-run)+dir*Math.sin(a)*3.2*u*run,fy=-.5*u-Math.max(0,Math.cos(a-.5))*1.1*u*run;
+ for(const s of[1,-1]){const a=p.ph*1.4+(s>0?0:Math.PI),fb=view!=='s';
+  if(fb){// de frente/de costas: pernas lado a lado, em V
+   const hx=s*1.05*u,fx=s*1.45*u,fy=-.5*u-Math.max(0,Math.cos(a))*1.1*u*run;ctx.strokeStyle=suit;ctx.lineWidth=2.25*u;ctx.beginPath();ctx.moveTo(hx,hip);ctx.lineTo(fx,fy);ctx.stroke();
+   ctx.fillStyle='#0c0c0e';ctx.beginPath();ctx.ellipse(fx,fy+.2*u,.85*u,.62*u,0,0,7);ctx.fill();continue}
+  const fx=s*.75*u*(1-run)+dir*Math.sin(a)*3.2*u*run,fy=-.5*u-Math.max(0,Math.cos(a-.5))*1.1*u*run;
   const r=ik(s*.55*u,hip,fx,fy,4.3*u,4.3*u,-dir);ctx.strokeStyle=suit;ctx.lineWidth=2.25*u;ctx.beginPath();ctx.moveTo(s*.55*u,hip);ctx.lineTo(r[0],r[1]);ctx.lineTo(r[2],r[3]);ctx.stroke();
   ctx.fillStyle='#0c0c0e';ctx.beginPath();ctx.ellipse(r[2]+dir*.7*u,r[3]+.15*u,1.35*u,.6*u,0,0,7);ctx.fill()}
  const arms=(front)=>{for(const s of[1,-1]){const lay=view==='s'?(s===1?'b':'f'):'f';if(lay!==(front?'f':'b'))continue;const h=poseHands(pose,pt,s,dir,u,0);let ax,ay,bx,by,ex,ey;
@@ -121,7 +129,7 @@ function drawSuit(p,kit,sx,sy,k,dirO){const u=k,pose=p.pose|0,pt=p.poseT||0,spd=
 {const _ls=liveScene;liveScene=function(){const sc=_ls();if(!M||M.demo)return sc;const C=M.cine,ex=[...coaches()];
  if(C&&C.actors)ex.push(...C.actors);if(M.inv&&M.inv.actors)ex.push(...M.inv.actors);
  const kits=sc.kits.slice();kits[2]=FAN_KIT;kits[3]=STEW_KIT;kits[4]=coachOf(0).kit;kits[5]=coachOf(1).kit;
- if(C){sc.ctrl=null;sc.charge=0;if(C.hideBall)sc.ball={x:-9999,y:-9999,z:0,rot:0,vx:0,vy:0};if(C.hideRef)sc.ref=null;if(C.hideTeams)sc.players=[];if(C.cam){sc.fx=C.cam.x;sc.fy=C.cam.y}}
+ if(C){sc.ctrl=null;sc.charge=0;if(C.hideBall)sc.ball={x:-9999,y:-9999,z:0,rot:0,vx:0,vy:0};if(C.hideRef)sc.ref=null;if(C.hideTeams)sc.players=[];if(C.cam){sc.fx=C.cam.x;sc.fy=C.cam.y}if(C.fix){sc.fx=W/2;sc.fy=H/2;if(!C._sn){sc.snap=true;C._sn=true}}}
  sc.players=sc.players.concat(ex);sc.kits=kits;return sc}}
 // legenda da cena (faixa inferior estilo transmissão) e dica para pular
 function cineOverlay(){const C=M.cine;ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -159,24 +167,28 @@ function walkCine(onDone){const save=M.players.map(p=>[p,p.x,p.y,p.fx,p.fy,p.pos
  refs[0]._ws={tx:W/2,ty:LINE_Y,d:0,sx:W/2,sy:H+44};refs[1]._ws={tx:W/2-14,ty:LINE_Y,d:.1,sx:W/2-10,sy:H+50};refs[2]._ws={tx:W/2+14,ty:LINE_Y,d:.1,sx:W/2+10,sy:H+50};
  for(const p of[...home,...away,...refs]){p.x=p._ws.sx;p.y=p._ws.sy;p.vx=p.vy=0;p.fx=0;p.fy=-1;p.pose=0;p.poseT=0}
  const derby=hotMatch()==='derby';
- const C={kind:'walk',hideBall:true,hideRef:true,actors:refs,cap:derby?t('cnDerby')+' · '+t('cnWalk'):t('cnWalk'),capT:6,capC:derby?'#ff4d4d':null,cam:{x:W/2,y:H+12,h:70,back:170,vw:230,lerp:.06},
-  run(dt,T){const all=[...home,...away,...refs];
-   // 0–8 s: saem do túnel em duas filas e param lado a lado, virados para a câmera
+  // cinegrafista que passa devagar filmando a fila (a câmera do jogo fica parada, normal, no meio do campo)
+ const X0=spot(0,10)-26,X1=spot(1,10)+26,cm=actor({team:2,skin:(home.length*7)%SKIN.length,hair:1,hs:0,bd:1,x:W/2-24,y:H+44,tu:1,cmr:true});cm._st=0;refs.push(cm);
+ const C={kind:'walk',hideBall:true,hideRef:true,fix:true,actors:refs,cap:derby?t('cnDerby')+' · '+t('cnWalk'):t('cnWalk'),capT:6,capC:derby?'#ff4d4d':null,
+  run(dt,T){const all=[...home,...away,...refs.filter(r=>!r.cmr)];
    const walk=()=>{for(const p of all){const s=p._ws;if(T<s.d){stand(p);continue}if(goTo(p,s.tx,s.ty,80,dt)){p.fx=0;p.fy=1;stand(p);if(p.ball)setP(p,30)}}};
-   if(T<7.2){walk();const k=ez(T/6.5);this.cam.x=W/2;this.cam.y=lerpN(H+10,LINE_Y+8,k);this.cam.vw=lerpN(230,520,k);this.cam.h=lerpN(70,150,k);return}
-   // 8,6–14,5 s: câmera lenta passando pela fila, de perto
-   if(T<12.4){walk();const k=ez((T-7.2)/5.2);this.cap=null;this.cam.lerp=.2;this.cam.x=lerpN(spot(0,10)-10,spot(1,10)+10,k);this.cam.y=LINE_Y-6;this.cam.vw=150;this.cam.h=58;return}
-   // 14,5 s em diante: o time de fora passa cumprimentando árbitros e o time da casa
-   if(!this.hs){this.hs=true;this.cap=t('cnHands');this.capT=T+3.2;this.t0=T;away.forEach((p,i)=>{p._hw={d:i*.34,st:0,done:new Set()}});this.cam.lerp=.08}
-   const tt=T-this.t0,endX=spot(0,10)-30;let busy=false,lead=null;
-   for(const p of away){const h=p._hw;if(tt<h.d){busy=true;continue}busy=true;
+   // cinegrafista: sai do túnel, passa pela frente da fila de ponta a ponta e volta
+   const cam_=()=>{if(T<4){stand(cm);return}setP(cm,44);
+    if(cm._st===0){if(goTo(cm,X0,LINE_Y+15,125,dt))cm._st=1}
+    else if(cm._st===1){goTo(cm,X1,LINE_Y+15,82,dt);cm.fx=.08;cm.fy=-1;if(Math.abs(cm.x-X1)<1.5)cm._st=2}
+    else if(cm._st===2){if(goTo(cm,W/2+40,H+46,95,dt))cm._st=3}else stand(cm)};
+   cam_();
+   // 0–7 s: saem do túnel em duas filas e param lado a lado, virados para a câmera
+   if(T<7.2||cm._st<2&&T<15.5){walk();if(T>6.2)this.cap=null;return}
+   // depois: o time de fora passa cumprimentando árbitros e o time da casa
+   if(!this.hs){this.hs=true;this.cap=t('cnHands');this.capT=T+3.2;this.t0=T;away.forEach((p,i)=>{p._hw={d:i*.34,st:0,done:new Set()}})}
+   const tt=T-this.t0,endX=spot(0,10)-30;
+   for(const p of away){const h=p._hw;if(tt<h.d)continue;
     if(h.st===0){if(goTo(p,p.x,LINE_Y+11,40,dt))h.st=1}
-    else if(h.st===1){const st=[...refs,...home].find(q=>!h.done.has(q)&&Math.abs(q.x-p.x)<8&&q.x<p.x+2);if(st&&!h.wait){h.wait=.42;h.who=st;h.done.add(st)}
+    else if(h.st===1){const st=[...refs.filter(r=>!r.cmr),...home].find(q=>!h.done.has(q)&&Math.abs(q.x-p.x)<8&&q.x<p.x+2);if(st&&!h.wait){h.wait=.42;h.who=st;h.done.add(st)}
      if(h.wait>0){h.wait-=dt;stand(p);faceTo(p,h.who.x,h.who.y);setP(p,31);faceTo(h.who,p.x,p.y);setP(h.who,h.who.ball?30:31);if(h.wait<=0){h.wait=0;setP(p,0);if(!h.who.ball)setP(h.who,0);h.who.fx=0;h.who.fy=1}}
      else if(goTo(p,endX,LINE_Y+11,62,dt))h.st=2}
-    else{if(goTo(p,p._ws.tx,LINE_Y+22,70,dt)){h.st=3;p.fx=0;p.fy=1}}
-    if(h.st>=1&&h.st<3)busy=true;if(h.st===1&&(!lead||p.x>lead.x))lead=p}
-   if(lead){this.cam.x=lead.x-12;this.cam.y=LINE_Y+6;this.cam.vw=220;this.cam.h=70}
+    else{if(goTo(p,p._ws.tx,LINE_Y+22,70,dt)){h.st=3;p.fx=0;p.fy=1}}}
    if(away.every(p=>p._hw.st>=2)||tt>16)return true}};
  C.restore=()=>{for(const[p,x,y,fx,fy,po]of save){p.x=x;p.y=y;p.fx=fx;p.fy=fy;p.vx=p.vy=0;p.pose=po||0;p.poseT=0;delete p._ws;delete p._hw}};
  C.done=()=>{C.restore();onDone()};

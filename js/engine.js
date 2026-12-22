@@ -107,7 +107,7 @@ const SKIN=['#ffdbac','#f1c27d','#e0ac69','#c68642','#8d5524','#5c3a1e','#f7d7c4
 const EYES=['#3a2416','#5e3a1f','#7d6a3c','#4f7d45','#3f74ad','#7c8c99'];
 const HAIR=['#141414','#3a2414','#6b4a2b','#c9a15a','#a0522d','#cfcfcf','#efe3a0','#b2441c','#f6f2e8'];
 const BOOTS=['#141414','#f4f4f4','#d8b13a','#ff4fa3','#2f7dff','#ff7a1a','#b6ff3b'];
-const N_HS=30,N_BD=14,N_CEL=12;
+const N_HS=46,N_BD=14,N_CEL=12;
 const POS_SPD={GK:.9,CB:.97,LB:1.04,RB:1.04,DM:.98,CM:1,AM:1.01,LW:1.05,RW:1.05,ST:1.02};
 
 let S={diff:2,dur:5,sound:true,cam:'tv',autoReplay:true,btn:1,mini:true,lang:null};

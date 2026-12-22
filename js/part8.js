@@ -36,7 +36,7 @@ function markInterest(){if(PCF.mode==='edit')return;let n=0;for(const b of docum
  try{const w2=pc.lg.w,c=w2.pl.me.c;if(c!==c0&&!(o&&o.loan)){const e=squadEst(c,Math.floor(w2.pl.me.o),pbase(w2,'me').pos,w2);pc.cc=ROLE_CC[e.role]+rnd()*4}}catch(e){}return r}}
 // ao criar o jogador, o clube inicial sugerido já é um que quer você (o mais forte entre os interessados)
 function bestWanting(){const ok=CLUBS.filter(i=>LEAGUES[lgOf(i)]&&clubWants(i)).sort((a,b)=>(TEAMS[b].r||0)-(TEAMS[a].r||0));return ok[0]}
-{const _c=ACT.pcCreate;ACT.pcCreate=(...a)=>{const r=_c(...a);try{if(PCF.mode!=='edit'&&!clubWants(PCF.club)){const b=bestWanting();if(b!=null){PCF.club=b;PCF.lg=lgOf(b);PCF.picked=true;if(typeof pcEditor==='function'&&document.querySelector('.scr'))RER&&RER()}}}catch(e){}return r}}
-{const _sp=ACT.pcSpin_pos;if(_sp)ACT.pcSpin_pos=v=>{_sp(v);try{if(!clubWants(PCF.club)){const b=bestWanting();if(b!=null){PCF.club=b;PCF.lg=lgOf(b);pcEditor()}}}catch(e){}}}
+// o jogador criado fica sem clube (uniforme preto) até escolher um time que queira ele
+{const _sp=ACT.pcSpin_pos;if(_sp)ACT.pcSpin_pos=v=>{_sp(v);try{if(PCF.picked&&PCF.mode!=='edit'&&!clubWants(PCF.club)){PCF.picked=false;pcEditor()}}catch(e){}}}
 // lista de clubes: abre na liga onde há clubes interessados
-{const _p=ACT.pcClubPick;ACT.pcClubPick=()=>{_p();try{if(PICK&&PCF.mode!=='edit'&&PICK.gk&&LEAGUES[PICK.gk]&&!LEAGUES[PICK.gk].ids.some(clubWants)){const g=lgOf(PCF.club);if(g&&g!==PICK.gk){PICK.gk=g;pickerScreen()}}}catch(e){}}}
+{const _p=ACT.pcClubPick;ACT.pcClubPick=()=>{_p();try{if(PICK&&PCF.mode!=='edit'&&PICK.gk&&LEAGUES[PICK.gk]&&!LEAGUES[PICK.gk].ids.some(clubWants)){const bw=clubWants(PCF.club)?PCF.club:bestWanting(),g=lgOf(bw!=null?bw:PCF.club);if(g&&g!==PICK.gk){PICK.gk=g;pickerScreen()}}}catch(e){}}}

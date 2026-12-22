@@ -26,7 +26,7 @@ function pkDecorate(){const o=PICK;if(!o||!o._pc)return;
 ACT.rpClubPick=()=>openPicker({title:t('pickClub'),list:CLUBS,sel:RP.club,dis:-1,back:pcRealScreen,cb:i=>{RP.club=i;RP.id=null;PGS.rp=0;pcRealScreen()}});
 
 // técnico: a lista de clubes também abre pelo seletor de ligas
-{const _mn=mcNew;mcNew=function(...a){_mn(...a);try{const T=TEAMS[MCF.club];const card=document.querySelector('#ui .stage .pnl');if(card&&!card.querySelector('.mcart'))card.insertAdjacentHTML('beforeend',`<img class="mcart" src="assets/art/manager.webp" alt="">`)}catch(e){}}}
+// (sem foto do técnico na escolha do time)
 
 /* ---------- telas de entrada no novo visual ---------- */
 ART.manager='manager';ART.real='mbappe';ART.create='yamal-suit';

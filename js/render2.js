@@ -86,15 +86,18 @@ function drawMan(p,kit,sx,sy,k,dirO){
  const bob=Math.abs(Math.cos(p.ph))*.6*u*run,hip=-8.6*u+low-bob;
  // pernas: coxa e canela com joelho dobrando para a frente; o pé sobe quando a perna volta
  for(const s of[1,-1]){let kx,ky,fx,fy,ang=0;
-  if(pose===2){kx=s*1.5*u;ky=-1*u;fx=-dir*3.6*u+s*.5*u;fy=-.5*u}
+  const fb=view!=='s'&&!p.slide&&!(p.down>0)&&!p._rot,hx=fb?s*1.15*u:s*.35*u;
+  if(pose===2){kx=s*1.5*u;ky=-1*u;fx=-dir*3.6*u+s*.5*u;fy=-.5*u;if(fb){fx=s*2.2*u;kx=s*2.5*u}}
   else if(pose===3&&pt>=.6){fx=s*2.6*u;fy=-.6*u;kx=s*1.9*u;ky=-4.6*u}
+  // de frente ou de costas: as duas pernas lado a lado, retas em V; na corrida o pé sobe e desce sem cruzar
+  else if(fb){const a=p.ph+(s>0?0:Math.PI),up=Math.max(0,Math.cos(a))*(1.3+1.7*spr)*u*run;fx=s*(1.6+.45*run)*u;fy=-.6*u-up;kx=hx+(fx-hx)*.5+s*.06*u;ky=hip+(fy-hip)*.5}
   else{const a=p.ph+(s>0?0:Math.PI),stride=(3.9+2.4*spr)*u*run,up=Math.max(0,Math.cos(a-.5))*(1.5+2.2*spr)*u*run;
-   fx=s*.45*u*(1-run)+dir*Math.sin(a)*stride;fy=-.6*u-up;ang=dir*Math.min(.65,up/(2.4*u))*(Math.sin(a)<0?1:-.45);const r=ik(s*.35*u,hip,fx,fy,4.25*u,4.25*u,-dir);kx=r[0];ky=r[1];fx=r[2];fy=r[3]}
-  ctx.strokeStyle=skin;ctx.lineWidth=1.75*u;ctx.beginPath();ctx.moveTo(s*.35*u,hip);ctx.lineTo(kx,ky);ctx.lineTo(fx,fy);ctx.stroke();
+   fx=s*.95*u*(1-run)+dir*Math.sin(a)*stride;fy=-.6*u-up;ang=dir*Math.min(.65,up/(2.4*u))*(Math.sin(a)<0?1:-.45);const r=ik(s*.35*u,hip,fx,fy,4.25*u,4.25*u,-dir);kx=r[0];ky=r[1];fx=r[2];fy=r[3]}
+  ctx.strokeStyle=skin;ctx.lineWidth=1.75*u;ctx.beginPath();ctx.moveTo(hx,hip);ctx.lineTo(kx,ky);ctx.lineTo(fx,fy);ctx.stroke();
   ctx.strokeStyle=sock;ctx.lineWidth=1.9*u;ctx.beginPath();
-  if(p.so===1){ctx.moveTo(s*.35*u+(kx-s*.35*u)*.86,hip+(ky-hip)*.86);ctx.lineTo(kx,ky)}else ctx.moveTo(kx+(fx-kx)*(p.so===2?.55:.22),ky+(fy-ky)*(p.so===2?.55:.22));
+  if(p.so===1){ctx.moveTo(hx+(kx-hx)*.86,hip+(ky-hip)*.86);ctx.lineTo(kx,ky)}else ctx.moveTo(kx+(fx-kx)*(p.so===2?.55:.22),ky+(fy-ky)*(p.so===2?.55:.22));
   ctx.lineTo(fx,fy-.2*u);ctx.stroke();
-  drawBoot(fx,fy,dir,u,boot,ang)}
+  if(fb&&pose!==3)drawBootFB(fx,fy,u,boot,view,s);else drawBoot(fx,fy,dir,u,boot,ang)}
  // calção
  ctx.fillStyle=shorts;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(-2.8*u,hip-1.9*u,5.6*u,3.6*u,.8*u);else ctx.rect(-2.8*u,hip-1.9*u,5.6*u,3.6*u);ctx.fill();
  // tronco inclinado na corrida
@@ -186,6 +189,11 @@ function unprojGoal(sx,sy){const sd=(sx-cw/2)/cam.F,up=(cam.cy-sy)/cam.F,sp=M.sp
  if(Math.abs(ax)<1e-4)return null;const dep=(gx-cam.Cx)/ax;if(dep<=0)return null;return[cam.Cy+ay*dep,cam.Cz+az*dep]}
 
 // chuteira de verdade: calcanhar arredondado, cano baixo no tornozelo, bico afinando, solado com travas
+// chuteira vista de frente (bico) ou de costas (calcanhar)
+function drawBootFB(x,y,u,col,view,s){const dark=lightC(col)?'#3a3f47':'#050505',acc=lightC(col)?'#1d4ed8':'#f2f2f2';ctx.fillStyle=col;ctx.beginPath();
+ if(ctx.roundRect)ctx.roundRect(x-.82*u,y-1.1*u,1.64*u,view==='f'?1.55*u:1.4*u,[.55*u,.55*u,.75*u,.75*u]);else ctx.rect(x-.82*u,y-1.1*u,1.64*u,1.5*u);ctx.fill();
+ ctx.fillStyle=dark;ctx.fillRect(x-.82*u,y+(view==='f'?.2:.08)*u,1.64*u,.3*u);
+ if(u>1.4){ctx.fillStyle=acc;if(view==='f')ctx.fillRect(x+s*.28*u-.16*u,y-.75*u,.32*u,.7*u);else ctx.fillRect(x-.5*u,y-.95*u,1*u,.22*u)}}
 function drawBoot(x,y,dir,u,col,ang){ctx.save();ctx.translate(x,y+.05*u);ctx.rotate(ang||0);ctx.scale(dir,1);
  const dark=lightC(col)?'#3a3f47':'#050505',acc=lightC(col)?'#1d4ed8':'#f2f2f2';
  ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(-.55*u,-1.05*u);ctx.quadraticCurveTo(-1.2*u,-.85*u,-1.05*u,-.05*u);ctx.quadraticCurveTo(-1*u,.32*u,-.6*u,.34*u);
