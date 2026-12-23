@@ -13,4 +13,6 @@ const LOGO_PACK={};
  new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes')fix(m.target);else for(const n of m.addedNodes)scan(n)}})
   .observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','href']});
  // canvas e telas que montam imagens soltas também passam por aqui
- window.logoSrc=n=>LOGO_PACK[n]||`logos/${n}.png`;})();
+ window.logoSrc=n=>LOGO_PACK[n]||`logos/${n}.png`;
+ // pacote carregado depois (assíncrono): troca o que já estava na tela
+ window.logoRescan=()=>{try{scan(document.documentElement)}catch(e){}};})();

@@ -1,0 +1,114 @@
+/* SoccerGame — parte 25: Eliminatórias da Copa (modo de jogo e painel na carreira) */
+
+/* bloco do modo nos Modos de jogo */
+.fgrid.sub.n4{grid-template-columns:repeat(4,1fr)}
+.ft.mwq .wqart{position:absolute;right:8%;top:14%;bottom:22%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.ft.mwq .wqart img{height:100%;width:auto;max-width:90%;object-fit:contain;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45));animation:wqFloat 4s ease-in-out infinite alternate}
+.ft.mwq .wqart i{position:absolute;inset:-30% -40%;background:radial-gradient(closest-side,rgba(255,215,90,.32),transparent 70%);z-index:-1}
+@keyframes wqFloat{to{transform:translateY(-6px) scale(1.03)}}
+@media (max-width:760px){.fgrid.sub.n4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}}
+
+/* tela do modo */
+.stage.wqst{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+.wqx{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:8px;min-height:0;height:100%}
+.wqh{--k1:#062a47;--k2:#0a86bd;--ka:#f0c24b}
+.wqh .cmpt b{font-size:20px}
+.cmplg.wqtr{height:50px}
+.cmpst b.out{color:#ff8b8b}
+.wqtabs{flex:none}
+.wqtabs button{font-size:13px}
+.wqb{min-height:0;display:grid;gap:8px}
+.wqb.wq-my{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.wqb>.pnl{min-height:0;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.wqm{overflow-y:auto!important;overscroll-behavior:contain}
+.wqf .pg{flex:1;min-height:0}
+.wqf .lr b.w{color:#2fbf63}.wqf .lr b.l{color:#e04848}.wqf .lr b.d{color:var(--mut)}
+body.lt .wqf .lr b.w{color:#13884a}
+
+/* tabela de grupo */
+.wqg{display:flex;flex-direction:column;gap:4px;min-width:0}
+.wqg h4{margin:0 0 2px;font:800 12px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);display:flex;align-items:center;gap:6px}
+.wqg.mine h4{color:var(--acc)}
+body.lt .wqg.mine h4{color:#0b5bd3}
+.wqtb{display:grid;gap:3px}
+.wqtb .lhh{grid-template-columns:minmax(0,1fr)!important}
+.wqtb .lr{height:28px;font-size:13px}
+.lr.z2>span:first-child{box-shadow:inset 3px 0 #f0a92e}
+
+/* mata-mata / repescagem */
+.wqk{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:2px 8px;padding:6px 9px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+body.lt .wqk{background:#f5f8ff}
+.wqk small{grid-column:1/-1;font:700 10.5px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.wqk>span{display:flex;align-items:center;gap:6px;font:700 13.5px Barlow,sans-serif;min-width:0}
+.wqk>span:last-child{justify-content:flex-end}
+.wqk>span.win{color:var(--acc)}
+body.lt .wqk>span.win{color:#0b5bd3}
+.wqk>b{font:800 15px Barlow,sans-serif;text-align:center;white-space:nowrap}
+.wqk>b i{font-size:11px;font-style:normal;opacity:.75}
+.wqk.mine{border-color:var(--acc);box-shadow:inset 3px 0 var(--acc)}
+.wqk.wait{grid-template-columns:1fr}
+.wqk .cr{width:20px;height:20px}
+.wqg.ko{gap:6px}
+
+/* confederações: grupos deslizando para o lado */
+.wqc{gap:8px}
+.wqcs{flex:none;overflow-x:auto;scrollbar-width:thin}
+.wqcs button{flex:0 0 auto;font-size:12.5px;padding:0 12px}
+.wqcg{flex:1;min-height:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,280px);gap:10px;overflow-x:auto;overflow-y:auto;align-items:start;overscroll-behavior:contain;padding-bottom:6px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:rgba(120,160,230,.6) rgba(255,255,255,.06)}
+.wqcg>.wqg{scroll-snap-align:start;padding:8px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+body.lt .wqcg>.wqg{background:#fff}
+.wqcg>.wqg.mine{border-color:var(--acc)}
+.wqcg>.note,.wqcg>.wqq,.wqcg>.wqqh{grid-column:auto}
+.wqcg:has(>.wqq){grid-auto-flow:row;grid-auto-columns:auto;overflow-x:hidden}
+
+/* artilharia */
+.wqtp{min-height:0}
+.wqlw{flex:1;min-height:0;display:flex;flex-direction:column}
+.wqlw .pg{flex:1;min-height:0}
+
+/* classificados */
+.wqql{overflow-y:auto!important;overscroll-behavior:contain}
+.wqqh{display:flex;align-items:baseline;gap:8px}
+.wqqh b{font:800 26px Barlow,sans-serif;color:var(--acc)}
+body.lt .wqqh b{color:#0b5bd3}
+.wqqh small{font:700 12px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.wqq h4{margin:6px 0 4px;font:800 12px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.wqq h4 i{font-style:normal;opacity:.7;margin-left:4px}
+.wqqg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:5px}
+.wqqg span{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.05);font:700 13px Barlow,sans-serif;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+body.lt .wqqg span{background:#f0f4ff}
+.wqqg .cr{width:20px;height:20px;flex:none}
+
+/* botões de baixo */
+.wqbt{display:flex;gap:8px}
+.wqbt .btn{flex:1}
+.wqend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.wqend>b{flex:1 1 220px;font:800 16px Barlow,sans-serif}
+.wqend.ok{border-color:#2fbf63;box-shadow:inset 4px 0 #2fbf63}
+.wqend.no{border-color:#e04848;box-shadow:inset 4px 0 #e04848}
+
+/* tela de início */
+.wqen{margin:2px 0 0;font-size:12.5px;line-height:1.35}
+.wqcf{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.05);font:700 13px Barlow,sans-serif}
+body.lt .wqcf{background:#eef3ff}
+.wqcf span{color:var(--mut);text-transform:uppercase;font-size:11px;letter-spacing:.05em}
+
+/* carreira: painel da seleção */
+.wqnp{min-height:0}
+.wqnat{display:flex;flex-direction:column;gap:6px;overflow-y:auto;min-height:0}
+.wqnat .tag{align-self:flex-start}
+
+/* celular */
+@media (max-width:760px){
+ .wqb.wq-my{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+ .wqh .cmpnx{display:none}
+ .wqcg{grid-auto-columns:minmax(220px,84%)}
+}
+@media (max-height:460px){
+ .wqh{min-height:48px;padding:5px 12px}
+ .wqh .cmpt b{font-size:17px}
+ .cmplg.wqtr{height:40px}
+ .wqtb .lr{height:24px;font-size:12px}
+ .wqtabs button{min-height:30px}
+ .wqbt .btn.big,.wqend .btn.big{min-height:40px}
+}
