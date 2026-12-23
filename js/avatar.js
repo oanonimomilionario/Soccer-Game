@@ -58,8 +58,8 @@ function figBeard(bd,hc){const jaw=`M43 38Q44 57 60 58Q76 57 77 38Q76 47 70 49Q6
   case 13:return`<path d="${jaw}" fill="${hc}" opacity=".3"/><path d="${mus}" fill="${hc}"/>`;// bigode e barba rala
  }return''}
 // rosto de frente: orelhas, sombra, olhos com íris, sobrancelhas, nariz e boca
-function faceSVG(b,id){const sk=SKIN[b.sk|0]||SKIN[1],hc=HAIR[b.hc|0]||HAIR[0],ey=EYES[b.ey|0]||EYES[0];
- const dk=hexMix(sk,'#000000',.22),lipU=hexMix(sk,'#6e2626',.5),lipL=hexMix(sk,'#a24848',.38),brow=HAIR_LIGHT.has(b.hc|0)?hexMix(hc,'#4a3520',.35):hc;
+function faceSVG(b,id){const sk=SKIN[b.sk|0]||SKIN[1],hc0=HAIR[b.hc|0]||HAIR[0],fcI=b.fc!=null&&b.fc>=0?b.fc|0:b.hc|0,hc=HAIR[fcI]||hc0,ey=EYES[b.ey|0]||EYES[0];
+ const dk=hexMix(sk,'#000000',.22),lipU=hexMix(sk,'#6e2626',.5),lipL=hexMix(sk,'#a24848',.38),brow=HAIR_LIGHT.has(fcI)?hexMix(hc,'#4a3520',.35):hc;
  const eye=(cx,s)=>`<path d="M${cx-3.4} 38.3Q${cx} 35.5 ${cx+3.4} 38.3Q${cx} 40.6 ${cx-3.4} 38.3Z" fill="#f5f1ea"/><circle cx="${cx+s*.15}" cy="38.2" r="1.65" fill="${ey}"/><circle cx="${cx+s*.15}" cy="38.2" r=".75" fill="#0c0c0c"/><circle cx="${cx+s*.15+.55}" cy="37.6" r=".45" fill="#fff"/><path d="M${cx-3.6} 38.3Q${cx} 35.2 ${cx+3.6} 38.3" fill="none" stroke="#24160f" stroke-width=".95" stroke-linecap="round"/>`;
  return`<defs><radialGradient id="${id}s" cx=".42" cy=".36" r=".72"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></radialGradient></defs>`+
   `<rect x="54" y="48" width="12" height="10" fill="${sk}"/><rect x="54" y="52" width="12" height="4" fill="#000" opacity=".14"/>`+
@@ -75,12 +75,12 @@ function figureSVG(b,kit,o={}){
  const id='fg'+(++FIG_N),sk=SKIN[b.sk|0]||SKIN[1],hc=HAIR[b.hc|0]||HAIR[0],c1=kit.c1,c2=kit.c2,sh=kit.shc||((c2==='#ffffff'||c2==='#f4f4f4')?'#f2f2f2':c2),boot=BOOTS[b.bc|0]||BOOTS[0];
  const hair=figHair(b.hs|0,hc),bootLt=lightC(boot),bootD=bootLt?'#3a3f47':'#050505',bootA=bootLt?'#1d4ed8':'#f2f2f2',
   // chuteira igual à do campo: calcanhar arredondado, cano baixo, bico afinando, solado com travas e o risco da marca
-  shoe=`<path d="M63.5 175.5Q62 184 64.5 188.5L85 188.8Q90.5 188.4 89.6 184.2Q88.4 180.6 79.5 179.2Q75.2 178 73.8 175Z" fill="${boot}"/><path d="M63.8 186.2H89.3Q89 189.6 85 190.2H65.2Q63.6 189 63.8 186.2Z" fill="${bootD}"/><path d="M66.5 190.2v1.4M72 190.2v1.4M78 190.2v1.4M84 190.2v1.4" stroke="${bootD}" stroke-width="1.6"/><path d="M66 183.4Q74 185.6 84 182" fill="none" stroke="${bootA}" stroke-width="1.5" stroke-linecap="round"/>`,
+  shoe=(typeof bootShoeSVG==='function'&&bootShoeSVG(b.bc|0,id))||`<path d="M63.5 175.5Q62 184 64.5 188.5L85 188.8Q90.5 188.4 89.6 184.2Q88.4 180.6 79.5 179.2Q75.2 178 73.8 175Z" fill="${boot}"/><path d="M63.8 186.2H89.3Q89 189.6 85 190.2H65.2Q63.6 189 63.8 186.2Z" fill="${bootD}"/><path d="M66.5 190.2v1.4M72 190.2v1.4M78 190.2v1.4M84 190.2v1.4" stroke="${bootD}" stroke-width="1.6"/><path d="M66 183.4Q74 185.6 84 182" fill="none" stroke="${bootA}" stroke-width="1.5" stroke-linecap="round"/>`,
   shoeR=shoe,shoeL=`<g transform="translate(120 0) scale(-1 1)">${shoe}</g>`;
  const sockTop=b.so==1?128:b.so==2?156:146,legs=`<g class="legs"><path d="M44 124H56L55 180H46Z" fill="${sk}"/><path d="M64 124H76L74 180H65Z" fill="${sk}"/><path d="M45 ${sockTop}H56L55 180H46Z" fill="${c1}"/><path d="M64 ${sockTop}H75L74 180H65Z" fill="${c1}"/><path d="M45 ${sockTop+3}H56M64 ${sockTop+3}H75" stroke="${c2}" stroke-width="2.4"/>${shoeL}${shoeR}</g>`;
  const shorts=`<path d="M40 ${b.tu?100:104}H80L83 130H62L60 122L58 130H37Z" fill="${sh}"/><path d="M40 ${b.tu?103:107}H80" stroke="#000" stroke-opacity=".15" stroke-width="2"/>`;
  const arm=(s)=>{const x0=s<0?40:80,sleeve=b.sl?`<path d="M${x0} 60L${x0+s*9} 64L${x0+s*11} 104L${x0+s*5} 104Z" fill="${c1}"/><path d="M${x0+s*5} 100L${x0+s*11} 100" stroke="${c2}" stroke-width="3"/>`:`<path d="M${x0+s*4} 78L${x0+s*10} 76L${x0+s*11} 104L${x0+s*5} 104Z" fill="${sk}"/><path d="M${x0} 60L${x0+s*10} 64L${x0+s*11} 80L${x0+s*3} 82Z" fill="${c1}"/><path d="M${x0+s*3} 81L${x0+s*11} 79" stroke="${c2}" stroke-width="2.6"/>`;
-  return`<g class="arm ${s<0?'aL':'aR'}" style="transform-origin:${x0+s*3}px 64px">${sleeve}<circle cx="${x0+s*8}" cy="108" r="4.6" fill="${sk}"/></g>`};
+  return`<g class="arm ${s<0?'aL':'aR'}" style="transform-origin:${x0+s*3}px 64px">${sleeve}<circle cx="${x0+s*8}" cy="108" r="4.6" fill="${b.gl?'#15171b':sk}"/>${b.gl?`<path d="M${x0+s*4.2} 104.6H${x0+s*11.6}" stroke="#3a3f48" stroke-width="1.6"/>`:''}</g>`};
  // escudo no peito esquerdo de quem veste (à direita de quem olha)
  const crest=kit.nocrest?'':kit.logo?`<image href="logos/${kit.logo}.png" x="65" y="64" width="10" height="10"/>`:`<circle cx="70" cy="70" r="3.6" fill="${c2}" opacity=".9"/>`;
  const torso=`<path d="M40 58Q60 52 80 58L82 ${b.tu?102:110}Q60 ${b.tu?106:114} 38 ${b.tu?102:110}Z" fill="${c1}"/>${kitPatSVG(kit,b.tu,id)}<path d="M52 55Q60 62 68 55" fill="none" stroke="${c2}" stroke-width="3.2"/><path d="M40 60L38 ${b.tu?102:110}M80 60L82 ${b.tu?102:110}" stroke="${c2}" stroke-width="2.4" opacity=".8"/>${o.num!=null?`<text x="60" y="94" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="18" fill="${lightC(c1)?'#1a1a1a':'#ffffff'}" stroke="${lightC(c1)?'#ffffff':'#000000'}" stroke-opacity=".5" stroke-width="1.4" paint-order="stroke">${o.num}</text>`:''}${crest}`;
@@ -120,8 +120,8 @@ function headSVG(b,view,layer){const sk=SKIN[b.sk|0]||SKIN[1],hc=HAIR[b.hc|0]||H
  else inner=`<rect x="54" y="46" width="12" height="12" fill="${sk}"/><circle cx="42.5" cy="40" r="3.4" fill="${sk}"/><circle cx="77.5" cy="40" r="3.4" fill="${sk}"/><circle cx="60" cy="38" r="17" fill="${sk}"/>${backHair(b.hs|0,hc)}${hair.b||''}`;
  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="28 -4 64 84" width="128" height="168">${inner}</svg>`}
 const HEADIMG={};
-function headImg(p,view,layer){const k=`${p.skin|0}.${p.hair|0}.${p.hs|0}.${p.bd|0}.${p.ey|0}.${view}.${layer}`;let im=HEADIMG[k];
- if(!im){im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(headSVG({sk:p.skin,hc:p.hair,hs:p.hs,bd:p.bd,ey:p.ey},view,layer));HEADIMG[k]=im}
+function headImg(p,view,layer){const k=`${p.skin|0}.${p.hair|0}.${p.hs|0}.${p.bd|0}.${p.ey|0}.${p.fc==null?-1:p.fc}.${view}.${layer}`;let im=HEADIMG[k];
+ if(!im){im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(headSVG({sk:p.skin,hc:p.hair,hs:p.hs,bd:p.bd,ey:p.ey,fc:p.fc},view,layer));HEADIMG[k]=im}
  return im.complete&&im.naturalWidth?im:null}
 // desenha a cabeça-imagem centrada em (hx,hy) com raio r (o círculo da cabeça no SVG tem raio 17)
 function drawHeadImg(p,hx,hy,r,view,layer){const im=headImg(p,view,layer);if(!im)return false;const s=r/17;ctx.drawImage(im,hx-32*s,hy-42*s,64*s,84*s);return true}

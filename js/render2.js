@@ -109,6 +109,7 @@ function drawMan(p,kit,sx,sy,k,dirO){
   ctx.strokeStyle=skin;ctx.lineWidth=1.45*u;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(ex,ey);ctx.lineTo(bx,by);ctx.stroke();
   ctx.strokeStyle=ref?'#151515':sleeve;ctx.lineWidth=1.7*u;ctx.beginPath();ctx.moveTo(ax,ay);
   if(p.sl||gk){ctx.lineTo(ex,ey);ctx.lineTo(bx-(bx-ex)*.14,by-(by-ey)*.14)}else ctx.lineTo(ax+(ex-ax)*.62,ay+(ey-ay)*.62);ctx.stroke();
+  if(p.gl&&!gk&&!ref){ctx.fillStyle='#15171b';ctx.beginPath();ctx.arc(bx,by,.86*u,0,7);ctx.fill()}// luvas pretas
   if(p.cap&&s===-1){ctx.strokeStyle='#ffd23f';ctx.lineWidth=2.15*u;ctx.beginPath();ctx.moveTo(ax+(ex-ax)*.3,ay+(ey-ay)*.3);ctx.lineTo(ax+(ex-ax)*.55,ay+(ey-ay)*.55);ctx.stroke()}// braçadeira de capitão
   if(pose===13&&s===dir&&p.card){ctx.fillStyle=p.card==='y'?'#ffd400':'#e0242b';ctx.fillRect(bx-1*u,by-2.6*u,2*u,2.8*u)}
   if(pose===10&&s===1){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-24*u+low,1.7*u,0,7);ctx.fill();ctx.strokeStyle='#333';ctx.lineWidth=.3*u;ctx.stroke()}}};

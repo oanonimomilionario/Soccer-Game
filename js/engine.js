@@ -169,7 +169,7 @@ function newMatch(t0,t1,opt={}){
   const p={team:t,i,role:f[3],kx:f[0],ky:f[1],bx:f[2],x:0,y:0,vx:0,vy:0,fx:T.dir,fy:0,ph:rnd()*6,stun:0,slide:0,kickCd:0,protect:0,dec:rnd()*.3,hold:0,
    tx:0,ty:0,want:0,manual:false,mx:0,my:0,sprint:false,dive:false,jx:0,jy:0,rt:null,
    pid:c.id,nm:c.nm||'',pos:c.pos,o,skin:clamp(c.sk|0,0,SKIN.length-1),ey:clamp(c.ey|0,0,EYES.length-1),hair:clamp(c.hc|0,0,HAIR.length-1),hs:clamp(c.hs|0,0,N_HS-1),bd:clamp(c.bd|0,0,N_BD-1),num:c.num||(i+1),
-   sl:c.sl|0,so:c.so|0,tu:c.tu|0,bc:clamp(c.bc|0,0,BOOTS.length-1),cel:clamp(c.cel||1,1,N_CEL),pose:0,poseT:0,_cm:false,_mate:false,
+   sl:c.sl|0,so:c.so|0,tu:c.tu|0,bc:clamp(c.bc|0,0,BOOTS.length-1),fc:c.fc==null?-1:c.fc|0,gl:c.gl|0,cel:clamp(c.cel||1,1,N_CEL),pose:0,poseT:0,_cm:false,_mate:false,
    spd:(.92+(o-75)*.006)*(POS_SPD[c.pos]||1)*(.98+rnd()*.04),acc:clamp(1.35-(o-60)*.014,.55,1.35),pas:clamp(1.35-(o-60)*.014,.55,1.35),tq:clamp((o-60)/30,0,1),
    tkCd:rnd(),feint:0,fdir:1,run:0,supT:rnd(),sx:0,sy:0,assistFrom:null,assistT:-99,st:{g:0,a:0,pa:0,pc:0,tk:0,sh:0,sot:0,sv:0}};
   M.players.push(p);M.tp[t].push(p)}}

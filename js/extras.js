@@ -56,7 +56,7 @@ updateCtrl=function(dt){if(M.spect){M.ctrl=null;return}_updCtrl(dt)};
 function zeroSt(st){const o={};for(const k in st)o[k]=0;return o}
 // troca a identidade de um jogador em campo (entra outro no mesmo lugar)
 function swapIn(p,c){M.subOff.push({pid:p.pid,team:p.team,st:{...p.st}});
- Object.assign(p,{pid:c.id,nm:c.nm||'',o:c.o,num:c.num||p.num,skin:clamp(c.sk|0,0,SKIN.length-1),ey:clamp(c.ey|0,0,EYES.length-1),hair:clamp(c.hc|0,0,HAIR.length-1),hs:clamp(c.hs|0,0,N_HS-1),bd:clamp(c.bd|0,0,N_BD-1),sl:c.sl|0,so:c.so|0,tu:c.tu|0,bc:clamp(c.bc|0,0,BOOTS.length-1),cel:clamp(c.cel||1,1,N_CEL)});
+ Object.assign(p,{pid:c.id,nm:c.nm||'',o:c.o,num:c.num||p.num,skin:clamp(c.sk|0,0,SKIN.length-1),ey:clamp(c.ey|0,0,EYES.length-1),hair:clamp(c.hc|0,0,HAIR.length-1),hs:clamp(c.hs|0,0,N_HS-1),bd:clamp(c.bd|0,0,N_BD-1),sl:c.sl|0,so:c.so|0,tu:c.tu|0,bc:clamp(c.bc|0,0,BOOTS.length-1),fc:c.fc==null?-1:c.fc|0,gl:c.gl|0,cel:clamp(c.cel||1,1,N_CEL)});
  const A=physAttrs({...c,o:c.o});p.pac=A.pac;p.acl=A.acc;p.sta=A.sta;p.spd=(.78+A.pac*.0028);p.accK=3.4+A.acc*.052;p.acc=clamp(1.35-(c.o-60)*.014,.55,1.35);p.pas=p.acc;p.tq=clamp((c.o-60)/30,0,1);
  p.st=zeroSt(p.st);p.en=1;p.yc=0;p.card=null;
  const k=M.all.indexOf(p);if(REC.meta&&REC.meta.pl[k])Object.assign(REC.meta.pl[k],{skin:p.skin,hair:p.hair,hs:p.hs,bd:p.bd,ey:p.ey,num:p.num,nm:p.nm,sl:p.sl,so:p.so,tu:p.tu,bc:p.bc})}

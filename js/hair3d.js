@@ -166,8 +166,8 @@ function h3parts(hs,hc,ps){const key=hs+'|'+hc+'|'+ps;if(H3P[key])return H3P[key
 /* ---------- cabeça vista de qualquer ângulo (para o jogo e para a prévia que gira) ---------- */
 function earSVG(th,ps,sk,dk){const P=pj3(sp3([0,0,0],th,-7,H3R+.6),ps),f=Math.cos((th+ps)*DR3),rx=1.4+2.1*Math.abs(f),s=Math.sign(Math.sin((th+ps)*DR3))||1;
  return{z:P[2],s:`<ellipse cx="${f2(P[0]+s*(1-Math.abs(f))*.8)}" cy="${f2(P[1])}" rx="${f2(rx)}" ry="3.5" fill="${sk}"/><path d="M${f2(P[0]-rx*.35)} ${f2(P[1]-1.6)}Q${f2(P[0]+rx*.45)} ${f2(P[1]-.4)} ${f2(P[0]-rx*.1)} ${f2(P[1]+1.8)}" stroke="${dk}" stroke-width=".8" fill="none" opacity="${f2(Math.abs(f))}"/>`}}
-function faceYaw(b,ps,id){const sk=SKIN[b.sk|0]||SKIN[1],hc=HAIR[b.hc|0]||HAIR[0],eyc=EYES[b.ey|0]||EYES[0],dk=hexMix(sk,'#000000',.22),s=Math.sin(ps*DR3),c=Math.cos(ps*DR3);
- const lipU=hexMix(sk,'#6e2626',.5),lipL=hexMix(sk,'#a24848',.38),brow=HAIR_LIGHT.has(b.hc|0)?hexMix(hc,'#4a3520',.35):hc;
+function faceYaw(b,ps,id){const sk=SKIN[b.sk|0]||SKIN[1],fcI=b.fc!=null&&b.fc>=0?b.fc|0:b.hc|0,hc=HAIR[fcI]||HAIR[0],eyc=EYES[b.ey|0]||EYES[0],dk=hexMix(sk,'#000000',.22),s=Math.sin(ps*DR3),c=Math.cos(ps*DR3);
+ const lipU=hexMix(sk,'#6e2626',.5),lipL=hexMix(sk,'#a24848',.38),brow=HAIR_LIGHT.has(fcI)?hexMix(hc,'#4a3520',.35):hc;
  const Q=(th,y,r)=>{const ro=Math.sqrt(Math.max(0,r*r-y*y));return pj3([ro*Math.sin(th*DR3),y,ro*Math.cos(th*DR3)],ps)};
  const eL=earSVG(-98,ps,sk,dk),eR=earSVG(98,ps,sk,dk),far=[eL,eR].filter(e=>e.z<0),near=[eL,eR].filter(e=>e.z>=0);
  let o=`<defs><radialGradient id="${id}s" cx="${f2(.42+.22*s)}" cy=".36" r=".74"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient></defs>`;
@@ -211,8 +211,8 @@ function head3Wrap(inner,w,h){return`<svg xmlns="http://www.w3.org/2000/svg" vie
 {const _fh=figHair;figHair=function(hs,hc){if(!isH3(hs))return _fh(hs,hc);const H=h3parts(hs|0,hc,0);return{b:H.back,f:H.stub+H.caps+H.tex+H.front}}}
 // cabeça-imagem da partida em 8 ângulos
 const H3IMG={};
-function head3Img(p,yaw,layer){const k=`${p.skin|0}.${p.hair|0}.${p.hs|0}.${p.bd|0}.${p.ey|0}.${yaw}.${layer}`;let im=H3IMG[k];
- if(!im){im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(head3Wrap(head3SVG({sk:p.skin,hc:p.hair,hs:p.hs,bd:p.bd,ey:p.ey},yaw,layer),128,168));H3IMG[k]=im}
+function head3Img(p,yaw,layer){const k=`${p.skin|0}.${p.hair|0}.${p.hs|0}.${p.bd|0}.${p.ey|0}.${p.fc==null?-1:p.fc}.${yaw}.${layer}`;let im=H3IMG[k];
+ if(!im){im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(head3Wrap(head3SVG({sk:p.skin,hc:p.hair,hs:p.hs,bd:p.bd,ey:p.ey,fc:p.fc},yaw,layer),128,168));H3IMG[k]=im}
  return im.complete&&im.naturalWidth?im:null}
 let H3CUR=null;
 function h3draw(p,hx,hy,r,layer){const im=head3Img(p,H3CUR.yaw,layer);if(!im)return false;const s=r/17;ctx.drawImage(im,hx-32*s,hy-42*s,64*s,84*s);return true}
@@ -247,5 +247,3 @@ ACT.pcSpin_hs=v=>{pcKeep();const i=HS_ORD.indexOf(PCF.hs|0);PCF.hs=HS_ORD[(i+(+v
  ['hs43','Mullet repicado leve','Feathered mullet','Mullet desfilado','Mulet effilé','Mullet sfilato','Gefederter Mullet'],
  ['hs44','Mullet picotado','Choppy mullet','Mullet picado','Mulet déstructuré','Mullet sfrangiato','Choppy-Mullet'],
  ['hs45','Mullet taper','Taper mullet','Mullet taper','Mulet taper','Mullet taper','Taper-Mullet']].forEach(a=>K(...a));
-// jogador novo começa com o primeiro mullet da lista
-{const _c=ACT.pcCreate;ACT.pcCreate=(...a)=>{const r=_c(...a);try{if(PCF.mode!=='edit'){PCF.hs=H3_0;if(RER===pcEditor)pcEditor()}}catch(e){}return r}}

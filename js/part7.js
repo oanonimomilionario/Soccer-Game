@@ -23,7 +23,7 @@ const CEL_OV={
  // beija o escudo: mão aberta sobre o escudo
  12:(sk,dk,sl,lo)=>`<g class="ovh"><path d="M81 82Q77 77 72.5 74" stroke="${lo}" stroke-width="6.5" stroke-linecap="round" fill="none"/><circle cx="70.5" cy="71.5" r="5" fill="${sk}"/><path d="M67 69.5h6M67 72h6.6M67.4 74.4h5.6" stroke="${dk}" stroke-width=".6" stroke-linecap="round"/></g>`};
 {const _f=figureSVG;figureSVG=function(b,kit,o={}){let s=_f(b,kit,o);const c=o.cel|0,ov=CEL_OV[c];
- if(ov){const sk=SKIN[b.sk|0]||SKIN[1],dk=hexMix(sk,'#000000',.25),sl=kit.c1,lo=b.sl?kit.c1:sk,i=s.lastIndexOf('</g></g></g></svg>');if(i>0)s=s.slice(0,i)+'</g>'+ov(sk,dk,sl,lo)+'</g></g></svg>'}
+ if(ov){const sk=SKIN[b.sk|0]||SKIN[1],dk=hexMix(sk,'#000000',.25),sl=kit.c1,lo=b.sl?kit.c1:sk,i=s.lastIndexOf('</g></g></g></svg>');if(i>0)s=s.slice(0,i)+'</g>'+ov(b.gl?'#15171b':sk,dk,sl,lo)+'</g></g></svg>'}
  return s}}
 
 // na partida: poses 21 robô, 22 silêncio, 23 mortal, 24 continência, 25 beija o escudo

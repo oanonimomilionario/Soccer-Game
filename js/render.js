@@ -138,7 +138,7 @@ function drawMan(p,kit,sx,sy,k){
 }
 // cabelos (14) e barbas (7) vistos de lado; o rosto olha para dir
 function drawHead(hx,hy,r,dir,p){
- const hc=HAIR[p.hair]||HAIR[0],hs=p.hs|0,bd=p.bd|0,skin=SKIN[p.skin]||SKIN[1];
+ const hc=HAIR[p.hair]||HAIR[0],hs=p.hs|0,bd=p.bd|0,skin=SKIN[p.skin]||SKIN[1],fcol=p.fc!=null&&p.fc>=0?HAIR[p.fc]||hc:hc;
  ctx.fillStyle=hc;
  if(hs===3){ctx.beginPath();ctx.arc(hx-dir*r*.85,hy-r*1.05,r*.48,0,7);ctx.fill()}
  else if(hs===5){ctx.fillRect(hx-dir*r*1.05-r*.35,hy-r*.2,r*.7,r*1.9)}
@@ -154,12 +154,12 @@ function drawHead(hx,hy,r,dir,p){
  // olho e sobrancelha (vistos de lado)
  if(r>=2.6){const ex=hx+dir*r*.5,ey_=hy-r*.06;ctx.fillStyle='#f4f0e8';ctx.beginPath();ctx.ellipse(ex,ey_,r*.2,r*.13,0,0,7);ctx.fill();
   ctx.fillStyle=EYES[p.ey|0]||EYES[0];ctx.beginPath();ctx.arc(ex+dir*r*.07,ey_,r*.1,0,7);ctx.fill();
-  ctx.strokeStyle=HAIR[p.hair]||HAIR[0];ctx.lineWidth=r*.11;ctx.beginPath();ctx.moveTo(ex-dir*r*.2,ey_-r*.27);ctx.lineTo(ex+dir*r*.22,ey_-r*.3);ctx.stroke()}
+  ctx.strokeStyle=fcol;ctx.lineWidth=r*.11;ctx.beginPath();ctx.moveTo(ex-dir*r*.2,ey_-r*.27);ctx.lineTo(ex+dir*r*.22,ey_-r*.3);ctx.stroke()}
  // barba
- if(bd){ctx.fillStyle=hc;
+ if(bd){ctx.fillStyle=fcol;
   if(bd===1||bd===2||bd===5||bd===7||bd===8||bd===10||bd===13){ctx.globalAlpha=bd===1||bd===13?.38:bd===7?.6:.92;ctx.beginPath();ctx.arc(hx+dir*r*.18,hy+r*.28,r*.78,Math.PI*.02,Math.PI*.98);ctx.fill();
    if(bd===5||bd===10){ctx.beginPath();ctx.ellipse(hx+dir*r*.3,hy+r*1,r*.55,r*.6,0,0,7);ctx.fill()}ctx.globalAlpha=1}
-  if(bd===9){ctx.strokeStyle=hc;ctx.lineWidth=r*.2;ctx.beginPath();ctx.arc(hx+dir*r*.1,hy+r*.1,r*.9,Math.PI*.1,Math.PI*.9);ctx.stroke()}
+  if(bd===9){ctx.strokeStyle=fcol;ctx.lineWidth=r*.2;ctx.beginPath();ctx.arc(hx+dir*r*.1,hy+r*.1,r*.9,Math.PI*.1,Math.PI*.9);ctx.stroke()}
   if(bd===3||bd===6||bd===11||bd===12){ctx.beginPath();ctx.ellipse(hx+dir*r*.5,hy+r*.82,r*.34,r*.3,0,0,7);ctx.fill()}
   if(bd===4||bd===6||bd===11||bd===13||bd===2||bd===8){ctx.fillRect(hx+dir*r*.25-(dir<0?r*.62:0),hy+r*.22,r*.62,r*.2)}}
  // topo
