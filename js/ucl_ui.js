@@ -62,7 +62,7 @@ function clLists(C,L,club,mode){const cl=L.cl;HB.cl=HB.cl||(CL_ONE?'ko':'lp');if
  else if(v==='fx'){const items=[];for(const e of cl.ev){let m=null;if(e.k==='lp')m=cl.lp&&cl.lp[e.i].find(x=>x.includes(club))?{a:cl.lp[e.i].find(x=>x.includes(club))[0],b:cl.lp[e.i].find(x=>x.includes(club))[1]}:null;else if(cl.ko[e.k]){const tt=cl.ko[e.k].find(x=>x.s===club||x.u===club);if(tt){const[a,b]=clLegTeams(tt,e.leg,e.k);m={a,b,tie:tt}}}
    if(!m)continue;let res=null;if(e.k==='lp')res=(cl.lr[e.i]||[]).find(x=>x.a===m.a&&x.b===m.b);else res=e.k==='f'?m.tie.l1:e.leg===1?m.tie.l1:m.tie.l2;
    const opp=m.a===club?m.b:m.a;items.push(lrow([fmtD(e.d,{day:'2-digit',month:'2-digit'}),clEvLbl(e),`${chip(TEAMS[opp])}${tn(opp)}`,m.a===club?t('hS'):t('aS'),res?`<b>${m.a===club?res.ga+'–'+res.gb:res.gb+'–'+res.ga}</b>`:'–'],{}))}
-  body=items.length?pgList('cl',items).replace('class="pgb"','class="pgb" style="--gc:44px 96px minmax(0,1fr) 26px 44px"'):`<p class="note">${t('clNotIn')}</p>`}
+  body=items.length?pgList('cl',items).replace('class="pgb"','class="pgb" style="--gc:44px 96px minmax(0,1fr) 26px 44px"'):`<p class="note">${cl.teams.includes(club)?t('clFxWait'):t('clNotIn')}</p>`}
  else{const kd=v==='ast'?'a':'g',rows=clTop(w,cl.teams,kd,40),items=rows.map((r,i)=>lrow([i+1,`${chip(TEAMS[r.c]||TEAMS[0])}${esc(r.n)}`,r.ap,`<b>${r.v}</b>`],{cls:r.id==='me'?'me':''}));
   body=items.length?pgList('cl',items,{col:true,c2:true,cls:'c2s',head:lhead(['#',t('player'),t('thP'),t(kd==='a'?'rkv_a':'rkv_g')],true)}).replace('class="pgb"','class="pgb" style="--gc:28px minmax(0,1fr) 34px 44px"').replace(/class="lhh"/,'class="lhh" style="--gc:28px minmax(0,1fr) 34px 44px"'):`<p class="note">${t('noGames')}</p>`}
  return pnl(null,head+body,{cls:'grow'})}

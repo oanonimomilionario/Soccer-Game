@@ -1,0 +1,149 @@
+/* SoccerGame — ajustes finos do visual claro (branco com letras azul-escuras) e dos visuais por competição.
+   body.lt = claro (menus, ligas, copas nacionais, Copa do Mundo); body.dk + data-th = Champions, Europa e Conference. */
+
+/* ---------- base clara ---------- */
+body.lt{--ink:#0b1f4d;--mut:#55698f;--ink2:#22386b;--acc:#1f6fff;--acc2:#00b4ff;--pnl1:#ffffff;--pnl2:#f4f7fc;--edge:rgba(11,31,77,.12);--edge2:rgba(11,31,77,.2);
+ --glass:rgba(255,255,255,.94);--line:rgba(11,31,77,.12);--thc:#1f6fff;--thc2:#0b1f4d;--p1:#3a86ff;--p2:#0b3fae;--pt:#fff;--hd1:#0b1f4d;--hd2:#1f4fb8}
+body.lt #ui{color:var(--ink);background:radial-gradient(90% 70% at 100% 0%,rgba(0,180,255,.10),transparent 60%),radial-gradient(70% 60% at 0% 100%,rgba(31,111,255,.08),transparent 60%),linear-gradient(165deg,#ffffff 0%,#eef3fb 55%,#e2eaf7 100%)}
+body.lt #ui::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(115deg,rgba(11,31,77,.025) 0 2px,transparent 2px 22px)}
+body.lt .pnl{background:linear-gradient(170deg,#ffffff,#f6f9fd);border:1px solid var(--edge);box-shadow:0 8px 22px rgba(11,31,77,.08),0 1px 0 rgba(255,255,255,.9) inset}
+body.lt .pnl::before{background:linear-gradient(90deg,var(--thc),var(--acc2));box-shadow:none}
+body.lt .ph{color:#3a5488}body.lt .note{color:#5a6f94}
+body.lt .bar h2{color:var(--hd1);text-shadow:none}body.lt .bar h2::before{background:linear-gradient(180deg,var(--thc),var(--acc2))}
+body.lt .back{background:linear-gradient(180deg,#ffffff,#e9eff8);color:var(--hd1);border:1px solid var(--edge2);box-shadow:0 3px 10px rgba(11,31,77,.12)}
+body.lt .logo,body.lt .logo *{color:var(--hd1)}
+/* botões */
+body.lt .btn{color:var(--ink);background:linear-gradient(180deg,#ffffff,#eef3fa);border:1px solid var(--edge2);box-shadow:0 4px 12px rgba(11,31,77,.08)}
+body.lt .btn .tx small{color:#5a6f94}
+body.lt .btn.p,body.lt .btn.dec.p{color:var(--pt);background:linear-gradient(180deg,var(--p1),var(--p2));border-color:transparent;text-shadow:none;box-shadow:0 8px 22px rgba(11,63,174,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+body.lt .btn.p .tx small,body.lt .btn.dec.p .tx small{color:rgba(255,255,255,.82)}
+body.lt .btn.dec.p .bbg{background:rgba(255,255,255,.2);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+body.lt .btn.dec.p .bart,body.lt .btn.dec.p .chev,body.lt .btn.p .chev{color:#fff}
+body.lt .btn.dec{color:var(--ink);background:linear-gradient(180deg,#ffffff,#eef3fa);border:1px solid var(--edge2)}
+body.lt .btn.dec .tx small{color:#5a6f94}body.lt .btn.dec .bart{opacity:.12}
+body.lt .btn.red,body.lt .btn.dec.red,body.lt .btn.dec.danger{color:#fff;background:linear-gradient(180deg,#ff6b6b,#cf2537);border-color:transparent}
+body.lt .btn.red .tx small,body.lt .btn.dec.red .tx small{color:rgba(255,255,255,.85)}
+body.lt .btn.ghost{background:rgba(11,31,77,.04)}
+body.lt .btn:disabled{opacity:.5}
+/* abas, segmentos, seletores */
+body.lt .seg,body.lt .htabs{background:rgba(11,31,77,.06);border-color:var(--edge)}
+body.lt .seg button,body.lt .htabs button,body.lt .fsub button{color:#3a5488}
+body.lt .seg button.sel,body.lt .htabs button.sel,body.lt .onav button.sel,body.lt .fsub button.sel{background:var(--thc2);color:#fff;box-shadow:0 3px 10px rgba(11,31,77,.25),inset 0 -2px 0 var(--acc2)}
+body.lt .htabs.fnav{background:transparent;border:0}
+body.lt .htabs.fnav button{color:rgba(11,31,77,.5);background:none;box-shadow:none}
+body.lt .htabs.fnav button.sel{color:var(--thc2);background:linear-gradient(0deg,rgba(31,111,255,.14),transparent);border-bottom-color:var(--thc);box-shadow:none}
+body.lt .fsub button{background:rgba(11,31,77,.06);border-color:transparent}
+body.lt .spn,body.lt .fld{background:#fff;border:1px solid var(--edge);color:var(--ink)}
+body.lt .spb{background:linear-gradient(180deg,#f3f7fd,#e3ebf7);color:var(--thc2);box-shadow:none}
+body.lt .spb:active{background:var(--thc);color:#fff}
+body.lt input{color:var(--ink);background:#fff}
+body.lt .spl,body.lt .spn small,body.lt .fld span{color:#5a6f94}
+/* listas e tabelas */
+body.lt .lr{background:rgba(11,31,77,.025)}body.lt .lr:nth-child(even){background:rgba(11,31,77,.05)}
+body.lt .lr.me,body.lt .mtr.me,body.lt .pkr.sel,body.lt .pkr.cur{background:linear-gradient(90deg,rgba(31,111,255,.16),rgba(31,111,255,.04));box-shadow:inset 4px 0 0 var(--thc);border-color:rgba(31,111,255,.35)}
+body.lt .pkr{background:#fff;border-color:var(--edge);color:var(--ink)}body.lt .pkr em{color:#b07d00}
+body.lt .lhh,body.lt .mth{color:#5a6f94}
+body.lt .stars{color:#d49a00}
+body.lt .tag{background:rgba(31,111,255,.08);color:var(--ink2);border-color:rgba(31,111,255,.2)}
+body.lt .tag.dn{background:rgba(207,37,55,.1);color:#b1192b}
+body.lt .up{color:#0f9a4f}body.lt .dn{color:#cf2537}
+body.lt .val{color:#0f8a5f}
+/* telas de menu */
+body.lt .tile{background:linear-gradient(158deg,#ffffff,#eef3fb);border-color:var(--edge);color:var(--ink);box-shadow:0 10px 26px rgba(11,31,77,.1)}
+body.lt .tile .tt b{color:var(--hd1);text-shadow:none}body.lt .tile .tt small,body.lt .tile small{color:#5a6f94}
+/* sobreposições */
+body.lt #toast{background:#0b1f4d;color:#fff}
+body.lt #advx{background:rgba(234,241,251,.92)}body.lt .advp{color:var(--ink)}
+body.lt .modal .pnl,body.lt .capbox,body.lt .optl,body.lt #optl .pnl{background:#fff;color:var(--ink)}
+/* estatísticas, barras */
+body.lt .stats>div{background:rgba(11,31,77,.04);border-color:var(--edge)}body.lt .stats b{color:var(--hd1)}body.lt .stats small{color:#5a6f94}
+body.lt .xp{background:rgba(11,31,77,.1)}
+body.lt .verdict{color:var(--hd1)}body.lt .verdict.bad{color:#cf2537}
+/* ficha do time continua como cartão escuro, mas com sombra suave */
+body.lt .pkside{background:transparent;box-shadow:0 10px 26px rgba(11,31,77,.18)}
+
+/* ---------- cor de cada competição (visual claro) ---------- */
+body.lt[data-th^="lg:"]{--thc:var(--lgc,#1f6fff);--p1:var(--lgc,#3a86ff);--p2:var(--lgc,#0b3fae);--acc2:var(--lgc,#00b4ff)}
+body.lt[data-th^="lg:"] .btn.p,body.lt[data-th^="lg:"] .btn.dec.p{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(0,0,0,.18)),var(--lgc,#1f6fff)}
+body.lt[data-th^="lg:"] .htabs.fnav button.sel{background:linear-gradient(0deg,rgba(11,31,77,.08),transparent)}
+body.lt[data-th^="lg:"] #ui{background:radial-gradient(90% 70% at 100% 0%,rgba(255,255,255,.6),transparent 60%),linear-gradient(180deg,rgba(255,255,255,0) 0,rgba(255,255,255,0) 100%),linear-gradient(165deg,#ffffff 0%,#eef3fb 60%,#e3ebf7 100%)}
+body.lt .scr.hub>.bar{position:relative;isolation:isolate}
+body.lt .scr.hub>.bar::before{content:'';position:absolute;inset:-2px -4px;border-radius:12px;z-index:-1;background:linear-gradient(90deg,var(--lgc,#1f6fff),transparent 78%);opacity:.14}
+body.lt .hhead,body.lt .hhead b,body.lt .hhead small{color:var(--hd1)}
+body.lt[data-th="lg:pl"]{--lgc:#3d195b}body.lt[data-th="lg:ch"]{--lgc:#3d195b}
+body.lt[data-th="cup"]{--thc:#c8102e;--acc2:#e8b100;--p1:#e2233f;--p2:#8e0c20}
+body.lt[data-th="cup"] #ui{background:radial-gradient(80% 60% at 100% 0%,rgba(232,177,0,.12),transparent 60%),linear-gradient(165deg,#ffffff,#f7f1ea 60%,#efe5da)}
+body.lt[data-th="wc"]{--thc:#0f9a5a;--acc2:#e3b23c;--p1:#e9bf4c;--p2:#b98a12;--pt:#1b1300;--hd1:#0b3b2a}
+body.lt[data-th="wc"] .btn.dec.p .bbg{background:rgba(27,19,0,.15);color:#1b1300}body.lt[data-th="wc"] .btn.dec.p .chev,body.lt[data-th="wc"] .btn.p .chev{color:#1b1300}
+body.lt[data-th="wc"] .btn.p .tx small,body.lt[data-th="wc"] .btn.dec.p .tx small{color:rgba(27,19,0,.75)}
+body.lt[data-th="wc"] #ui{background:radial-gradient(80% 60% at 100% 0%,rgba(227,178,60,.16),transparent 60%),radial-gradient(70% 60% at 0% 100%,rgba(15,154,90,.12),transparent 60%),linear-gradient(165deg,#ffffff,#eef7f2 60%,#e1efe7)}
+
+/* ---------- Champions League: azul-noite com estrelas, botões prateados ---------- */
+body.dk[data-th="cl"]{--acc:#7fd3ff;--acc2:#3d7bff;--pnl1:rgba(16,30,96,.82);--pnl2:rgba(6,12,48,.9);--edge:rgba(140,180,255,.22);--edge2:rgba(170,200,255,.32)}
+body.dk[data-th="cl"] #ui{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='%23ffffff'%3E%3Cpath opacity='.10' d='M20 14l2.4 5 5.4.6-4 3.7 1.1 5.3-4.9-2.8-4.9 2.8 1.1-5.3-4-3.7 5.4-.6z'/%3E%3Cpath opacity='.06' d='M118 40l1.6 3.4 3.7.4-2.7 2.5.7 3.6-3.3-1.9-3.3 1.9.7-3.6-2.7-2.5 3.7-.4z'/%3E%3Cpath opacity='.08' d='M70 110l2 4.2 4.6.5-3.4 3.1.9 4.5-4.1-2.3-4.1 2.3.9-4.5-3.4-3.1 4.6-.5z'/%3E%3Ccircle opacity='.12' cx='140' cy='120' r='1.4'/%3E%3Ccircle opacity='.1' cx='44' cy='70' r='1'/%3E%3Ccircle opacity='.1' cx='96' cy='12' r='1.2'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(90% 80% at 50% -10%,#2a48c8 0%,transparent 55%),radial-gradient(70% 70% at 100% 100%,#0b2a8a 0%,transparent 60%),linear-gradient(180deg,#0a1450,#040a2e)}
+body.dk[data-th="cl"] .pnl{background:linear-gradient(165deg,rgba(28,48,140,.72),rgba(8,16,64,.88));border-color:var(--edge);box-shadow:0 10px 30px rgba(0,0,30,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+body.dk[data-th="cl"] .pnl::before{background:linear-gradient(90deg,#ffffff,#7fd3ff);box-shadow:0 0 12px rgba(127,211,255,.6)}
+body.dk[data-th="cl"] .ph{color:#a9c8ff}
+body.dk[data-th="cl"] .btn.p,body.dk[data-th="cl"] .btn.dec.p{color:#0a1650;background:linear-gradient(180deg,#ffffff,#c9d6ee);border-color:rgba(255,255,255,.7);box-shadow:0 8px 24px rgba(127,211,255,.25)}
+body.dk[data-th="cl"] .btn.dec.p .bbg{background:linear-gradient(155deg,#16297a,#0a1450);color:#fff}body.dk[data-th="cl"] .btn.dec.p .tx small{color:rgba(10,22,80,.75)}
+body.dk[data-th="cl"] .btn.dec.p .chev,body.dk[data-th="cl"] .btn.dec.p .bart{color:#0a1650}
+body.dk[data-th="cl"] .btn{background:linear-gradient(180deg,rgba(40,70,180,.55),rgba(10,20,80,.75));border-color:var(--edge2)}
+body.dk[data-th="cl"] .seg button.sel,body.dk[data-th="cl"] .htabs button.sel,body.dk[data-th="cl"] .fsub button.sel{background:#fff;color:#0a1650;box-shadow:0 3px 12px rgba(127,211,255,.35)}
+body.dk[data-th="cl"] .htabs.fnav button.sel{background:linear-gradient(0deg,rgba(127,211,255,.25),transparent);color:#fff;border-bottom-color:#7fd3ff}
+body.dk[data-th="cl"] .bar h2::before{background:linear-gradient(180deg,#ffffff,#7fd3ff)}
+body.dk[data-th="cl"] .lr.me,body.dk[data-th="cl"] .mtr.me{background:linear-gradient(90deg,rgba(127,211,255,.25),transparent);box-shadow:inset 3px 0 0 #7fd3ff}
+/* ---------- Europa League: grafite e laranja ---------- */
+body.dk[data-th="el"]{--acc:#ff8a1f;--acc2:#ff5e00;--pnl1:rgba(38,30,26,.9);--pnl2:rgba(14,11,9,.94);--edge:rgba(255,138,31,.2);--edge2:rgba(255,160,80,.3)}
+body.dk[data-th="el"] #ui{background:radial-gradient(80% 70% at 100% 0%,rgba(255,106,0,.28),transparent 60%),radial-gradient(60% 60% at 0% 100%,rgba(255,138,31,.12),transparent 60%),linear-gradient(170deg,#1b1410,#0b0907)}
+body.dk[data-th="el"] .pnl::before{background:linear-gradient(90deg,#ff8a1f,#ffb35c)}
+body.dk[data-th="el"] .btn.p,body.dk[data-th="el"] .btn.dec.p{color:#fff;background:linear-gradient(180deg,#ff9a3c,#e85a00);border-color:transparent;box-shadow:0 8px 24px rgba(255,106,0,.3)}
+body.dk[data-th="el"] .btn.dec.p .bbg{background:rgba(0,0,0,.25);color:#fff}body.dk[data-th="el"] .btn.dec.p .tx small{color:rgba(255,255,255,.8)}body.dk[data-th="el"] .btn.dec.p .chev{color:#fff}
+body.dk[data-th="el"] .seg button.sel,body.dk[data-th="el"] .htabs button.sel,body.dk[data-th="el"] .fsub button.sel{background:#ff8a1f;color:#1a0d00}
+body.dk[data-th="el"] .htabs.fnav button.sel{border-bottom-color:#ff8a1f;color:#fff}
+/* ---------- Conference League: verde-noite ---------- */
+body.dk[data-th="ecl"]{--acc:#00e676;--acc2:#00b85c;--pnl1:rgba(10,44,30,.88);--pnl2:rgba(3,18,12,.94);--edge:rgba(0,230,118,.18);--edge2:rgba(0,230,118,.28)}
+body.dk[data-th="ecl"] #ui{background:radial-gradient(80% 70% at 100% 0%,rgba(0,230,118,.2),transparent 60%),linear-gradient(170deg,#06261a,#020d08)}
+body.dk[data-th="ecl"] .pnl::before{background:linear-gradient(90deg,#00e676,#7cffc0)}
+body.dk[data-th="ecl"] .btn.p,body.dk[data-th="ecl"] .btn.dec.p{color:#032313;background:linear-gradient(180deg,#5cffaa,#00c060);border-color:transparent}
+body.dk[data-th="ecl"] .btn.dec.p .bbg{background:rgba(3,35,19,.2);color:#032313}body.dk[data-th="ecl"] .btn.dec.p .tx small{color:rgba(3,35,19,.75)}body.dk[data-th="ecl"] .btn.dec.p .chev{color:#032313}
+body.dk[data-th="ecl"] .seg button.sel,body.dk[data-th="ecl"] .htabs button.sel,body.dk[data-th="ecl"] .fsub button.sel{background:#00e676;color:#032313}
+body.dk[data-th="ecl"] .htabs.fnav button.sel{border-bottom-color:#00e676;color:#fff}
+
+/* ---------- tela de fim de jogo ---------- */
+.stage.rsx{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:10px}
+.rsl,.rsr{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.rsS{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:4px 2px 8px;border-bottom:1px solid var(--edge,rgba(255,255,255,.1))}
+.rsT{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}.rsT>b{font:800 italic 16px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;text-align:center;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rscr .cr{width:52px!important;height:52px!important;margin:0}.rscr .fl{width:44px;height:44px}
+.rsG{display:flex;flex-direction:column;align-items:center;font:600 10.5px/1.25 Barlow,sans-serif;opacity:.8;max-height:42px;overflow:hidden}
+.rsN{display:flex;flex-direction:column;align-items:center}.rsN small{font:800 10px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.8px;opacity:.65}
+.rsN b{font:900 clamp(40px,10vh,58px)/1 'Barlow Condensed',sans-serif;letter-spacing:1px}.rsN b i{font-style:normal;opacity:.45;margin:0 8px}.rsN em{font:700 11px Barlow,sans-serif;font-style:normal;opacity:.8}
+.rsscr2{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:4px}
+.rsH{display:flex;align-items:baseline;gap:8px;margin:8px 0 4px}.rsH h4{margin:0;font:800 italic 14px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px;color:var(--thc,#ffd23f)}.rsH small{font-size:10px;opacity:.6}
+.rsst .str{min-height:30px}.rsst .str b{font:800 20px 'Barlow Condensed',sans-serif;min-width:52px}.rsst .str span{height:22px}.rsst .str small{font-size:11.5px;font-weight:700}
+.rsr .verdict.rsv{margin:0 0 8px;font:900 italic clamp(28px,7vh,40px)/1 'Barlow Condensed',sans-serif;text-transform:uppercase;text-align:center}
+.rsr .verdict.drw{opacity:.85}
+.rsr>.btn{flex:none;margin-top:8px}
+.rsp{display:flex;align-items:center;gap:10px;padding:6px;border-radius:12px;background:rgba(127,127,127,.08)}
+.rspc .fcard{transform-origin:left center}.rspi{display:flex;flex-direction:column;gap:3px;min-width:0}
+.rsrt{display:flex;align-items:baseline;gap:6px}.rsrt b{font:900 40px/1 'Barlow Condensed',sans-serif;color:#fff;background:var(--rc);padding:4px 10px;border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,.25);text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.rsrt small{font:800 10px Barlow,sans-serif;text-transform:uppercase;opacity:.7}
+.rspn{font:800 italic 18px 'Barlow Condensed',sans-serif;text-transform:uppercase}.rspi small{font-size:11.5px;opacity:.85}
+.rsp.mo .rsmo{font-size:44px;line-height:1}.rsml{font:800 10px Barlow,sans-serif!important;text-transform:uppercase;letter-spacing:.8px;opacity:.7!important}
+.rsr2>*+*{margin-top:8px}
+@media (max-height:360px){.rscr .cr{width:40px!important;height:40px!important}.rsN b{font-size:38px}.rsrt b{font-size:30px}}
+/* menus com fotos: fundo claro, fotos continuam como estão */
+body.lt #ui.fifa-bg,body.lt .fifa-bg{background:radial-gradient(90% 70% at 100% 0%,rgba(0,180,255,.12),transparent 60%),radial-gradient(70% 60% at 0% 100%,rgba(31,111,255,.10),transparent 60%),linear-gradient(165deg,#ffffff 0%,#eef3fb 55%,#e2eaf7 100%)!important}
+body.lt .ft{box-shadow:0 12px 28px rgba(11,31,77,.18)}
+body.lt .lgbig b{color:var(--hd1);text-shadow:none}body.lt .lgbig small{color:#5a6f94}body.lt .lgdots i{background:rgba(11,31,77,.2)}body.lt .lgdots i.on{background:var(--thc)}
+body.lt .lgar{color:var(--hd1);background:#fff;border:1px solid var(--edge2);box-shadow:0 4px 12px rgba(11,31,77,.12)}
+.nxr .nxm .tx{font-size:clamp(15px,2.7vh,20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nxr .nxm .tx small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* painéis das abas de competição (sistema antigo #ui[data-th]) no visual claro */
+body.lt #ui[data-th] .stage>.pnl{background:linear-gradient(170deg,#ffffff,#f6f9fd);border-color:var(--edge)}
+body.lt #ui[data-th] .pnl::before{background:linear-gradient(90deg,var(--thc),var(--acc2))}
+body.lt[data-th="cup"] .stage>.pnl{border-top:3px solid #c8102e}
+body.lt .clp{background:linear-gradient(170deg,#ffffff,#f3f7fd)!important;border-color:var(--edge)}
+body.lt .clp .clh b,body.lt .drbig b{color:var(--hd1)}
+body.lt[data-th="cup"] .htabs.fnav button.sel{border-bottom-color:#c8102e}
+body.lt[data-th="wc"] .clp{background:linear-gradient(170deg,#ffffff,#eef7f2)!important}
