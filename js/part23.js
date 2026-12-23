@@ -43,3 +43,10 @@ Object.assign(HIST,{
  CSM:[1910,'Funchal','Estádio do Marítimo','Verde-rubros','O maior clube da Madeira, campeão de Portugal em 1926. Volta à primeira divisão em 2026/27.','Portugal'],
  ACV:[1914,'Viseu','Fontelo','Viriatos','Clube de Viseu que volta à primeira divisão em 2026/27, 37 anos depois.','Portugal']});
 for(const[c,v]of Object.entries({SLB:{lg:38,cup:26},FCP:{lg:31,cup:20},SCP:{lg:21,cup:18},SCB:{cup:3},VSC:{cup:1},EAM:{cup:1},TRR:{cup:1}}))TROF[c]=Object.assign(TROF[c]||{},v);
+
+// logos embutidos: a troca branco/azul-marinho usa o nome guardado em data-lg
+logoFix=function(root){const R=root||document;for(const im of R.querySelectorAll('img[data-lg],img[src*="logos/"]')){let cur=im.getAttribute('data-lg');
+ if(!cur){const m=(im.getAttribute('src')||'').match(/logos\/([^/?#]+)\.png/);if(!m)continue;cur=m[1]}
+ const base=LOGO_BACK[cur]||cur;if(!LOGO_LIGHTBG[base]&&!LOGO_DARKBG[base])continue;
+ const light=bgIsLight(im);let want=base;if(light&&LOGO_LIGHTBG[base])want=LOGO_LIGHTBG[base];if(!light&&LOGO_DARKBG[base])want=LOGO_DARKBG[base];
+ if(want!==cur)im.setAttribute('src',`logos/${want}.png`)}};

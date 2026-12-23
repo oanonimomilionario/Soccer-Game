@@ -11,7 +11,7 @@ paginate=function(){if(!ui.classList.contains('on'))return;
   if(tiles){box.style.removeProperty('--sxr');const cs=getComputedStyle(box),gap=parseFloat(cs.rowGap)||0,H=box.clientHeight,ih=items[0].offsetHeight||1;
    box.style.setProperty('--sxr',Math.max(1,Math.floor((H+gap+.5)/(ih+gap))))}
   const pos=PGS[k+'@'];if(pos!=null){if(tiles)box.scrollLeft=pos;else box.scrollTop=pos}
-  else{const me=box.querySelector(':scope>.pi.me,:scope>.pi.sel,:scope>.pi.cur');if(me)pgCenter(box,me,tiles)}
+  else if(!['cmr','rk','rkw'].includes(k)){const me=box.querySelector(':scope>.pi.me,:scope>.pi.sel,:scope>.pi.cur');if(me)pgCenter(box,me,tiles)}
   if(!box._sl){box._sl=1;box.addEventListener('scroll',()=>{PGS[k+'@']=tiles?box.scrollLeft:box.scrollTop;box.classList.toggle('scd',(tiles?box.scrollLeft:box.scrollTop)>4)},{passive:true})}
   // dica visual de que há mais para rolar
   const more=tiles?box.scrollWidth>box.clientWidth+4:box.scrollHeight>box.clientHeight+4;el.classList.toggle('more',more)})};
