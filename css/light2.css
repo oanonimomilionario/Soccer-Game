@@ -147,3 +147,43 @@ body.lt .clp{background:linear-gradient(170deg,#ffffff,#f3f7fd)!important;border
 body.lt .clp .clh b,body.lt .drbig b{color:var(--hd1)}
 body.lt[data-th="cup"] .htabs.fnav button.sel{border-bottom-color:#c8102e}
 body.lt[data-th="wc"] .clp{background:linear-gradient(170deg,#ffffff,#eef7f2)!important}
+
+/* ---------- escolha do reserva: cartões com foto ---------- */
+.bnp{display:flex;flex-direction:column;gap:8px}
+.bnh{display:flex;align-items:flex-end;justify-content:space-between}.bnh b{display:block;font:900 italic clamp(20px,5vh,28px)/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--hd1,#fff)}
+.bnh small{display:block;font-size:12px;opacity:.75;margin-top:2px}
+.bnx{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bnq{width:100%;height:100%;min-height:0;position:relative;overflow:hidden;border:0;padding:0;border-radius:16px;background:#0b1f4d;color:#fff;text-align:left;cursor:pointer;isolation:isolate;
+ box-shadow:0 10px 26px rgba(11,31,77,.25);transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.bnq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.bnq:hover img,.bnq:focus-visible img{transform:scale(1.05)}.bnq:active{transform:scale(.98)}
+.bnq:hover,.bnq:focus-visible{box-shadow:0 0 0 3px #8ec5ff,0 14px 30px rgba(11,31,77,.35)}
+.bnsh{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(5,12,32,.94) 0%,rgba(5,12,32,.62) 32%,rgba(5,12,32,.05) 62%,transparent 100%)}
+.bnn{position:absolute;left:10px;top:10px;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font:900 16px 'Barlow Condensed',sans-serif;background:rgba(255,255,255,.92);color:#0b1f4d;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.bntag{position:absolute;right:10px;top:10px;font:800 9.5px Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:#f2d27a;color:#2a1d00}
+.bnt{position:absolute;left:12px;right:12px;bottom:11px;display:flex;flex-direction:column;gap:3px}
+.bnt b{display:flex;align-items:center;gap:7px;font:900 italic clamp(17px,4.4vh,23px)/1 'Barlow Condensed',sans-serif;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.bnt b .ico{width:20px;height:20px;flex:none;padding:3px;border-radius:7px;background:rgba(142,197,255,.25);box-sizing:content-box}
+.bnt small{font:600 11.5px/1.3 Barlow,sans-serif;opacity:.88;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.bn-watch .bnt b .ico{background:rgba(242,210,122,.3)}
+@media (orientation:portrait){.bnx{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(110px,1fr))}}
+
+/* ---------- menu principal e submenus: paleta azul harmônica ---------- */
+.fgrid.fgn{grid-template-columns:2.4fr repeat(6,minmax(0,1fr));grid-template-rows:1fr 1fr;grid-template-areas:"a b b b c c c" "a d d e e f f"}
+.fgrid.fgn>.ft:nth-child(6){grid-area:f}
+.ft.ftn .ftbg{background:radial-gradient(120% 90% at 85% 15%,rgba(142,197,255,.28),transparent 55%),linear-gradient(140deg,var(--c) 0%,var(--c2) 100%)}
+.ft.ftn .ftbg::before{background:repeating-linear-gradient(115deg,rgba(255,255,255,.045) 0 1px,transparent 1px 18px);mix-blend-mode:normal}
+.ft.ftn .ftbg::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.09),transparent)}
+.ft.ftn::after{background:linear-gradient(0deg,rgba(4,10,28,.9) 0%,rgba(4,10,28,.45) 30%,transparent 58%),linear-gradient(90deg,rgba(4,10,28,.5),transparent 52%)}
+.ft.ftn{border-radius:16px;box-shadow:0 10px 26px rgba(11,31,77,.22),inset 0 0 0 1px rgba(255,255,255,.08);clip-path:none}
+.ft.ftn .ftx em{background:#f2d27a;color:#2a1d00;border-radius:5px}
+.ft.ftn .ftx small{opacity:.8}
+.ft.ftn .fart{filter:drop-shadow(0 8px 18px rgba(0,0,0,.45)) saturate(.92)}
+.ft.ftn.pos-r .fart{height:118%;bottom:-10%;right:2%}
+.ft.ftn.pos-tall .fart{height:150%;top:-6%;bottom:auto;right:4%}
+.ft.ftn.hero .fart{height:96%;bottom:0;right:-8%;left:auto}
+.ft.ftn.hero .ftx{right:30%}
+.fgrid.sub .ft.ftn.pos-r .fart{height:100%;bottom:0;right:4%}
+.fgrid.sub .ft.ftn.pos-tall .fart{height:96%;top:auto;bottom:0;right:8%}
+.ft.ftn .ftbadge{background:rgba(255,255,255,.92);color:#0b1f4d}
+#ui .bnq .bnt b{color:#fff}#ui .bnq .bnt small{color:rgba(255,255,255,.9)}#ui .bnq .bnt b .ico{color:#fff}
