@@ -90,7 +90,7 @@ function genLook(base,name,age,nat,grp){const h=nameHash(name||'x'),R=k=>((h>>>k
  else{const north=nat?EYE_NORTH.has(nat):(grp==='pl'||grp==='de'||grp==='nl');
   ey=north?(e<.35?4:e<.45?5:e<.57?3:e<.72?2:e<.85?1:0):(e<.35?0:e<.65?1:e<.82?2:e<.92?3:4)}
  return{hs,bd,ey}}
-function applyLook(p,grp){const a=APPEAR[p.n];
+function applyLook(p,grp){if(!p._b0)p._b0={sk:p.sk|0,hc:p.hc|0,hs:p.hs|0,bd:p.bd|0};const a=APPEAR[p.n];
  if(a){const v=a.split(',').map(Number);p.hs=v[0];p.bd=v[1];p.ey=v[2];if(v.length>3)p.hc=v[3];if(v.length>4)p.sk=v[4];return}
  const g=genLook(p,p.n,p.age||25,p.nat,grp);p.hs=g.hs;p.bd=g.bd;p.ey=g.ey}
 (function(){for(const p of PDB){const T=TEAMS.find(x=>x.s===p.code);applyLook(p,T&&T.g)}})();
