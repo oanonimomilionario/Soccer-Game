@@ -12,6 +12,7 @@ K('cnHot','Clima quente!','Tempers flare!','¡Se calientan los ánimos!','Ça ch
 K('cnSub','Substituição','Substitution','Cambio','Changement','Sostituzione','Wechsel');
 K('cnHT','Intervalo','Half-time','Descanso','Mi-temps','Intervallo','Halbzeit');
 K('cnFT','Fim de jogo','Full-time','Final del partido','Fin du match','Fine partita','Abpfiff');
+K('cn2H','Os times voltam para o 2º tempo','Teams return for the second half','Los equipos vuelven para el segundo tiempo','Les équipes reviennent pour la seconde période','Le squadre tornano in campo','Die Teams kommen zur zweiten Halbzeit');
 K('cnInv','Invasão de campo!','Pitch invader!','¡Invasión de campo!','Envahisseur !','Invasione di campo!','Flitzer!');
 K('cnAdv','Pra frente! Pressiona!','Push up! Press!','¡Arriba! ¡Presión!','En avant ! Pressez !','Avanti! Pressing!','Nach vorne! Pressen!');
 K('cnMid','Calma, mantém a posição','Stay calm, hold shape','Calma, mantened la posición','Calme, restez en place','Calma, mantenete la posizione','Ruhig, Position halten');
@@ -84,34 +85,56 @@ function coachIdle(dt){for(const c of coaches()){c.poseT+=dt;c.ph+=dt*.6;
 
 /* ---------- técnico de terno ---------- */
 function drawSuit(p,kit,sx,sy,k,dirO){const u=k,pose=p.pose|0,pt=p.poseT||0,spd=hyp(p.vx,p.vy),run=Math.min(1,spd/40),view=p._view||'s';
- let dir=dirO!=null?dirO:(p.fx>=0?1:-1);const suit=kit.c1,shirt=kit.shirt||'#f4f4f4',tie=kit.c2,skin=SKIN[p.skin]||SKIN[1];
+ let dir=dirO!=null?dirO:(p.fx>=0?1:-1);const suit=kit.c1,shirt=kit.shirt||'#f4f4f4',tie=kit.c2,skin=SKIN[p.skin]||SKIN[1],dkS=hexMix(suit,'#000000',.38),ltS=hexMix(suit,'#ffffff',.14),fb=view!=='s';
  ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(sx,sy,4.2*u,4.2*u*cam.sa,0,0,7);ctx.fill();
- ctx.save();ctx.translate(sx,sy);ctx.lineCap='round';ctx.lineJoin='round';const hip=-8.4*u;
- for(const s of[1,-1]){const a=p.ph*1.4+(s>0?0:Math.PI),fb=view!=='s';
-  if(fb){// de frente/de costas: pernas lado a lado, em V
-   const hx=s*1.05*u,fx=s*1.45*u,fy=-.5*u-Math.max(0,Math.cos(a))*1.1*u*run;ctx.strokeStyle=suit;ctx.lineWidth=2.25*u;ctx.beginPath();ctx.moveTo(hx,hip);ctx.lineTo(fx,fy);ctx.stroke();
-   ctx.fillStyle='#0c0c0e';ctx.beginPath();ctx.ellipse(fx,fy+.2*u,.85*u,.62*u,0,0,7);ctx.fill();continue}
-  const fx=s*.75*u*(1-run)+dir*Math.sin(a)*3.2*u*run,fy=-.5*u-Math.max(0,Math.cos(a-.5))*1.1*u*run;
-  const r=ik(s*.55*u,hip,fx,fy,4.3*u,4.3*u,-dir);ctx.strokeStyle=suit;ctx.lineWidth=2.25*u;ctx.beginPath();ctx.moveTo(s*.55*u,hip);ctx.lineTo(r[0],r[1]);ctx.lineTo(r[2],r[3]);ctx.stroke();
-  ctx.fillStyle='#0c0c0e';ctx.beginPath();ctx.ellipse(r[2]+dir*.7*u,r[3]+.15*u,1.35*u,.6*u,0,0,7);ctx.fill()}
+ ctx.save();ctx.translate(sx,sy);ctx.lineCap='round';ctx.lineJoin='round';const hip=-8.3*u;
+ // calças e sapatos: de frente/de costas lado a lado; de lado, uma passada simples sem dobrar o joelho para trás
+ for(const s of[1,-1]){const a=p.ph*1.4+(s>0?0:Math.PI);let hx,fx,fy;
+  if(fb){hx=s*1.05*u;fx=s*1.3*u;fy=-.45*u-Math.max(0,Math.cos(a))*.9*u*run}
+  else{hx=s*.3*u;fx=s*.5*u*(1-run)+dir*Math.sin(a)*2.5*u*run;fy=-.45*u-Math.max(0,Math.cos(a-.4))*.9*u*run}
+  const kx=hx+(fx-hx)*.5+(fb?0:dir*.22*u*run),ky=hip+(fy-hip)*.52;
+  ctx.strokeStyle=!fb&&s>0?dkS:suit;ctx.lineWidth=2.05*u;ctx.beginPath();ctx.moveTo(hx,hip);ctx.lineTo(kx,ky);ctx.lineTo(fx,fy);ctx.stroke();
+  if(u>2){ctx.strokeStyle=ltS;ctx.lineWidth=.22*u;ctx.beginPath();ctx.moveTo(hx+(fb?s*.25*u:0),hip+.6*u);ctx.lineTo(fx+(fb?s*.2*u:0),fy-.6*u);ctx.stroke()}
+  ctx.fillStyle='#0c0c0e';ctx.beginPath();if(fb)ctx.ellipse(fx,fy+.15*u,.82*u,.55*u,0,0,7);else ctx.ellipse(fx+dir*.5*u,fy+.15*u,1.25*u,.52*u,0,0,7);ctx.fill();
+  if(u>2&&fb){ctx.fillStyle='rgba(255,255,255,.18)';ctx.beginPath();ctx.ellipse(fx,fy-.05*u,.45*u,.2*u,0,0,7);ctx.fill()}}
+ // braços: manga do paletó, punho da camisa e mão
  const arms=(front)=>{for(const s of[1,-1]){const lay=view==='s'?(s===1?'b':'f'):'f';if(lay!==(front?'f':'b'))continue;const h=poseHands(pose,pt,s,dir,u,0);let ax,ay,bx,by,ex,ey;
   if(h){ax=h[0];ay=h[1];bx=h[2];by=h[3];if(h.length>4){ex=h[4];ey=h[5]}else{ex=(ax+bx)/2;ey=(ay+by)/2}}
-  else{const sw=Math.sin(p.ph*1.4+(s>0?Math.PI:0))*.5*run;ax=view==='s'?s*.4*u:s*3.4*u;ay=-15*u;ex=ax+dir*Math.sin(sw)*3*u+(view==='s'?0:s*.3*u);ey=ay+3.2*u;bx=ex+dir*Math.sin(sw+.3)*2.6*u+(view==='s'?dir*.6*u:s*.1*u);by=ey+2.9*u}
-  ctx.strokeStyle=suit;ctx.lineWidth=1.85*u;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(ex,ey);ctx.lineTo(bx,by);ctx.stroke();
-  ctx.fillStyle=shirt;ctx.beginPath();ctx.arc(bx,by,.62*u,0,7);ctx.fill();ctx.fillStyle=skin;ctx.beginPath();ctx.arc(bx+(bx-ex)*.12,by+(by-ey)*.12,.68*u,0,7);ctx.fill()}};
+  else{const sw=Math.sin(p.ph*1.4+(s>0?Math.PI:0))*.45*run;if(fb){ax=s*3.05*u;ay=-15.6*u;ex=s*3.45*u;ey=-12.3*u;bx=s*3.3*u;by=-9.2*u}else{ax=s*.25*u;ay=-15.6*u;ex=ax+dir*Math.sin(sw)*3*u;ey=ay+3.3*u;bx=ex+dir*(Math.sin(sw+.25)*2.8*u+.4*u);by=ey+2.9*u}}
+  if(fb&&h){ax=s*3.05*u;ay=-15.6*u}
+  ctx.strokeStyle=!fb&&!front?dkS:suit;ctx.lineWidth=1.65*u;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(ex,ey);ctx.lineTo(bx,by);ctx.stroke();
+  const dx=bx-ex,dy=by-ey,l=Math.hypot(dx,dy)||1;ctx.fillStyle=shirt;ctx.beginPath();ctx.arc(bx-dx/l*.15*u,by-dy/l*.15*u,.5*u,0,7);ctx.fill();
+  ctx.fillStyle=skin;ctx.beginPath();ctx.arc(bx+dx/l*.42*u,by+dy/l*.42*u,.6*u,0,7);ctx.fill()}};
  arms(false);
- // paletó
- const tw=6.8*u,ty0=-16.3*u,tb=-7.4*u;ctx.fillStyle=suit;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(-tw/2,ty0,tw,tb-ty0,1.5*u);else ctx.rect(-tw/2,ty0,tw,tb-ty0);ctx.fill();
- if(view!=='b'){const cx=view==='s'?dir*.6*u:0;
-  ctx.fillStyle=shirt;ctx.beginPath();ctx.moveTo(cx-1.45*u,ty0+.1*u);ctx.lineTo(cx+1.45*u,ty0+.1*u);ctx.lineTo(cx,-11.6*u);ctx.closePath();ctx.fill();
-  ctx.fillStyle=tie;ctx.beginPath();ctx.moveTo(cx-.38*u,ty0+.45*u);ctx.lineTo(cx+.38*u,ty0+.45*u);ctx.lineTo(cx+.55*u,-12.2*u);ctx.lineTo(cx,-11.5*u);ctx.lineTo(cx-.55*u,-12.2*u);ctx.closePath();ctx.fill();
-  ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=.35*u;ctx.beginPath();ctx.moveTo(cx-1.45*u,ty0+.1*u);ctx.lineTo(cx-.2*u,-10.6*u);ctx.moveTo(cx+1.45*u,ty0+.1*u);ctx.lineTo(cx+.2*u,-10.6*u);ctx.stroke();
-  ctx.fillStyle='rgba(0,0,0,.5)';for(const by of[-9.9,-8.5])if(view==='f'){ctx.beginPath();ctx.arc(cx,by*u,.25*u,0,7);ctx.fill()}
-  // escudo do clube no peito
-  if(u>1){const im=crestImg(kit.logo);if(im){const cs=Math.max(1.5*u,2.4),ex=view==='f'?tw*.16:dir*(tw/2-.45*u)-(dir>0?cs:0);if(view==='f'||dir>0)ctx.drawImage(im,ex,-15*u,cs,cs)}}}
+ // paletó com ombros, cintura e barra
+ const W2=fb?3.35:2.15,shp=view==='s'?dir*.15*u:0;ctx.fillStyle=suit;ctx.beginPath();
+ ctx.moveTo(shp-W2*u,-16.1*u);ctx.quadraticCurveTo(shp-W2*u,-16.8*u,shp-(W2-.6)*u,-16.8*u);ctx.lineTo(shp+(W2-.6)*u,-16.8*u);ctx.quadraticCurveTo(shp+W2*u,-16.8*u,shp+W2*u,-16.1*u);
+ ctx.lineTo(shp+(W2-.3)*u,-11.8*u);ctx.lineTo(shp+(W2-.1)*u,-7.4*u);ctx.lineTo(shp-(W2-.1)*u,-7.4*u);ctx.lineTo(shp-(W2-.3)*u,-11.8*u);ctx.closePath();ctx.fill();
+ // sombra lateral para dar volume
+ ctx.fillStyle='rgba(0,0,0,.16)';ctx.fillRect(shp+(fb?W2-1.1:(dir>0?-W2:W2-1.1))*u,-16.2*u,1.1*u,8.8*u);
+ if(view==='f'){
+  ctx.fillStyle=shirt;ctx.beginPath();ctx.moveTo(-1.25*u,-16.75*u);ctx.lineTo(1.25*u,-16.75*u);ctx.lineTo(0,-12.2*u);ctx.closePath();ctx.fill();
+  ctx.fillStyle=tie;ctx.beginPath();ctx.moveTo(-.36*u,-16.5*u);ctx.lineTo(.36*u,-16.5*u);ctx.lineTo(.2*u,-15.9*u);ctx.lineTo(.5*u,-12.5*u);ctx.lineTo(0,-11.9*u);ctx.lineTo(-.5*u,-12.5*u);ctx.lineTo(-.2*u,-15.9*u);ctx.closePath();ctx.fill();
+  // lapelas
+  ctx.fillStyle=dkS;for(const s of[1,-1]){ctx.beginPath();ctx.moveTo(s*1.25*u,-16.75*u);ctx.lineTo(s*2.1*u,-16.4*u);ctx.lineTo(s*1.55*u,-14.2*u);ctx.lineTo(s*1.95*u,-13.8*u);ctx.lineTo(s*.15*u,-11.6*u);ctx.closePath();ctx.fill()}
+  ctx.fillStyle='rgba(0,0,0,.55)';for(const by of[-10.3,-8.9]){ctx.beginPath();ctx.arc(0,by*u,.24*u,0,7);ctx.fill()}
+  ctx.fillStyle=shirt;ctx.fillRect(-2.6*u,-14.3*u,.9*u,.32*u);// lenço no bolso
+  if(u>1){const im=crestImg(kit.logo);if(im){const cs=Math.max(1.45*u,2.4);ctx.drawImage(im,1.05*u,-15.3*u,cs,cs)}}}
+ else if(view==='s'){const fx0=shp+dir*(W2-.55)*u;
+  ctx.fillStyle=shirt;ctx.beginPath();ctx.moveTo(fx0,-16.75*u);ctx.lineTo(fx0+dir*.55*u,-16.75*u);ctx.lineTo(fx0+dir*.2*u,-12.6*u);ctx.closePath();ctx.fill();
+  ctx.fillStyle=tie;ctx.beginPath();ctx.moveTo(fx0+dir*.22*u,-16.4*u);ctx.lineTo(fx0+dir*.48*u,-16.4*u);ctx.lineTo(fx0+dir*.34*u,-12.4*u);ctx.closePath();ctx.fill();
+  ctx.strokeStyle=dkS;ctx.lineWidth=.4*u;ctx.beginPath();ctx.moveTo(fx0-dir*.4*u,-16.6*u);ctx.lineTo(fx0+dir*.15*u,-11.8*u);ctx.stroke();
+  if(u>1&&dir>0){const im=crestImg(kit.logo);if(im){const cs=Math.max(1.3*u,2.3);ctx.drawImage(im,shp+.1*u,-15.3*u,cs,cs)}}}
+ else{ctx.fillStyle=dkS;ctx.fillRect(-1.5*u,-16.8*u,3*u,.55*u);ctx.strokeStyle=dkS;ctx.lineWidth=.3*u;ctx.beginPath();ctx.moveTo(0,-10.2*u);ctx.lineTo(0,-7.4*u);ctx.stroke()}
  arms(true);
- drawHead(dir*.3*u,-17.8*u,2.05*u,dir,p);
- if(p.glasses&&view!=='b'){ctx.strokeStyle='#111';ctx.lineWidth=.28*u;const gx=view==='s'?dir*1.5*u:0,gy=-18*u;ctx.beginPath();if(view==='s'){ctx.arc(gx,gy,.55*u,0,7)}else{ctx.arc(gx-.75*u,gy,.5*u,0,7);ctx.moveTo(gx+1.25*u,gy);ctx.arc(gx+.75*u,gy,.5*u,0,7)}ctx.stroke()}
+ // cabeça: de frente o rosto do menu, de costas só a nuca (sem olhos), de lado o perfil
+ const hy=-18*u,hr=2.15*u;
+ if(view==='f'){if(!drawHeadImg(p,0,hy,hr,'f','h'))drawHead(0,hy,hr,dir,p)}
+ else if(view==='b'){if(!drawHeadImg(p,0,hy,hr,'b','h')){ctx.fillStyle=skin;ctx.beginPath();ctx.arc(0,hy,hr,0,7);ctx.fill();ctx.fillStyle=HAIR[p.hair]||HAIR[0];ctx.beginPath();ctx.arc(0,hy-.2*u,hr*1.02,Math.PI*1.05,Math.PI*1.95);ctx.fill()}}
+ else drawHead(dir*.3*u,hy,hr,dir,p);
+ if(p.glasses&&view!=='b'){ctx.strokeStyle='#111';ctx.lineWidth=.26*u;ctx.beginPath();
+  if(view==='s'){const gx=dir*1.35*u;ctx.arc(gx,hy-.05*u,.48*u,0,7);ctx.moveTo(gx-dir*.48*u,hy-.05*u);ctx.lineTo(gx-dir*1.4*u,hy-.25*u)}
+  else{const e=.8*u;ctx.arc(-e,hy+.03*u,.46*u,0,7);ctx.moveTo(e+.46*u,hy+.03*u);ctx.arc(e,hy+.03*u,.46*u,0,7);ctx.moveTo(-e+.46*u,hy);ctx.lineTo(e-.46*u,hy)}ctx.stroke()}
  if(p.say){const txt=p.say;ctx.font=`800 ${Math.max(9,2.2*u)}px Barlow,sans-serif`;const w=ctx.measureText(txt).width+12,h=Math.max(16,3.4*u),x=dir*2.6*u-(dir<0?w:0),y=-24.5*u-h;
   ctx.fillStyle='rgba(255,255,255,.96)';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,h/2);else ctx.rect(x,y,w,h);ctx.fill();ctx.beginPath();const tx0=x+(dir>0?10:w-10);ctx.moveTo(tx0-4,y+h-1);ctx.lineTo(tx0+4,y+h-1);ctx.lineTo(dir*1.6*u,-21*u);ctx.fill();
   ctx.fillStyle='#0b1220';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,x+w/2,y+h/2+.5);ctx.textBaseline='alphabetic'}
@@ -216,7 +239,7 @@ function cineSkipIntro(){if(!M)return;if(M.cine){const C=M.cine;M.cine=null;docu
  if(M.intro){M.intro.warmDone=true;M.intro.walkDone=true;cam.init=false;introEnd()}}
 
 /* ---------- 3. técnico orienta o time nas saídas de bola ---------- */
-{const _sk=setKickoff;setKickoff=function(team){_sk(team);try{if(!cineFull()||M.intro||!M.started||M.cine||M.ffSub||(M.speed||1)>1)return;
+{const _sk=setKickoff;setKickoff=function(team){_sk(team);try{if(!cineFull()||M.intro||!M.started||M.cine||M.ffSub||M._reenter||(M.speed||1)>1)return;
  const t0=rnd()<.6?team:team^1,co=coachOf(t0),d=M.score[t0]-M.score[t0^1],late=curMin()>70;
  const g=d<0?40:d>0&&late?42:d>0?(rnd()<.5?42:41):(rnd()<.5?41:40);setP(co,g);co.say=t(g===40?'cnAdv':g===42?'cnBack':'cnMid');co.sayT=2.4;co.fx=t0?-.4:.4;co.fy=.9;co._view='f';
  cineStart({kind:'coach',dur:2.3,cam:{x:co.x,y:co.y-8,h:52,back:150,vw:110,lerp:.25},cut:true,run(dt,T){co.poseT+=0}})
@@ -250,13 +273,23 @@ ACT.ffSubGo=()=>{if(!M||!M.subAt)return;M.speed=24;M.ffSub=true;spdUI()};
 
 /* ---------- 5. intervalo: times saem para o vestiário ---------- */
 {const _ep=endPeriod;endPeriod=function(){const p0=M.period;_ep();if(M.ffSub&&M.state==='break'){M.halfShown=true;return}if(!cineFull()||M.state!=='break'||p0!==1)return;M.halfShown=true;tunnelCine(t('cnHT'),()=>{M.halfShown=false})}}
-function tunnelCine(cap,onDone){const all=M.players.slice(),R=M.ref;all.forEach((p,i)=>{p._td=rnd()*1.2;p._tx=W/2+(p.team?10:-10)+(rnd()-.5)*30;setP(p,0)});
- const C={kind:'tunnel',cap,capT:3,hideBall:true,cam:{x:M.ball.x,y:M.ball.y,h:150,back:330,vw:520,lerp:.04},
-  run(dt,T){for(const p of all){if(T<p._td){stand(p);continue}goTo(p,p._tx,H+48,p.team===0&&M.score[0]<M.score[1]||p.team===1&&M.score[1]<M.score[0]?58:70,dt)}
-   if(R)goTo(R,W/2,H+50,40,dt);const k=ez((T-.8)/2.5);this.cam.lerp=.05;this.cam.x=lerpN(M.ball.x,W/2,k);this.cam.y=lerpN(H*.5,H-90,k);this.cam.vw=lerpN(560,380,k);this.cam.h=lerpN(150,95,k);
-   if(T>5.6)return true}};
- C.done=onDone;cineStart(C)}
-
+function tunnelCine(cap,onDone){const all=M.players.slice(),R=M.ref;all.forEach((p,i)=>{p._td=rnd()*.8;p._tx=W/2+(p.team?9:-9)+(rnd()-.5)*22;setP(p,0)});
+ const C={kind:'tunnel',cap,capT:3,hideBall:true,fix:true,
+  run(dt,T){let out=0;for(const p of all){if(T<p._td){stand(p);continue}const sp=p.team===0&&M.score[0]<M.score[1]||p.team===1&&M.score[1]<M.score[0]?78:92;
+    // primeiro até a boca do túnel, depois continua andando para fora da imagem
+    if(p.y<H+40)goTo(p,p._tx,H+46,sp,dt);else goTo(p,W/2+(p.team?6:-6),H+190,sp,dt);if(p.y>H+120)out++}
+   if(R){if(R.y<H+40)goTo(R,W/2,H+46,44,dt);else goTo(R,W/2,H+190,44,dt)}
+   if(out>=all.length||T>11)return true}};
+ C.done=()=>{M._wentOut=true;for(const p of all){p.vx=p.vy=0;if(p.y<H+120)p.y=H+130}if(onDone)onDone()};cineStart(C)}
+// volta do 2º tempo: saem do túnel andando até as posições, com a mesma câmera parada no meio
+function reenterCine(){const all=M.players.filter(p=>!p.off),R=M.ref,tg=new Map();
+ all.forEach((p,i)=>{tg.set(p,[p.x,p.y,p.fx,p.fy]);p.x=W/2+(p.team?7:-7)+(rnd()-.5)*6;p.y=H+150+i*2.2;p._rd=(i%11)*.11+(p.team?.25:0);setP(p,0)});
+ const C={kind:'reenter',hideBall:true,fix:true,cap:t('cn2H'),capT:2.6,
+  run(dt,T){let ok=0;for(const p of all){const g=tg.get(p);if(T<p._rd){stand(p);continue}if(goTo(p,g[0],g[1],128,dt)){ok++;p.fx=g[2];p.fy=g[3];stand(p)}}
+   if(R)goTo(R,W/2,H/2+40,80,dt);if(ok>=all.length||T>10)return true}};
+ C.done=()=>{for(const[p,g]of tg){p.x=g[0];p.y=g[1];p.fx=g[2];p.fy=g[3];p.vx=p.vy=0}M._wentOut=false};cineStart(C)}
+{const _np=nextPeriod;nextPeriod=function(){const re=M&&M._wentOut&&M.period===1&&cineFull()&&!M.ffSub&&(M.speed||1)<=1;if(re)M._reenter=true;try{_np()}finally{M._reenter=false}
+ if(re)reenterCine();else if(M)M._wentOut=false}}
 /* ---------- 6. fim de jogo: vencedores comemoram, perdedores lamentam, cumprimentos e saída ---------- */
 {const _em=endMatch;endMatch=function(){_em();try{if(!cineFull()||M.state!=='end')return;ftCine()}catch(e){}}}
 function ftCine(){const s=M.score,win=s[0]>s[1]?0:s[1]>s[0]?1:-1,all=M.players.slice();

@@ -10,7 +10,7 @@ function hubEvents(C){const{L,k}=C,out=[];if(L.done||(k==='mc'&&mc.fired))return
  const ne=k==='pc'&&typeof myNatEv==='function'?myNatEv(L):null;if(ne)out.push({d:ne.d,k:'nat'});
  return out.sort((a,b)=>a.d<b.d?-1:1)}
 function nextStop(C,target){const td=hubToday(C.L),ev=hubEvents(C).filter(e=>e.d>td);const e=ev[0];if(!e)return null;if(target&&target<e.d)return{d:target,k:'date'};return e}
-let ADV=null;
+let ADV=null,ADV_THEN=null;
 function advAnim(target){const C=hctx(),L=C.L,from=hubToday(L),stop=nextStop(C,target);if(!stop){toast(t('advNothing'));return}
  const days=[];for(let d=isoAdd(from,1);d<=stop.d;d=isoAdd(d,1))days.push(d);if(!days.length){renderHub();return}
  const evs=hubEvents(C);let el=$('advx');if(!el){el=document.createElement('div');el.id='advx';document.body.appendChild(el)}el.hidden=false;
@@ -22,7 +22,7 @@ function advAnim(target){const C=hctx(),L=C.L,from=hubToday(L),stop=nextStop(C,t
   document.querySelectorAll('#axs i').forEach((n,k)=>n.classList.toggle('on',k<=ADV.i));const cur=document.querySelector(`#axs i[data-i="${ADV.i}"]`);if(cur)cur.scrollIntoView({inline:'center',block:'nearest'})};
  show(days[0]);
  const tick=()=>{if(!ADV)return;const A=ADV;L.today=A.days[A.i];
-  if(A.stopped||A.i>=A.days.length-1){const done=!A.stopped||A.i>=A.days.length-1;ADV=null;persist();setTimeout(()=>{el.hidden=true;renderHub();if(done&&A.stop.k!=='date')toast(t('arr_'+A.stop.k))},A.stopped?150:650);return}
+  if(A.stopped||A.i>=A.days.length-1){const done=!A.stopped||A.i>=A.days.length-1;ADV=null;persist();setTimeout(()=>{el.hidden=true;renderHub();const th=ADV_THEN;ADV_THEN=null;if(th&&done&&!A.stopped){th(A.stop);return}if(done&&A.stop.k!=='date')toast(t('arr_'+A.stop.k))},A.stopped?150:650);return}
   A.i++;show(A.days[A.i]);setTimeout(tick,A.days.length>20?70:140)};
  setTimeout(tick,260)}
 ACT.advGo=()=>advAnim(null);
