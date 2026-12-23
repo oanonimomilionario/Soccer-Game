@@ -123,7 +123,7 @@ def split_decls(body):
     return out
 
 # partes do jogo que continuam escuras no visual claro (sobre o campo): as regras claras não valem dentro delas
-OVL = ':not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *))'
+OVL = ':not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *))'
 def excl(s):
     m = re.search(r'(::?(before|after|placeholder|selection|marker|first-letter|first-line|-webkit-[\w-]+))+\s*$', s)
     if m: return s[:m.start()] + OVL + s[m.start():]

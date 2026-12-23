@@ -1,351 +1,351 @@
 /* gerado por tools/mklight.py — não edite à mão (os ajustes finos ficam em css/light2.css) */
 /* css/ui.css */
-body.lt #ui:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:radial-gradient(120% 90% at 80% 0%,rgba(239,243,249,0.9),transparent 60%),linear-gradient(90deg,rgba(248,250,252,0.94),rgba(248,250,252,0.9) 55%,rgba(11,31,77,0.1)),linear-gradient(0deg,rgba(248,250,252,0.9),rgba(11,31,77,0.0) 45%)}
-body.lt #ui.pause:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(248,250,252,0.9)}
-body.lt .back:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){border:1px solid rgba(11,31,77,0.154);background:linear-gradient(180deg,#eff3f9,#f4f7fb);box-shadow:inset 0 1px 0 rgba(255,255,255,0.1)}
-body.lt .btn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){border:1px solid rgba(11,31,77,0.154);background:linear-gradient(180deg,#eff3f9,#f4f7fb);color:#0b1f4d;box-shadow:inset 0 1px 0 rgba(255,255,255,0.12),0 6px 16px rgba(11,31,77,0.128)}
-body.lt .btn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *))::after{background:linear-gradient(105deg,transparent 35%,rgba(11,31,77,0.136) 50%,transparent 65%)}
-body.lt .btn:hover:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)),body.lt .btn:focus-visible:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){box-shadow:0 0 0 2px rgba(255,210,63,.3),0 8px 22px rgba(11,31,77,0.16)}
-body.lt .btn.p:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){border-color:rgba(11,31,77,0.22)}
-body.lt .btn.p:hover:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)),body.lt .btn.p:focus-visible:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){box-shadow:0 0 0 3px rgba(255,255,255,0.45),0 10px 26px rgba(255,186,0,.35)}
-body.lt .btn.ghost:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.034)}
-body.lt .btn.red:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(180deg,#eff3f9,#f4f7fb)}
-body.lt .pnl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(160deg,rgba(242,245,250,0.9),rgba(246,249,252,0.9));box-shadow:inset 0 1px 0 rgba(255,255,255,0.06)}
-body.lt .pgc button:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.076)}
-body.lt .lr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.03)}
-body.lt .pgb>.lr:nth-child(even):not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.06)}
-body.lt .seg:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.07)}
-body.lt .seg button.sel:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){box-shadow:0 2px 8px rgba(11,31,77,0.12)}
-body.lt .spn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.062)}
-body.lt .spv i:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){box-shadow:0 0 0 2px rgba(255,255,255,0.25)}
-body.lt .spb:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.085);color:#0b1f4d}
-body.lt .fld:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.062)}
-body.lt .fld input:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.068);color:#0b1f4d}
-body.lt .fl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){box-shadow:0 0 0 2px rgba(11,31,77,0.14)}
-body.lt .cr.flg svg:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){box-shadow:0 0 0 1px rgba(255,255,255,0.25)}
-body.lt .verdict.bad:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#cc0000}
-body.lt .tile:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(155deg,rgba(242,245,250,0.94),rgba(247,249,252,0.96))}
-body.lt .tile:hover:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)),body.lt .tile:focus-visible:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){box-shadow:0 10px 30px rgba(11,31,77,0.16),0 0 0 1px var(--c)}
-body.lt .ovb b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0b1f4d}
-body.lt .cgrid .pi:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.066)}
-body.lt .cgrid .pi.sel:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0b1f4d}
-body.lt .gi:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:#f9fbfd}
-body.lt .photo:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:#f9fbfd}
-body.lt .onav button:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.034)}
-body.lt .cg:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.066)}
-body.lt .kb b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.102)}
-body.lt .htabs:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.07)}
-body.lt .htabs button.sel:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){box-shadow:0 2px 8px rgba(11,31,77,0.12)}
-body.lt .pinfo .up:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#1a7538}
-body.lt .val:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#1a7538}
-body.lt .xp:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.102)}
-body.lt .conf b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0b1f4d}
-body.lt .stats div:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.055)}
-body.lt .bars small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0b1f4d}
-body.lt .cd:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.048)}
-body.lt .cd.mx:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.068)}
-body.lt .pd i:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){box-shadow:0 2px 6px rgba(11,31,77,0.16)}
-body.lt .pd small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){text-shadow:none}
-body.lt .nb:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.043)}
-body.lt .nb.tk:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:#f1f4fa}
-body.lt .mt:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.066)}
-body.lt .modal:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.1)}
-body.lt .ovl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(248,250,252,0.96)}
-body.lt #rtf i:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#fff}
-body.lt .rlog>div:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.034)}
-body.lt .rlog .up b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#1a7538}
-body.lt .rlog .dn b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#cc0000}
-body.lt .rsum span:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.051)}
-body.lt .rsum .up:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#007a27}
-body.lt .rsum .dn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#cc0000}
-body.lt .ccx:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.085)}
-body.lt .tag.dn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)),body.lt small.dn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)),body.lt .pinfo small.dn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#cc0000}
-body.lt .bidm.ok:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#007a28}
-body.lt .bidm.no:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#cc0000}
-body.lt .cvb b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#1a7538}
-body.lt .oa.up:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#1a7538}
-body.lt .oa.dn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#cc0000}
-body.lt #uclv:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#fff}
-body.lt .clh.sm small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0031cc}
-body.lt .clp:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(160deg,rgba(30,50,140,.55),rgba(11,31,77,0.1))!important}
-body.lt .kog .win:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#1a7538}
-body.lt .lut:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(160deg,rgba(11,31,77,0.068),rgba(11,31,77,0.017));border:1px solid rgba(11,31,77,0.132)}
-body.lt .luh small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0031cc}
-body.lt .lut li i:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .luv b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .luv small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0031cc}
-body.lt .pskip:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:rgba(11,31,77,0.65)}
-body.lt .spm:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0031cc}
-body.lt .cd .dr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .drc .dri.me:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .drow:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.043)}
-body.lt .drow em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0031cc}
-body.lt .bnw:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(160deg,#f3f6fa,#f5f8fb);border:1px solid rgba(11,31,77,0.132);box-shadow:0 20px 60px rgba(11,31,77,0.16)}
-body.lt .bnw small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#364a76}
-body.lt .advbar:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.085)}
-body.lt .advl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:radial-gradient(ellipse at center,#f3f6fa,#f7f9fc)}
-body.lt .advc small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#364a76}
-body.lt .advball:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){box-shadow:inset -6px -6px 0 rgba(11,31,77,0.048)}
-body.lt .advball:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)):after{background:#f6f9fc}
-body.lt #arr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#fff}
-body.lt .arrw:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#fff}
-body.lt .pfn small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .pfr small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#3f537f}
-body.lt .ppos:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.085)}
-body.lt .pag h4:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#213562}
-body.lt .pat span:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#2b3f6b}
-body.lt .pat i:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.085)}
-body.lt .trb .ico:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#1a7538}
-body.lt .trdone .ico:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#1a7538}
-body.lt .trdone b.up:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)),body.lt .trsum b.up:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#1a7538}
-body.lt .trit:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.043)}
-body.lt .trit>b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .trit small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#364a76}
-body.lt .trsum small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#364a76}
-body.lt #trn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#fff}
-body.lt .trhud:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#fff}
-body.lt .trbox:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(247,249,252,0.9);border:1px solid rgba(11,31,77,0.154)}
-body.lt .trbox>b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .trbox small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#364a76}
-body.lt .bnc:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){border:1px solid rgba(11,31,77,0.132);background:rgba(11,31,77,0.043);color:#0b1f4d}
-body.lt .bnc b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .bnc small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#364a76}
-body.lt .tsl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){border-bottom:1px solid rgba(11,31,77,0.055)}
-body.lt .tsl span small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#3f537f}
-body.lt .tsl b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .ngrid .nc:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){border:1px solid rgba(11,31,77,0.11);background:rgba(11,31,77,0.043);color:#0b1f4d}
-body.lt .ngrid .nc small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#364a76}
-body.lt .lgar:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){border:1px solid rgba(11,31,77,0.165);background:rgba(11,31,77,0.051);color:#0b1f4d}
-body.lt .lgbig:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:radial-gradient(circle at 50% 40%,rgba(11,31,77,0.085),transparent 70%);color:#0b1f4d}
-body.lt .lgbig small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#364a76}
-body.lt .lgdots i:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.14)}
-body.lt .pkr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){border:1px solid rgba(11,31,77,0.11);background:rgba(11,31,77,0.043);color:#0b1f4d}
-body.lt .pkr em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .xclose:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){border:1px solid rgba(11,31,77,0.154);color:#cc0000}
-body.lt #cfm:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.1)}
-body.lt .cfb:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(160deg,#f3f6fa,#f5f8fb);border:1px solid rgba(11,31,77,0.154)}
-body.lt .cfb p:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#2b3f6b}
-body.lt .mth:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#3f537f}
-body.lt .mtr:nth-child(odd):not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.025)}
-body.lt .hpg h4:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#213562}
-body.lt .pdm small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#364a76}
-body.lt .pdm em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .pdl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#2b3f6b}
-body.lt .pdl em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0b1f4d}
-body.lt .hdots i:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.14)}
-body.lt .hnw small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#3f537f}
-body.lt #advx:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:radial-gradient(ellipse at center,rgba(243,246,250,0.96),rgba(248,250,252,0.98))}
-body.lt .axstrip i:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.068)}
-body.lt .axstrip i small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#364a76}
-body.lt .axstrip i.on small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0b1f4d}
-body.lt .axnext:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#213562}
-body.lt .adt.up:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#1a7538}
-body.lt .advb .ico:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt #bA:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#fff}
-body.lt .lud .bust:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#fff}
-body.lt .lud u:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)),body.lt .lub u:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#fff}
-body.lt .lbn h4:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#213562}
-body.lt .hlr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){border:1px solid rgba(11,31,77,0.088);background:rgba(11,31,77,0.043);color:#0b1f4d}
-body.lt .hlr em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .hlr small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#364a76}
-body.lt .hlr i:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .str span:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.051)}
-body.lt .str small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0b1f4d;text-shadow:none}
-body.lt #bted:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#fff}
-body.lt .pitch.edit .pd.ph .bust:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#fff}
-body.lt .bnc u:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.1)}
-body.lt .champ b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .ues button:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){border:1px solid rgba(11,31,77,0.132);background:rgba(11,31,77,0.034)}
-body.lt .evbig b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .evbar:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.085)}
-body.lt .evr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){border-bottom:1px solid rgba(11,31,77,0.055)}
-body.lt .evr.key span:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .evp:disabled:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.068);color:rgba(11,31,77,0.3)}
-body.lt .tag.evt:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .rku:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#1a7538}
-body.lt .bdtt small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7e6210}
-body.lt .bdtt b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .bdwin small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7e6210}
-body.lt .bdwin b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00;text-shadow:none}
-body.lt .bdwin span:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#1e325f}
-body.lt .bd2 h3:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7e6210}
-body.lt .bdr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.051)}
-body.lt .bdr .bdn small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#324672}
-body.lt .bdv:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.068)}
-body.lt .bdr.gold b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)),body.lt .bdr.gold .bdp:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .capov:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(235,240,250,0.9)}
-body.lt .capbox:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(160deg,#f2f6fa,#f5f8fb);border:1px solid rgba(11,31,77,0.11)}
-body.lt .caph small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .capc.big b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .capc em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#374b76}
-body.lt .cband:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){box-shadow:0 2px 6px rgba(11,31,77,0.16)}
-body.lt .trov:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:radial-gradient(ellipse at 50% 30%,rgba(250,245,235,0.92),rgba(249,251,253,0.96))}
-body.lt .trtt small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7e6210}
-body.lt .trtt b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00;text-shadow:none}
-body.lt .trname small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7e6210}
-body.lt .ttc b em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .ttcls:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#233764}
-body.lt .ttn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .ttst div:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.043)}
-body.lt .tws .tth em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .bdpr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.034)}
-body.lt .bdpr em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#233764}
-body.lt .bdpr.g span:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)),body.lt .bdpr.g b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .cr.nocl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:#f6f8fc;border:2px dashed rgba(11,31,77,0.22)}
-body.lt .ctbar i:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.085)}
-body.lt .ctr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.034)}
-body.lt .ctrole:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.085)}
-body.lt .tag.lnt:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#005bcc}
-body.lt .lnarr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:#f7f9fc}
-body.lt .lnwall:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(180deg,var(--c1),#f7f9fc)}
-body.lt .lntxt small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#005bcc}
-body.lt .clp.th-cl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(160deg,#ebeefa,#ebeefa)!important}
-body.lt .clp.th-el:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(160deg,#faf0eb,#f7f9fc)!important}
-body.lt .clp.th-ecl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(160deg,#ebfaf3,#ebfaf3)!important}
-body.lt .clp.th-cup:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(160deg,#faf6eb,#faf6eb)!important}
-body.lt .ctinfo span:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.051)}
-body.lt .ctinfo .idol:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .ciw.th-cl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(160deg,#ebeefa,#ebeefa)}
-body.lt .ciw.th-el:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(160deg,#faf0eb,#f7f9fc)}
-body.lt .ciw.th-ecl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(160deg,#ebfaf3,#ebfaf3)}
-body.lt .ciw.th-cup:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(160deg,#faf6eb,#faf6eb)}
-body.lt .ciw.th-lg:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(160deg,color-mix(in srgb,var(--lgc,#7b2cbf) 55%,#f6f8fb),#f6f8fb)}
-body.lt .cih small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#213562}
-body.lt .civs em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .cip:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.055)}
-body.lt .cip h4:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#213562}
-body.lt .cir i:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#374b76}
-body.lt .cir.on:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .cis small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#213562}
-body.lt .mll .mlr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){border-bottom:1px solid rgba(11,31,77,0.055)}
-body.lt .mll .mlr.nw b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0b1f4d}
-body.lt .mll .mlr b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#213562}
-body.lt .mll .mlr i:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .mlb:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0b1f4d}
-body.lt .note.trnote:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .lnarr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:radial-gradient(ellipse at 50% 30%,#f3f6fa,#f8f9fc 75%)}
-body.lt .lnwall:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 38%,#f6f9fc),#f6f9fc);box-shadow:inset 0 -40px 60px rgba(11,31,77,0.16)}
-body.lt .lnwall em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0b1f4d}
-body.lt .lnfloor:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(180deg,#f4f6fb,#f7f9fc)}
-body.lt .lntxt:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){text-shadow:none}
-body.lt .lnarr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *))::before{background:linear-gradient(100deg,rgba(248,250,252,0.9),rgba(11,31,77,0.0))}
-body.lt .vsx .mid .adt:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .vsx .mid .adt.up:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#1a7538}
-body.lt #msg.sm:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#fff}
-body.lt .divtg:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.068);color:#0b1f4d;border:1px solid rgba(11,31,77,0.176)}
-body.lt .divfate.up:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#1a7538}
-body.lt .divfate.dn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#cc0000}
-body.lt #divov:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#fff}
-body.lt .divbox:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:#f5f8fb;border:1px solid rgba(11,31,77,0.132)}
-body.lt .divrow:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.034)}
-body.lt .divl .up:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#1a7538}
-body.lt .divl .dn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#cc0000}
-body.lt .divpo span:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#004acc}
-body.lt .pkr .nint:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#cc0000}
-body.lt .nintc:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#1a7538}
+body.lt #ui:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:radial-gradient(120% 90% at 80% 0%,rgba(239,243,249,0.9),transparent 60%),linear-gradient(90deg,rgba(248,250,252,0.94),rgba(248,250,252,0.9) 55%,rgba(11,31,77,0.1)),linear-gradient(0deg,rgba(248,250,252,0.9),rgba(11,31,77,0.0) 45%)}
+body.lt #ui.pause:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(248,250,252,0.9)}
+body.lt .back:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){border:1px solid rgba(11,31,77,0.154);background:linear-gradient(180deg,#eff3f9,#f4f7fb);box-shadow:inset 0 1px 0 rgba(255,255,255,0.1)}
+body.lt .btn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){border:1px solid rgba(11,31,77,0.154);background:linear-gradient(180deg,#eff3f9,#f4f7fb);color:#0b1f4d;box-shadow:inset 0 1px 0 rgba(255,255,255,0.12),0 6px 16px rgba(11,31,77,0.128)}
+body.lt .btn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *))::after{background:linear-gradient(105deg,transparent 35%,rgba(11,31,77,0.136) 50%,transparent 65%)}
+body.lt .btn:hover:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)),body.lt .btn:focus-visible:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){box-shadow:0 0 0 2px rgba(255,210,63,.3),0 8px 22px rgba(11,31,77,0.16)}
+body.lt .btn.p:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){border-color:rgba(11,31,77,0.22)}
+body.lt .btn.p:hover:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)),body.lt .btn.p:focus-visible:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){box-shadow:0 0 0 3px rgba(255,255,255,0.45),0 10px 26px rgba(255,186,0,.35)}
+body.lt .btn.ghost:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.034)}
+body.lt .btn.red:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(180deg,#eff3f9,#f4f7fb)}
+body.lt .pnl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(160deg,rgba(242,245,250,0.9),rgba(246,249,252,0.9));box-shadow:inset 0 1px 0 rgba(255,255,255,0.06)}
+body.lt .pgc button:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.076)}
+body.lt .lr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.03)}
+body.lt .pgb>.lr:nth-child(even):not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.06)}
+body.lt .seg:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.07)}
+body.lt .seg button.sel:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){box-shadow:0 2px 8px rgba(11,31,77,0.12)}
+body.lt .spn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.062)}
+body.lt .spv i:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){box-shadow:0 0 0 2px rgba(255,255,255,0.25)}
+body.lt .spb:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.085);color:#0b1f4d}
+body.lt .fld:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.062)}
+body.lt .fld input:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.068);color:#0b1f4d}
+body.lt .fl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){box-shadow:0 0 0 2px rgba(11,31,77,0.14)}
+body.lt .cr.flg svg:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){box-shadow:0 0 0 1px rgba(255,255,255,0.25)}
+body.lt .verdict.bad:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#cc0000}
+body.lt .tile:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(155deg,rgba(242,245,250,0.94),rgba(247,249,252,0.96))}
+body.lt .tile:hover:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)),body.lt .tile:focus-visible:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){box-shadow:0 10px 30px rgba(11,31,77,0.16),0 0 0 1px var(--c)}
+body.lt .ovb b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0b1f4d}
+body.lt .cgrid .pi:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.066)}
+body.lt .cgrid .pi.sel:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0b1f4d}
+body.lt .gi:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:#f9fbfd}
+body.lt .photo:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:#f9fbfd}
+body.lt .onav button:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.034)}
+body.lt .cg:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.066)}
+body.lt .kb b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.102)}
+body.lt .htabs:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.07)}
+body.lt .htabs button.sel:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){box-shadow:0 2px 8px rgba(11,31,77,0.12)}
+body.lt .pinfo .up:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#1a7538}
+body.lt .val:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#1a7538}
+body.lt .xp:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.102)}
+body.lt .conf b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0b1f4d}
+body.lt .stats div:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.055)}
+body.lt .bars small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0b1f4d}
+body.lt .cd:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.048)}
+body.lt .cd.mx:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.068)}
+body.lt .pd i:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){box-shadow:0 2px 6px rgba(11,31,77,0.16)}
+body.lt .pd small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){text-shadow:none}
+body.lt .nb:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.043)}
+body.lt .nb.tk:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:#f1f4fa}
+body.lt .mt:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.066)}
+body.lt .modal:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.1)}
+body.lt .ovl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(248,250,252,0.96)}
+body.lt #rtf i:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#fff}
+body.lt .rlog>div:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.034)}
+body.lt .rlog .up b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#1a7538}
+body.lt .rlog .dn b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#cc0000}
+body.lt .rsum span:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.051)}
+body.lt .rsum .up:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#007a27}
+body.lt .rsum .dn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#cc0000}
+body.lt .ccx:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.085)}
+body.lt .tag.dn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)),body.lt small.dn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)),body.lt .pinfo small.dn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#cc0000}
+body.lt .bidm.ok:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#007a28}
+body.lt .bidm.no:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#cc0000}
+body.lt .cvb b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#1a7538}
+body.lt .oa.up:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#1a7538}
+body.lt .oa.dn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#cc0000}
+body.lt #uclv:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#fff}
+body.lt .clh.sm small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0031cc}
+body.lt .clp:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(160deg,rgba(30,50,140,.55),rgba(11,31,77,0.1))!important}
+body.lt .kog .win:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#1a7538}
+body.lt .lut:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(160deg,rgba(11,31,77,0.068),rgba(11,31,77,0.017));border:1px solid rgba(11,31,77,0.132)}
+body.lt .luh small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0031cc}
+body.lt .lut li i:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .luv b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .luv small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0031cc}
+body.lt .pskip:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:rgba(11,31,77,0.65)}
+body.lt .spm:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0031cc}
+body.lt .cd .dr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .drc .dri.me:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .drow:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.043)}
+body.lt .drow em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0031cc}
+body.lt .bnw:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(160deg,#f3f6fa,#f5f8fb);border:1px solid rgba(11,31,77,0.132);box-shadow:0 20px 60px rgba(11,31,77,0.16)}
+body.lt .bnw small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#364a76}
+body.lt .advbar:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.085)}
+body.lt .advl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:radial-gradient(ellipse at center,#f3f6fa,#f7f9fc)}
+body.lt .advc small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#364a76}
+body.lt .advball:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){box-shadow:inset -6px -6px 0 rgba(11,31,77,0.048)}
+body.lt .advball:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)):after{background:#f6f9fc}
+body.lt #arr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#fff}
+body.lt .arrw:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#fff}
+body.lt .pfn small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .pfr small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#3f537f}
+body.lt .ppos:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.085)}
+body.lt .pag h4:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#213562}
+body.lt .pat span:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#2b3f6b}
+body.lt .pat i:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.085)}
+body.lt .trb .ico:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#1a7538}
+body.lt .trdone .ico:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#1a7538}
+body.lt .trdone b.up:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)),body.lt .trsum b.up:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#1a7538}
+body.lt .trit:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.043)}
+body.lt .trit>b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .trit small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#364a76}
+body.lt .trsum small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#364a76}
+body.lt #trn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#fff}
+body.lt .trhud:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#fff}
+body.lt .trbox:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(247,249,252,0.9);border:1px solid rgba(11,31,77,0.154)}
+body.lt .trbox>b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .trbox small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#364a76}
+body.lt .bnc:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){border:1px solid rgba(11,31,77,0.132);background:rgba(11,31,77,0.043);color:#0b1f4d}
+body.lt .bnc b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .bnc small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#364a76}
+body.lt .tsl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){border-bottom:1px solid rgba(11,31,77,0.055)}
+body.lt .tsl span small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#3f537f}
+body.lt .tsl b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .ngrid .nc:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){border:1px solid rgba(11,31,77,0.11);background:rgba(11,31,77,0.043);color:#0b1f4d}
+body.lt .ngrid .nc small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#364a76}
+body.lt .lgar:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){border:1px solid rgba(11,31,77,0.165);background:rgba(11,31,77,0.051);color:#0b1f4d}
+body.lt .lgbig:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:radial-gradient(circle at 50% 40%,rgba(11,31,77,0.085),transparent 70%);color:#0b1f4d}
+body.lt .lgbig small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#364a76}
+body.lt .lgdots i:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.14)}
+body.lt .pkr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){border:1px solid rgba(11,31,77,0.11);background:rgba(11,31,77,0.043);color:#0b1f4d}
+body.lt .pkr em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .xclose:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){border:1px solid rgba(11,31,77,0.154);color:#cc0000}
+body.lt #cfm:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.1)}
+body.lt .cfb:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(160deg,#f3f6fa,#f5f8fb);border:1px solid rgba(11,31,77,0.154)}
+body.lt .cfb p:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#2b3f6b}
+body.lt .mth:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#3f537f}
+body.lt .mtr:nth-child(odd):not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.025)}
+body.lt .hpg h4:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#213562}
+body.lt .pdm small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#364a76}
+body.lt .pdm em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .pdl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#2b3f6b}
+body.lt .pdl em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0b1f4d}
+body.lt .hdots i:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.14)}
+body.lt .hnw small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#3f537f}
+body.lt #advx:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:radial-gradient(ellipse at center,rgba(243,246,250,0.96),rgba(248,250,252,0.98))}
+body.lt .axstrip i:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.068)}
+body.lt .axstrip i small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#364a76}
+body.lt .axstrip i.on small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0b1f4d}
+body.lt .axnext:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#213562}
+body.lt .adt.up:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#1a7538}
+body.lt .advb .ico:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt #bA:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#fff}
+body.lt .lud .bust:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#fff}
+body.lt .lud u:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)),body.lt .lub u:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#fff}
+body.lt .lbn h4:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#213562}
+body.lt .hlr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){border:1px solid rgba(11,31,77,0.088);background:rgba(11,31,77,0.043);color:#0b1f4d}
+body.lt .hlr em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .hlr small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#364a76}
+body.lt .hlr i:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .str span:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.051)}
+body.lt .str small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0b1f4d;text-shadow:none}
+body.lt #bted:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#fff}
+body.lt .pitch.edit .pd.ph .bust:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#fff}
+body.lt .bnc u:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.1)}
+body.lt .champ b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .ues button:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){border:1px solid rgba(11,31,77,0.132);background:rgba(11,31,77,0.034)}
+body.lt .evbig b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .evbar:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.085)}
+body.lt .evr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){border-bottom:1px solid rgba(11,31,77,0.055)}
+body.lt .evr.key span:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .evp:disabled:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.068);color:rgba(11,31,77,0.3)}
+body.lt .tag.evt:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .rku:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#1a7538}
+body.lt .bdtt small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7e6210}
+body.lt .bdtt b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .bdwin small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7e6210}
+body.lt .bdwin b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00;text-shadow:none}
+body.lt .bdwin span:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#1e325f}
+body.lt .bd2 h3:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7e6210}
+body.lt .bdr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.051)}
+body.lt .bdr .bdn small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#324672}
+body.lt .bdv:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.068)}
+body.lt .bdr.gold b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)),body.lt .bdr.gold .bdp:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .capov:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(235,240,250,0.9)}
+body.lt .capbox:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(160deg,#f2f6fa,#f5f8fb);border:1px solid rgba(11,31,77,0.11)}
+body.lt .caph small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .capc.big b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .capc em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#374b76}
+body.lt .cband:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){box-shadow:0 2px 6px rgba(11,31,77,0.16)}
+body.lt .trov:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:radial-gradient(ellipse at 50% 30%,rgba(250,245,235,0.92),rgba(249,251,253,0.96))}
+body.lt .trtt small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7e6210}
+body.lt .trtt b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00;text-shadow:none}
+body.lt .trname small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7e6210}
+body.lt .ttc b em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .ttcls:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#233764}
+body.lt .ttn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .ttst div:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.043)}
+body.lt .tws .tth em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .bdpr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.034)}
+body.lt .bdpr em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#233764}
+body.lt .bdpr.g span:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)),body.lt .bdpr.g b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .cr.nocl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:#f6f8fc;border:2px dashed rgba(11,31,77,0.22)}
+body.lt .ctbar i:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.085)}
+body.lt .ctr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.034)}
+body.lt .ctrole:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.085)}
+body.lt .tag.lnt:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#005bcc}
+body.lt .lnarr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:#f7f9fc}
+body.lt .lnwall:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(180deg,var(--c1),#f7f9fc)}
+body.lt .lntxt small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#005bcc}
+body.lt .clp.th-cl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(160deg,#ebeefa,#ebeefa)!important}
+body.lt .clp.th-el:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(160deg,#faf0eb,#f7f9fc)!important}
+body.lt .clp.th-ecl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(160deg,#ebfaf3,#ebfaf3)!important}
+body.lt .clp.th-cup:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(160deg,#faf6eb,#faf6eb)!important}
+body.lt .ctinfo span:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.051)}
+body.lt .ctinfo .idol:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .ciw.th-cl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(160deg,#ebeefa,#ebeefa)}
+body.lt .ciw.th-el:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(160deg,#faf0eb,#f7f9fc)}
+body.lt .ciw.th-ecl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(160deg,#ebfaf3,#ebfaf3)}
+body.lt .ciw.th-cup:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(160deg,#faf6eb,#faf6eb)}
+body.lt .ciw.th-lg:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(160deg,color-mix(in srgb,var(--lgc,#7b2cbf) 55%,#f6f8fb),#f6f8fb)}
+body.lt .cih small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#213562}
+body.lt .civs em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .cip:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.055)}
+body.lt .cip h4:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#213562}
+body.lt .cir i:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#374b76}
+body.lt .cir.on:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .cis small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#213562}
+body.lt .mll .mlr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){border-bottom:1px solid rgba(11,31,77,0.055)}
+body.lt .mll .mlr.nw b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0b1f4d}
+body.lt .mll .mlr b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#213562}
+body.lt .mll .mlr i:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .mlb:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0b1f4d}
+body.lt .note.trnote:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .lnarr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:radial-gradient(ellipse at 50% 30%,#f3f6fa,#f8f9fc 75%)}
+body.lt .lnwall:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 38%,#f6f9fc),#f6f9fc);box-shadow:inset 0 -40px 60px rgba(11,31,77,0.16)}
+body.lt .lnwall em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0b1f4d}
+body.lt .lnfloor:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(180deg,#f4f6fb,#f7f9fc)}
+body.lt .lntxt:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){text-shadow:none}
+body.lt .lnarr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *))::before{background:linear-gradient(100deg,rgba(248,250,252,0.9),rgba(11,31,77,0.0))}
+body.lt .vsx .mid .adt:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .vsx .mid .adt.up:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#1a7538}
+body.lt #msg.sm:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#fff}
+body.lt .divtg:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.068);color:#0b1f4d;border:1px solid rgba(11,31,77,0.176)}
+body.lt .divfate.up:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#1a7538}
+body.lt .divfate.dn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#cc0000}
+body.lt #divov:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#fff}
+body.lt .divbox:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:#f5f8fb;border:1px solid rgba(11,31,77,0.132)}
+body.lt .divrow:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.034)}
+body.lt .divl .up:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#1a7538}
+body.lt .divl .dn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#cc0000}
+body.lt .divpo span:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#004acc}
+body.lt .pkr .nint:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#cc0000}
+body.lt .nintc:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#1a7538}
 /* css/theme.css */
-body.lt .pnl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){box-shadow:inset 0 1px 0 rgba(255,255,255,0.07),inset 0 0 0 1px rgba(255,255,255,0.015),0 10px 28px rgba(11,31,77,0.112)}
-body.lt .ph:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#374b76}
-body.lt .note:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#3a4e7a}
-body.lt .bar h2:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){text-shadow:none}
-body.lt .back:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(180deg,#eef2f9,#f4f7fb);box-shadow:inset 0 1px 0 rgba(255,255,255,0.12),0 4px 12px rgba(11,31,77,0.14)}
-body.lt .logo:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){text-shadow:none}
-body.lt .btn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(180deg,#eef2f9,#f4f6fb)}
-body.lt .btn.p:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){text-shadow:none}
-body.lt .seg:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)),body.lt .htabs:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(180deg,rgba(11,31,77,0.084),rgba(11,31,77,0.053))}
-body.lt .seg button.sel:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)),body.lt .htabs button.sel:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)),body.lt .onav button.sel:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){box-shadow:0 2px 10px rgba(11,31,77,0.14),inset 0 -2px 0 var(--acc)}
-body.lt .onav button:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(180deg,rgba(11,31,77,0.051),rgba(11,31,77,0.017))}
-body.lt .spn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)),body.lt .fld:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(180deg,rgba(11,31,77,0.075),rgba(11,31,77,0.048))}
-body.lt .spb:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(180deg,rgba(11,31,77,0.119),rgba(11,31,77,0.051));box-shadow:inset 0 1px 0 rgba(255,255,255,0.1)}
-body.lt .lr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.03)}
-body.lt .lr:nth-child(even):not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.047)}
-body.lt .tile:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(158deg,rgba(241,244,250,0.95),rgba(247,249,252,0.97));box-shadow:inset 0 1px 0 rgba(255,255,255,0.07),0 12px 28px rgba(11,31,77,0.128)}
-body.lt .tile .tt b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){text-shadow:none}
-body.lt #toast:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){box-shadow:0 10px 30px rgba(11,31,77,0.16);border:1px solid rgba(11,31,77,0.018)}
-body.lt .modal .pnl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){box-shadow:0 24px 60px rgba(11,31,77,0.16),inset 0 1px 0 rgba(255,255,255,0.08)}
-body.lt #ui.load:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#fff}
-body.lt .capbox:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){box-shadow:0 24px 60px rgba(11,31,77,0.16),inset 0 1px 0 rgba(255,255,255,0.08)}
-body.lt .celgrid button:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(180deg,rgba(11,31,77,0.06),rgba(11,31,77,0.017))}
+body.lt .pnl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){box-shadow:inset 0 1px 0 rgba(255,255,255,0.07),inset 0 0 0 1px rgba(255,255,255,0.015),0 10px 28px rgba(11,31,77,0.112)}
+body.lt .ph:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#374b76}
+body.lt .note:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#3a4e7a}
+body.lt .bar h2:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){text-shadow:none}
+body.lt .back:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(180deg,#eef2f9,#f4f7fb);box-shadow:inset 0 1px 0 rgba(255,255,255,0.12),0 4px 12px rgba(11,31,77,0.14)}
+body.lt .logo:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){text-shadow:none}
+body.lt .btn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(180deg,#eef2f9,#f4f6fb)}
+body.lt .btn.p:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){text-shadow:none}
+body.lt .seg:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)),body.lt .htabs:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(180deg,rgba(11,31,77,0.084),rgba(11,31,77,0.053))}
+body.lt .seg button.sel:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)),body.lt .htabs button.sel:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)),body.lt .onav button.sel:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){box-shadow:0 2px 10px rgba(11,31,77,0.14),inset 0 -2px 0 var(--acc)}
+body.lt .onav button:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(180deg,rgba(11,31,77,0.051),rgba(11,31,77,0.017))}
+body.lt .spn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)),body.lt .fld:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(180deg,rgba(11,31,77,0.075),rgba(11,31,77,0.048))}
+body.lt .spb:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(180deg,rgba(11,31,77,0.119),rgba(11,31,77,0.051));box-shadow:inset 0 1px 0 rgba(255,255,255,0.1)}
+body.lt .lr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.03)}
+body.lt .lr:nth-child(even):not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.047)}
+body.lt .tile:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(158deg,rgba(241,244,250,0.95),rgba(247,249,252,0.97));box-shadow:inset 0 1px 0 rgba(255,255,255,0.07),0 12px 28px rgba(11,31,77,0.128)}
+body.lt .tile .tt b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){text-shadow:none}
+body.lt #toast:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){box-shadow:0 10px 30px rgba(11,31,77,0.16);border:1px solid rgba(11,31,77,0.018)}
+body.lt .modal .pnl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){box-shadow:0 24px 60px rgba(11,31,77,0.16),inset 0 1px 0 rgba(255,255,255,0.08)}
+body.lt #ui.load:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#fff}
+body.lt .capbox:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){box-shadow:0 24px 60px rgba(11,31,77,0.16),inset 0 1px 0 rgba(255,255,255,0.08)}
+body.lt .celgrid button:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(180deg,rgba(11,31,77,0.06),rgba(11,31,77,0.017))}
 /* css/fifa.css */
-body.lt .fci:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(90deg,rgba(11,31,77,0.085),rgba(11,31,77,0.034));border:1px solid rgba(11,31,77,0.154);color:#0b1f4d}
-body.lt .htabs.fnav:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(180deg,rgba(11,31,77,0.043),rgba(11,31,77,0.009));border-bottom:1px solid rgba(11,31,77,0.088)}
-body.lt .htabs.fnav button:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:rgba(11,31,77,0.62)}
-body.lt .htabs.fnav button.sel:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0b1f4d}
-body.lt .htabs.fnav button:hover:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0b1f4d}
-body.lt .fsub button:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){border:1px solid rgba(11,31,77,0.176);background:rgba(11,31,77,0.043);color:rgba(11,31,77,0.8)}
-body.lt .nintc.zero:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#cc0000}
-body.lt .rpcl i:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#785f02}
-body.lt .luinfo:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:rgba(11,31,77,0.8)}
-body.lt .luinfo b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0b1f4d}
-body.lt .luinfo .lcap:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .trs:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.043)}
-body.lt .trs.now b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#1a7538}
-body.lt .trs.miss b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#cc0000}
-body.lt .trs .up:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#1a7538}
-body.lt .trs .dn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#cc0000}
-body.lt .trnote.today:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#1a7538}
-body.lt .cpki:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){border:1px solid rgba(11,31,77,0.132);background:rgba(11,31,77,0.034);color:#0b1f4d}
-body.lt .cpkbtn.need:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#785f02}
-body.lt .optov:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(235,240,250,0.9)}
-body.lt .optbox:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(180deg,#f4f7fb,#f6f8fc);border:1px solid rgba(11,31,77,0.132);box-shadow:0 20px 60px rgba(11,31,77,0.16)}
-body.lt .opth:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){border-bottom:1px solid rgba(11,31,77,0.088)}
-body.lt .opth b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0b1f4d}
-body.lt .optx:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){border:1px solid rgba(11,31,77,0.22);background:rgba(11,31,77,0.051);color:#0b1f4d}
-body.lt .optl h4:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#785f02}
-body.lt .opti:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){border:1px solid rgba(11,31,77,0.11);background:rgba(11,31,77,0.034);color:#142856}
-body.lt .spclist:active:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.068)}
-body.lt .spdd:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#785f02}
-body.lt .celli:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){border:1px solid rgba(11,31,77,0.11);background:linear-gradient(180deg,rgba(11,31,77,0.06),rgba(11,31,77,0.017));color:#142856}
-body.lt .celtx b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0b1f4d}
-body.lt .celtx small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#324672}
-body.lt .celli.sel .celtx b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#785f02}
-body.lt .celnw:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#1a7538}
-body.lt .msh:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#324672}
-body.lt .msh b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){text-shadow:none}
-body.lt .msbar:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#fff}
-body.lt .msr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#233764}
-body.lt .msr b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#465a85}
-body.lt .msr b.win:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0b1f4d}
-body.lt .mct:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){box-shadow:0 3px 10px rgba(11,31,77,0.16)}
-body.lt .edart:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:rgba(11,31,77,0.22)}
-body.lt .edcnt:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#785f02}
-body.lt .btn.danger:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#cc0000}
-body.lt .edlgs button:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){border:1px solid rgba(11,31,77,0.132);background:rgba(11,31,77,0.034);color:#445f88}
-body.lt .edtm:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){border:1px solid rgba(11,31,77,0.11);background:rgba(11,31,77,0.034);color:#142856}
-body.lt .edl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#324672}
-body.lt .edi:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){border:1px solid rgba(11,31,77,0.176);background:rgba(11,31,77,0.1);color:#0b1f4d}
-body.lt .edkits small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#324672}
-body.lt .edc:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){box-shadow:0 0 0 2px rgba(255,255,255,0.25)}
-body.lt .edrow:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.03);color:#142856}
-body.lt .edrow em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#785f02}
-body.lt .edrow.cr em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#07734f}
-body.lt .ednum:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){border:1px solid rgba(11,31,77,0.176);background:rgba(11,31,77,0.1);color:#0b1f4d}
-body.lt .edps:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#465a85}
-body.lt .edov:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#785f02}
-body.lt .edb:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){border:1px solid rgba(11,31,77,0.154);background:rgba(11,31,77,0.051);color:#0b1f4d}
-body.lt .edovv:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#785f02}
-body.lt .btn.dec:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0b1f4d;background:linear-gradient(120deg,rgba(var(--bk),.24),rgba(var(--bk),.05) 48%,rgba(11,31,77,0.017)),linear-gradient(180deg,#f2f5fa,#f5f8fb);box-shadow:0 7px 20px rgba(11,31,77,0.152),inset 0 1px 0 rgba(255,255,255,0.09)}
-body.lt .btn.dec:hover:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)),body.lt .btn.dec:focus-visible:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){box-shadow:0 0 0 2px rgba(var(--bk),.35),0 9px 24px rgba(11,31,77,0.16)}
-body.lt .btn.dec .bbg:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0b1f4d;box-shadow:0 4px 12px rgba(11,31,77,0.16),inset 0 1px 0 rgba(255,255,255,0.4),inset 0 -2px 0 rgba(11,31,77,0.072)}
-body.lt .btn.dec .tx small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:rgba(11,31,77,0.74)}
-body.lt .btn.dec.p:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){border-color:rgba(11,31,77,0.22)}
-body.lt .btn.dec.p .bbg:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:linear-gradient(155deg,#faf6eb,#faf6eb);color:#7a5c00;box-shadow:0 4px 10px rgba(11,31,77,0.12)}
-body.lt .btn.dec.danger:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)),body.lt .btn.dec.red:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#cc0000}
-body.lt .pkside:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:#f6f8fc}
-body.lt .tinfo:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#fff}
-body.lt .titot:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#fff}
-body.lt .trfl em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0b1f4d}
-body.lt .trfl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#364a76}
-body.lt .trf0:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#3f537e}
-body.lt .nxw:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#364a76}
-body.lt .nxk b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0b1f4d}
-body.lt .nx-train b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#17783f}
-body.lt .nx-cl b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0043cc}
-body.lt .perd:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.051)}
-body.lt .perc i.up:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#167943}
-body.lt .perc i.dn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#cc1500}
-body.lt .ovbig b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#7a5e00}
-body.lt .ovps b.up:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#167943}
-body.lt .ovps b.dn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#cc1500}
-body.lt .lnk:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){color:#0054cc}
-body.lt .pfbody span:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *)){background:rgba(11,31,77,0.051)}
+body.lt .fci:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(90deg,rgba(11,31,77,0.085),rgba(11,31,77,0.034));border:1px solid rgba(11,31,77,0.154);color:#0b1f4d}
+body.lt .htabs.fnav:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(180deg,rgba(11,31,77,0.043),rgba(11,31,77,0.009));border-bottom:1px solid rgba(11,31,77,0.088)}
+body.lt .htabs.fnav button:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:rgba(11,31,77,0.62)}
+body.lt .htabs.fnav button.sel:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0b1f4d}
+body.lt .htabs.fnav button:hover:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0b1f4d}
+body.lt .fsub button:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){border:1px solid rgba(11,31,77,0.176);background:rgba(11,31,77,0.043);color:rgba(11,31,77,0.8)}
+body.lt .nintc.zero:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#cc0000}
+body.lt .rpcl i:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#785f02}
+body.lt .luinfo:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:rgba(11,31,77,0.8)}
+body.lt .luinfo b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0b1f4d}
+body.lt .luinfo .lcap:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .trs:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.043)}
+body.lt .trs.now b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#1a7538}
+body.lt .trs.miss b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#cc0000}
+body.lt .trs .up:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#1a7538}
+body.lt .trs .dn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#cc0000}
+body.lt .trnote.today:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#1a7538}
+body.lt .cpki:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){border:1px solid rgba(11,31,77,0.132);background:rgba(11,31,77,0.034);color:#0b1f4d}
+body.lt .cpkbtn.need:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#785f02}
+body.lt .optov:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(235,240,250,0.9)}
+body.lt .optbox:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(180deg,#f4f7fb,#f6f8fc);border:1px solid rgba(11,31,77,0.132);box-shadow:0 20px 60px rgba(11,31,77,0.16)}
+body.lt .opth:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){border-bottom:1px solid rgba(11,31,77,0.088)}
+body.lt .opth b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0b1f4d}
+body.lt .optx:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){border:1px solid rgba(11,31,77,0.22);background:rgba(11,31,77,0.051);color:#0b1f4d}
+body.lt .optl h4:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#785f02}
+body.lt .opti:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){border:1px solid rgba(11,31,77,0.11);background:rgba(11,31,77,0.034);color:#142856}
+body.lt .spclist:active:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.068)}
+body.lt .spdd:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#785f02}
+body.lt .celli:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){border:1px solid rgba(11,31,77,0.11);background:linear-gradient(180deg,rgba(11,31,77,0.06),rgba(11,31,77,0.017));color:#142856}
+body.lt .celtx b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0b1f4d}
+body.lt .celtx small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#324672}
+body.lt .celli.sel .celtx b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#785f02}
+body.lt .celnw:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#1a7538}
+body.lt .msh:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#324672}
+body.lt .msh b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){text-shadow:none}
+body.lt .msbar:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#fff}
+body.lt .msr:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#233764}
+body.lt .msr b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#465a85}
+body.lt .msr b.win:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0b1f4d}
+body.lt .mct:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){box-shadow:0 3px 10px rgba(11,31,77,0.16)}
+body.lt .edart:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:rgba(11,31,77,0.22)}
+body.lt .edcnt:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#785f02}
+body.lt .btn.danger:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#cc0000}
+body.lt .edlgs button:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){border:1px solid rgba(11,31,77,0.132);background:rgba(11,31,77,0.034);color:#445f88}
+body.lt .edtm:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){border:1px solid rgba(11,31,77,0.11);background:rgba(11,31,77,0.034);color:#142856}
+body.lt .edl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#324672}
+body.lt .edi:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){border:1px solid rgba(11,31,77,0.176);background:rgba(11,31,77,0.1);color:#0b1f4d}
+body.lt .edkits small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#324672}
+body.lt .edc:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){box-shadow:0 0 0 2px rgba(255,255,255,0.25)}
+body.lt .edrow:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.03);color:#142856}
+body.lt .edrow em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#785f02}
+body.lt .edrow.cr em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#07734f}
+body.lt .ednum:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){border:1px solid rgba(11,31,77,0.176);background:rgba(11,31,77,0.1);color:#0b1f4d}
+body.lt .edps:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#465a85}
+body.lt .edov:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#785f02}
+body.lt .edb:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){border:1px solid rgba(11,31,77,0.154);background:rgba(11,31,77,0.051);color:#0b1f4d}
+body.lt .edovv:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#785f02}
+body.lt .btn.dec:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0b1f4d;background:linear-gradient(120deg,rgba(var(--bk),.24),rgba(var(--bk),.05) 48%,rgba(11,31,77,0.017)),linear-gradient(180deg,#f2f5fa,#f5f8fb);box-shadow:0 7px 20px rgba(11,31,77,0.152),inset 0 1px 0 rgba(255,255,255,0.09)}
+body.lt .btn.dec:hover:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)),body.lt .btn.dec:focus-visible:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){box-shadow:0 0 0 2px rgba(var(--bk),.35),0 9px 24px rgba(11,31,77,0.16)}
+body.lt .btn.dec .bbg:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0b1f4d;box-shadow:0 4px 12px rgba(11,31,77,0.16),inset 0 1px 0 rgba(255,255,255,0.4),inset 0 -2px 0 rgba(11,31,77,0.072)}
+body.lt .btn.dec .tx small:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:rgba(11,31,77,0.74)}
+body.lt .btn.dec.p:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){border-color:rgba(11,31,77,0.22)}
+body.lt .btn.dec.p .bbg:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:linear-gradient(155deg,#faf6eb,#faf6eb);color:#7a5c00;box-shadow:0 4px 10px rgba(11,31,77,0.12)}
+body.lt .btn.dec.danger:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)),body.lt .btn.dec.red:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#cc0000}
+body.lt .pkside:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:#f6f8fc}
+body.lt .tinfo:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#fff}
+body.lt .titot:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#fff}
+body.lt .trfl em:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0b1f4d}
+body.lt .trfl:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#364a76}
+body.lt .trf0:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#3f537e}
+body.lt .nxw:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#364a76}
+body.lt .nxk b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0b1f4d}
+body.lt .nx-train b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#17783f}
+body.lt .nx-cl b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0043cc}
+body.lt .perd:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.051)}
+body.lt .perc i.up:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#167943}
+body.lt .perc i.dn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#cc1500}
+body.lt .ovbig b:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#7a5e00}
+body.lt .ovps b.up:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#167943}
+body.lt .ovps b.dn:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#cc1500}
+body.lt .lnk:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){color:#0054cc}
+body.lt .pfbody span:not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *,#tmov *,#kitsel *)){background:rgba(11,31,77,0.051)}
