@@ -1,0 +1,39 @@
+/* SoccerGame — parte 22: rolagem com o dedo (vertical para listas, lateral para grades de times e abas) */
+
+/* listas de linhas: uma coluna que rola para cima e para baixo, cabeçalho parado em cima */
+.pg.sy .pgb{overflow-y:auto!important;overflow-x:hidden;grid-auto-flow:row!important;grid-template-rows:none!important;grid-template-columns:minmax(0,1fr)!important;
+ align-content:start;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:5px;scroll-behavior:auto}
+.pg.sy .lhh{grid-template-columns:minmax(0,1fr)!important;padding-right:5px}
+.pg.sy .lhh>.lr:nth-child(2){display:none!important}
+/* grades de times/cartões: deslizam para os lados */
+.pg.sx .pgb{overflow-x:auto!important;overflow-y:hidden;grid-auto-flow:column!important;grid-template-rows:repeat(var(--sxr,3),max-content)!important;grid-template-columns:none!important;
+ grid-auto-columns:minmax(66px,72px);align-content:start;justify-content:start;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:6px;scroll-snap-type:x proximity}
+.pg.sx .pgb>.pi{scroll-snap-align:start}
+.pgc{display:none!important}
+/* sombra suave na borda indicando que tem mais conteúdo */
+.pg.sy.more{position:relative}
+.pg.sy.more::after{content:'';position:absolute;left:0;right:6px;bottom:0;height:16px;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.18),transparent);border-radius:0 0 10px 10px}
+body.lt .pg.sy.more::after{background:linear-gradient(0deg,rgba(11,31,77,.10),transparent)}
+.pg.sx.more{position:relative}
+.pg.sx.more::after{content:'';position:absolute;top:0;bottom:6px;right:0;width:18px;pointer-events:none;background:linear-gradient(270deg,rgba(0,0,0,.2),transparent)}
+body.lt .pg.sx.more::after{background:linear-gradient(270deg,rgba(11,31,77,.10),transparent)}
+
+/* outras áreas que passam a rolar */
+.lbl,.lutp .lbl{overflow-y:auto!important;overscroll-behavior:contain;padding-right:3px}
+.fsub,.cmcs,.cmprs{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;overscroll-behavior-x:contain}
+.cmog{grid-auto-flow:row}
+.cmpol{overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
+
+/* barras de rolagem finas e visíveis */
+.pg.sy .pgb,.pg.sx .pgb,.lbl,.pklist,.cmpol,.fsub,.cmcs,.cmprs{scrollbar-width:thin;scrollbar-color:rgba(120,160,230,.6) rgba(255,255,255,.06)}
+.pg.sy .pgb::-webkit-scrollbar,.lbl::-webkit-scrollbar,.pklist::-webkit-scrollbar,.cmpol::-webkit-scrollbar{width:5px}
+.pg.sx .pgb::-webkit-scrollbar,.fsub::-webkit-scrollbar,.cmcs::-webkit-scrollbar,.cmprs::-webkit-scrollbar{height:3px}
+.pg.sy .pgb::-webkit-scrollbar-track,.pg.sx .pgb::-webkit-scrollbar-track,.lbl::-webkit-scrollbar-track,.pklist::-webkit-scrollbar-track,.cmpol::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:9px}
+.pg.sy .pgb::-webkit-scrollbar-thumb,.pg.sx .pgb::-webkit-scrollbar-thumb,.lbl::-webkit-scrollbar-thumb,.pklist::-webkit-scrollbar-thumb,.cmpol::-webkit-scrollbar-thumb,
+.fsub::-webkit-scrollbar-thumb,.cmcs::-webkit-scrollbar-thumb,.cmprs::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#5aa0ff,#2f6fe0);border-radius:9px}
+body.lt .pg.sy .pgb::-webkit-scrollbar-track,body.lt .pg.sx .pgb::-webkit-scrollbar-track,body.lt .lbl::-webkit-scrollbar-track,body.lt .pklist::-webkit-scrollbar-track,body.lt .cmpol::-webkit-scrollbar-track{background:rgba(11,31,77,.07)}
+body.dk[data-th="el"] .pg .pgb::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#ffa04d,#e35d12)}
+body.dk[data-th="ecl"] .pg .pgb::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#7dff9c,#00a843)}
+/* Champions/copas dentro da página de Competições: o painel interno ocupa o espaço e a lista rola */
+.cmpm>.pnl{flex:1;min-height:0;display:flex;flex-direction:column;padding:0!important;margin:0;background:none!important;border:0!important;box-shadow:none!important}
+.cmpm>.pnl::before{display:none!important}
