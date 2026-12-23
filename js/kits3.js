@@ -4,26 +4,26 @@
 // Padrões: plain, vstripes (listras), pin (listras finas), hoops (faixas), thoops (faixas finas), halves (metades),
 // diag, band (faixa no peito), cband (faixa central), cross, sash (faixa diagonal), checks (xadrez), sleeves (mangas), fade (degradê)
 const KIT3={
- // Premier League
- ARS:['#e30613 #ffffff sleeves #ffffff #ffffff','#1b2a4a #f2c12e diag #1b2a4a #1b2a4a','#f3e7a1 #1b2a4a plain #f3e7a1 #f3e7a1'],
- AVL:['#670e36 #95bfe5 sleeves #ffffff #95bfe5',null,'#a9d4ef #670e36 plain #a9d4ef #a9d4ef'],
- BOU:['#da291c #111111 vstripes #111111 #111111','#5b2a86 #ffffff diag #5b2a86 #5b2a86','#efe8d4 #1b2a4a plain #1b2a4a #efe8d4'],
+ // Premier League (camisa, detalhe, padrão, calção, meião)
+ ARS:['#e30613 #ffffff sleeves #ffffff #e30613','#1b2a4a #f2c12e diag #1b2a4a #1b2a4a','#f3e7a1 #1b2a4a plain #1b2a4a #f3e7a1'],
+ AVL:['#670e36 #95bfe5 sleeves #ffffff #95bfe5','#111111 #d4af37 plain #111111 #111111','#a9d4ef #670e36 plain #a9d4ef #a9d4ef'],
+ BOU:['#da291c #111111 vstripes #111111 #111111','#7d5bbe #ffffff diag #7d5bbe #7d5bbe','#efe8d4 #111111 plain #111111 #efe8d4'],
  BRE:['#e30613 #ffffff vstripes #111111 #111111','#14213d #efe6d2 pin #14213d #14213d',null],
  BHA:['#0057b8 #ffffff pin #ffffff #0057b8','#f4f4f4 #0057b8 pin #f4f4f4 #f4f4f4','#0b4f5c #2fd6c9 plain #0b4f5c #0b4f5c'],
  CHE:['#034694 #d4af37 plain #034694 #ffffff','#111111 #d4af37 plain #111111 #111111',null],
- COV:['#59c3f2 #ffffff vstripes #59c3f2 #59c3f2','#efeee8 #1b2a4a plain #1b2a4a #efeee8',null],
+ COV:['#59c3f2 #ffffff vstripes #59c3f2 #59c3f2','#efe8da #f26b4f plain #1b2a4a #efe8da','#7b3fc4 #ffffff plain #7b3fc4 #7b3fc4'],
  CRY:['#f4f4f4 #c4122e sash #1b458f #f4f4f4','#111111 #c4122e plain #111111 #111111','#1b458f #c4122e vstripes #1b458f #1b458f'],
- EVE:['#003399 #ffd200 plain #ffffff #ffffff','#f4f4f4 #1b2a4a pin #1b2a4a #f4f4f4',null],
- FUL:['#f4f4f4 #cc0000 plain #111111 #f4f4f4','#cc0000 #111111 checks #111111 #111111','#5fc3f0 #ff4fa3 plain #5fc3f0 #5fc3f0'],
- HUL:['#f18a01 #111111 vstripes #111111 #f18a01','#f4f4f4 #f18a01 plain #111111 #f4f4f4',null],
+ EVE:['#003399 #ffd200 plain #ffffff #ffffff','#f4f4f4 #1b2a4a pin #1b2a4a #f4f4f4','#6b7148 #f28c28 plain #6b7148 #6b7148'],
+ FUL:['#f4f4f4 #cc0000 plain #111111 #f4f4f4','#cc0000 #111111 checks #111111 #111111','#9fd3f0 #ff6fae plain #9fd3f0 #9fd3f0'],
+ HUL:['#f18a01 #111111 vstripes #111111 #f18a01','#f4f4f4 #f18a01 plain #111111 #f4f4f4','#111111 #f18a01 plain #111111 #111111'],
  IPS:['#0044a9 #ffffff plain #ffffff #0044a9','#efe6d2 #0044a9 pin #efe6d2 #efe6d2',null],
- LEE:['#f4f4f4 #0060a9 thoops #f4f4f4 #f4f4f4','#ffcd00 #0060a9 plain #ffcd00 #ffcd00',null],
- LIV:['#a6192e #ffffff plain #a6192e #a6192e','#f4f4f4 #c8102e plain #f4f4f4 #f4f4f4',null],
- MCI:['#6cabdd #ffffff fade #ffffff #6cabdd','#111111 #f2c12e plain #111111 #111111',null],
- MUN:['#da291c #ffffff plain #ffffff #111111','#1e4fb5 #da291c plain #1e4fb5 #1e4fb5',null],
- NEW:['#1a1a1a #ffffff vstripes #111111 #111111',null,'#c9a3c9 #4b1f5c plain #c9a3c9 #c9a3c9'],
- NFO:['#dd0000 #ffffff plain #ffffff #dd0000','#1f4d36 #dd0000 plain #1f4d36 #1f4d36',null],
- SUN:['#eb172b #ffffff vstripes #111111 #eb172b','#f28cb1 #111111 plain #111111 #f28cb1',null],
+ LEE:['#f4f4f4 #0060a9 thoops #f4f4f4 #f4f4f4','#ffcd00 #111111 plain #ffcd00 #ffcd00','#111111 #c0c6cc plain #111111 #111111'],
+ LIV:['#a6192e #ffffff plain #a6192e #a6192e','#f4f4f4 #c8102e plain #f4f4f4 #f4f4f4','#111111 #7a1f2b plain #111111 #111111'],
+ MCI:['#6cabdd #ffffff fade #9cc9ea #6cabdd','#111111 #f2c12e plain #111111 #111111','#f4f4f4 #6cabdd cband #f4f4f4 #f4f4f4'],
+ MUN:['#da291c #ffffff plain #ffffff #111111','#1e4fb5 #da291c plain #1e4fb5 #1e4fb5','#f3eedf #7a1f2b plain #f3eedf #f3eedf'],
+ NEW:['#1a1a1a #ffffff vstripes #111111 #111111','#6f8399 #ffffff plain #6f8399 #6f8399','#c9a3c9 #4b1f5c plain #c9a3c9 #c9a3c9'],
+ NFO:['#dd0000 #ffffff plain #ffffff #dd0000','#1f4d36 #dd0000 plain #1f4d36 #1f4d36','#8ecae6 #ffffff plain #8ecae6 #8ecae6'],
+ SUN:['#eb172b #ffffff vstripes #111111 #eb172b','#f28cb1 #111111 plain #111111 #f28cb1','#111111 #b87333 plain #111111 #111111'],
  TOT:['#f4f4f4 #132257 plain #132257 #f4f4f4','#132257 #ff3e9a diag #132257 #132257','#5b2a86 #ffffff plain #5b2a86 #5b2a86'],
  // outros grandes da Europa
  BAR:['#a50044 #004d98 vstripes #004d98 #004d98','#1a1a2e #6a3d9a fade #1a1a2e #1a1a2e','#b9e3c6 #5f7f64 halves #1b2a4a #b9e3c6'],
@@ -69,13 +69,13 @@ function kitParse(s){const[c1,c2,pat,sh,so]=s.split(' ');return{c1,c2,pat:pat||'
 function rgbDist(a,b){const x=rgb(a),y=rgb(b);return hyp(x[0]-y[0],x[1]-y[1],x[2]-y[2])}
 function kitThird(T,h,a){const n=KIT_POOL.length,s0=Math.floor(hashN(T.s+'3k')*n);
  for(let k=0;k<n;k++){const c=KIT_POOL[(s0+k)%n];if(rgbDist(c,h.c1)>150&&rgbDist(c,a.c1)>150&&rgbDist(c,h.c2)>90){
-   const lt=lightC(c),c2=[T.c1,T.c2,T.a2].find(x=>x&&rgbDist(x,c)>170)||(lt?'#111111':'#ffffff');return{c1:c,c2,pat:hashN(T.s+'p')<.22?'band':'plain',sh:lt?c2:c,so:c}}}
+   const lt=lightC(c),c2=[T.c1,T.c2,T.a2].find(x=>x&&rgbDist(x,c)>170)||(lt?'#111111':'#ffffff');return{c1:c,c2,pat:hashN(T.s+'p')<.22?'band':'plain',sh:c,so:c}}}
  return{c1:'#8a9099',c2:'#111111',pat:'plain',sh:'#111111',so:'#8a9099'}}
 // k = 0 principal, 1 reserva, 2 terceiro
 function kitsOf(i){const T=TEAMS[i];if(!T)return[];const key=[T.c1,T.c2,T.a1,T.a2,T.logo,T.kit].join('|');if(T._k3&&T._k3k===key)return T._k3;T._k3k=key;const O=KIT3[T.s]||[];
  const base=kitFor(i,false),away=kitFor(i,true);
  const h=O[0]?kitParse(O[0]):{c1:base.c1,c2:base.c2,pat:base.pat||'plain',sh:base.sh,so:base.so};
- let a=O[1]?kitParse(O[1]):{c1:away.c1||'#f4f4f4',c2:away.c2||T.c1,pat:'plain',sh:away.sh,so:away.so};
+ let a=O[1]?kitParse(O[1]):{c1:away.c1||'#f4f4f4',c2:away.c2||T.c1,pat:'plain',sh:away.c1||'#f4f4f4',so:away.c1||'#f4f4f4'};
  if(rgbDist(a.c1,h.c1)<110)a={c1:lightC(h.c1)?'#1b2a4a':'#f4f4f4',c2:h.c1,pat:'plain',sh:lightC(h.c1)?'#1b2a4a':'#f4f4f4',so:lightC(h.c1)?'#1b2a4a':'#f4f4f4'};
  const th=O[2]?kitParse(O[2]):kitThird(T,h,a);
  T._k3=[h,a,th].map(k=>({...k,logo:T.logo||null}));return T._k3}

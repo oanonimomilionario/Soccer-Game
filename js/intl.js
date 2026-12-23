@@ -4,7 +4,7 @@ const INTL_WIN=[
  {call:'2026-10-30',s:'2026-11-09',e:'2026-11-17',m:['2026-11-12','2026-11-15']},
  {call:'2027-03-12',s:'2027-03-22',e:'2027-03-30',m:['2027-03-25','2027-03-28']}];
 const NAT_FORM='4-3-3',NAT_Q=[3,9,8,6];// goleiros, defensores, meias, atacantes (26)
-function shiftY(iso,k){const x=pDate(iso);x.setDate(x.getDate()+364*k);return isoD(x)}
+function shiftY(iso,k){const x=pDate(iso);x.setDate(x.getDate()+yDays(k));return isoD(x)}
 function addDays(iso,n){const x=pDate(iso);x.setDate(x.getDate()+n);return isoD(x)}
 function genIntl(season){const k=season-2026,wins=INTL_WIN.map(W=>({call:shiftY(W.call,k),s:shiftY(W.s,k),e:shiftY(W.e,k),m:W.m.map(d=>shiftY(d,k))}));
  const n=SEL.slice().sort(()=>rnd()-.5),rounds=[];const a=n.slice();if(a.length%2)a.push(-1);

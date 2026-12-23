@@ -5,7 +5,9 @@ const CLUBFORM={OLM:'4-2-3-1',ASM:'4-4-2',OLY:'4-2-3-1',NIC:'3-5-2',REN:'4-4-2',
 const BASE_DATES=['2026-08-22','2026-08-29','2026-09-05','2026-09-12','2026-09-19','2026-10-10','2026-10-17','2026-10-24','2026-10-31','2026-11-07','2026-11-21','2026-11-28','2026-12-02','2026-12-05','2026-12-12','2026-12-19','2026-12-26','2026-12-30','2027-01-02','2027-01-06','2027-01-16','2027-01-23','2027-01-30','2027-02-06','2027-02-13','2027-02-20','2027-02-27','2027-03-06','2027-03-13','2027-03-20','2027-04-10','2027-04-17','2027-04-24','2027-05-01','2027-05-08','2027-05-15','2027-05-23','2027-05-30'];
 function isoD(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
 function pDate(s){return new Date(s+'T12:00:00')}
-function seasonDates(season){const k=season-2026;return BASE_DATES.map(d=>{const x=pDate(d);x.setDate(x.getDate()+364*k);return isoD(x)})}
+// cada temporada anda um número inteiro de semanas (o mesmo dia da semana), o mais perto possível do aniversário da data: o calendário não escorrega com os anos
+function yDays(k){return 7*Math.round(Math.round(365.2425*k)/7)}
+function seasonDates(season){const k=season-2026;return BASE_DATES.map(d=>{const x=pDate(d);x.setDate(x.getDate()+yDays(k));return isoD(x)})}
 function clubForm(i){return CLUBFORM[TEAMS[i].s]||X_FORM[TEAMS[i].s]||'4-4-2'}
 
 /* ---------- jogadores ---------- */

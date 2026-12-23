@@ -46,19 +46,41 @@ const WQ_ED={
   {id:'eupo',conf:'UEFA',k:'ko',dates:wqSlots(span(2029,4,5))},
   {id:'ic',conf:'IC',k:'ko',dates:wqSlots(span(2029,6,7))}]}};
 const wqDef=(Q,id)=>WQ_ED[Q.ed].stages.find(s=>s.id===id);
+// países-sede da Copa: depois de 2042 o ciclo recomeça na primeira sede (2046 = 2026, 2050 = 2030...) para sempre
+{const base=Object.keys(WC_HOSTS).map(Number).sort((a,b)=>a-b),n=base.length;for(let y=base[n-1]+4;y<=3026;y+=4)WC_HOSTS[y]=WC_HOSTS[base[((y-base[0])/4)%n]].slice()}
+// eliminatórias de qualquer Copa (2034 em diante): mesmas fases da de 2030 nas datas Fifa das 3 temporadas antes da Copa
+function wqGen(y){const S=y-3,hosts=(WC_HOSTS[y]||[]).slice(),hc=c=>hosts.filter(x=>confOf(x)===c).length;
+ const st=[{id:'sa',conf:'CONMEBOL',k:'rr',legs:2,draw:{n:1},dates:wqSlots([...span(S,0,7),...span(S+1,0,7),...span(S+2,0,1)])},
+  {id:'af',conf:'CAF',k:'rr',legs:2,draw:{n:9},dates:wqSlots([...span(S,4,7),...span(S+1,0,5)])}];
+ if(hc('CAF')===0)st.push({id:'afpo',conf:'CAF',k:'ko',dates:wqSlots(span(S+1,6,7))});
+ st.push({id:'as',conf:'AFC',k:'rr',legs:2,draw:{n:3,top:18},dates:wqSlots([...span(S,4,7),...span(S+1,0,5)])},
+  {id:'eu',conf:'UEFA',k:'rr',legs:2,draw:{n:12},dates:{5:wqSlots([...span(S+1,0,7),...span(S+2,0,1)]),4:wqSlots([...span(S+1,6,7),...span(S+2,0,3)]),6:wqSlots([...span(S+1,0,7),...span(S+2,0,1)])}},
+  {id:'nc',conf:'CONCACAF',k:'rr',legs:2,draw:{n:3,top:12},dates:wqSlots(span(S+2,0,5))},
+  {id:'oc',conf:'OFC',k:'rr',legs:1,draw:{n:2},dates:wqSlots(span(S+2,0,2))},
+  {id:'ocko',conf:'OFC',k:'ko',dates:wqSlots(span(S+2,4,5))},
+  {id:'eupo',conf:'UEFA',k:'ko',dates:wqSlots(span(S+2,4,5))},
+  {id:'ic',conf:'IC',k:'ko',dates:wqSlots(span(S+2,6,7))});
+ return{y,hosts,stages:st}}
+for(let y=2034;y<=3026;y+=4)if(!WQ_ED[y])Object.defineProperty(WQ_ED,y,{configurable:true,enumerable:false,get(){const v=wqGen(y);Object.defineProperty(WQ_ED,y,{value:v,writable:true,configurable:true,enumerable:false});return v}});
+// edição das eliminatórias que está rolando numa temporada (as 3 antes da Copa); null na temporada da Copa
+function wqEdFor(s){const y=2026+4*Math.ceil((s+1-2026)/4);return y>2026&&y-3<=s&&s<=y-1?y:null}
+
 
 /* ---------- montagem ---------- */
-function wqStr(c){const i=wqI(c);return i>=0?TEAMS[i].r:50}
+let WQ_SW=null;// força calculada pelo mundo do jogo (carreiras longas: as seleções mudam com os anos)
+function wqStr(c){if(WQ_SW&&WQ_SW[c]!=null)return WQ_SW[c];const i=wqI(c);return i>=0?TEAMS[i].r:50}
 function wqDraw(codes,n){const by=codes.slice().sort((a,b)=>wqStr(b)-wqStr(a)),G=Array.from({length:n},()=>[]);
  for(let p=0;p*n<by.length;p++){const pot=by.slice(p*n,p*n+n).sort(()=>rnd()-.5);pot.forEach((c,k)=>G[k].push(c))}return G}
-function newWQ(ed){const E=WQ_ED[ed],Q={ed,fx:[],st:{},q:[],ic:[],out:{},done:false};let id=0;
+function newWQ(ed,w){const E=WQ_ED[ed],Q={ed,fx:[],st:{},q:[],ic:[],out:{},done:false};let id=0;
  const all=SEL.map(i=>TEAMS[i].s).filter(c=>NAT_CODES.includes(c)&&!E.hosts.includes(c));
+ WQ_SW=null;if(w){WQ_SW={};for(const c of all)try{WQ_SW[c]=natStrength(w,c)}catch(e){}}
+ try{
  for(const S of E.stages){Q.st[S.id]={done:false,groups:null,paths:null};if(S.k!=='rr'||S.id==='as4')continue;
   let groups=S.groups;if(S.draw){let pool=all.filter(c=>confOf(c)===S.conf);if(S.draw.top)pool=pool.sort((a,b)=>wqStr(b)-wqStr(a)).slice(0,S.draw.top);groups=wqDraw(pool,S.draw.n)}
   groups=groups.map(g=>g.filter(c=>wqI(c)>=0));Q.st[S.id].groups=groups;
   groups.forEach((g,gi)=>{const R=rrRounds(g.length,S.legs),ds=Array.isArray(S.dates)?S.dates:S.dates[g.length]||S.dates[4];
    R.forEach((rd,ri)=>rd.forEach(([x,y])=>Q.fx.push({id:id++,st:S.id,g:gi,md:ri,a:g[x],b:g[y],d:ds[Math.min(ri,ds.length-1)],res:null})))})}
- Q.nid=id;for(const h of E.hosts)if(wqI(h)>=0){Q.q.push(h);Q.out[h]='host'}return Q}
+ Q.nid=id;for(const h of E.hosts)if(wqI(h)>=0){Q.q.push(h);Q.out[h]='host'}}finally{Q.sw=WQ_SW?Object.fromEntries(Object.entries(WQ_SW).map(([k,v])=>[k,Math.round(v*10)/10])):null;WQ_SW=null}return Q}
 function wqAdd(Q,st,a,b,d,extra){const f={id:Q.nid++,st,g:null,md:0,a,b,d,res:null,...(extra||{})};Q.fx.push(f);return f}
 
 /* ---------- tabelas ---------- */
@@ -89,40 +111,44 @@ function wqTwoLeg(Q,st){const fx=wqStageFx(Q,st);if(!fx.length||fx.some(f=>!f.re
  Q.st[st].done=true;Q.st[st].win=[w];return true}
 const rrDone=(Q,st)=>{const fx=wqStageFx(Q,st);return fx.length&&fx.every(f=>f.res)};
 const seed=arr=>arr.slice().sort((a,b)=>wqStr(b)-wqStr(a));
-function wqResolve(Q){if(Q.done)return;const E=WQ_ED[Q.ed],y=Q.ed,S=Q.st,ng=st=>S[st].groups.length;let moved=true;
- while(moved){moved=false;
-  // CONMEBOL
-  if(!S.sa.done&&rrDone(Q,'sa')){S.sa.done=moved=true;const tb=wqTable(Q,'sa',0),nq=y===2026?6:3;tb.slice(0,nq).forEach(r=>wqQual(Q,r.c));if(tb[nq])wqToIC(Q,tb[nq].c)}
-  // OFC
-  if(!S.oc.done&&rrDone(Q,'oc')){S.oc.done=moved=true;const A=wqTable(Q,'oc',0),B=wqTable(Q,'oc',1);wqPaths(Q,'ocko',[[A[0].c,B[0].c,A[1].c,B[1].c]])}
+// vagas da Copa (48): CONMEBOL 6, UEFA 16, CAF 9, AFC 8, CONCACAF 6, OFC 1 e 2 da repescagem mundial; o país-sede usa a vaga da confederação dele
+function wqQuota(E){const h=c=>E.hosts.filter(x=>confOf(x)===c).length;return{sa:6-h('CONMEBOL'),eu:16-h('UEFA'),af:9-h('CAF'),as:8-h('AFC'),nc:6-h('CONCACAF')}}
+// classificação entre grupos: todos os 1º colocados (por pontos por jogo), depois todos os 2º, depois os 3º...
+function wqRank(T){const o=[];const n=Math.max(...T.map(t=>t.length));for(let k=0;k<n;k++)o.push(...wqBest(T.map(t=>t[k]).filter(Boolean),99));return o}
+function wqResolve(Q){if(Q.done)return;const E=WQ_ED[Q.ed],y=Q.ed,S=Q.st,QT=wqQuota(E);let moved=true;WQ_SW=Q.sw||null;
+ const tabs=st=>S[st].groups.map((g,gi)=>wqTable(Q,st,gi));
+ try{while(moved){moved=false;
+  // CONMEBOL: grupo único, ida e volta
+  if(!S.sa.done&&rrDone(Q,'sa')){S.sa.done=moved=true;const tb=wqTable(Q,'sa',0),nq=QT.sa;tb.slice(0,nq).forEach(r=>wqQual(Q,r.c));if(tb[nq])wqToIC(Q,tb[nq].c)}
+  // OFC: dois grupos, semifinal e final
+  if(!S.oc.done&&rrDone(Q,'oc')){S.oc.done=moved=true;const A=wqTable(Q,'oc',0),B=S.oc.groups[1]?wqTable(Q,'oc',1):A;wqPaths(Q,'ocko',[[A[0].c,B[0].c,A[1].c,B[1].c].filter((c,i,a)=>c&&a.indexOf(c)===i)])}
   if(S.oc.done&&!S.ocko.done&&wqKoStep(Q,'ocko')){moved=true;wqQual(Q,S.ocko.win[0]);if(S.ocko.lose[0]!=null)wqToIC(Q,S.ocko.lose[0])}
-  // CAF
-  if(!S.af.done&&rrDone(Q,'af')){S.af.done=moved=true;const T=S.af.groups.map((g,gi)=>wqTable(Q,'af',gi));
-   if(y===2026){T.forEach(t=>wqQual(Q,t[0].c));if(S.afpo)wqPaths(Q,'afpo',[seed(wqBest(T.map(t=>t[1]),4).map(r=>r.c))])}
-   else{const W=wqBest(T.map(t=>t[0]),9);W.slice(0,8).forEach(r=>wqQual(Q,r.c));if(W[8])wqToIC(Q,W[8].c)}}
+  // CAF: 9 grupos; com as 9 vagas, os 4 melhores 2º colocados disputam a vaga na repescagem mundial
+  if(!S.af.done&&rrDone(Q,'af')){S.af.done=moved=true;const T=tabs('af');
+   if(S.afpo){T.forEach(t=>wqQual(Q,t[0].c));wqPaths(Q,'afpo',[seed(wqBest(T.map(t=>t[1]),4).map(r=>r.c))])}
+   else{const W=wqBest(T.map(t=>t[0]),9);W.slice(0,QT.af).forEach(r=>wqQual(Q,r.c));if(W[QT.af])wqToIC(Q,W[QT.af].c)}}
   if(S.afpo&&S.af.done&&!S.afpo.done&&wqKoStep(Q,'afpo')){moved=true;wqToIC(Q,S.afpo.win[0])}
-  // AFC
-  if(!S.as.done&&rrDone(Q,'as')){S.as.done=moved=true;const T=S.as.groups.map((g,gi)=>wqTable(Q,'as',gi));T.forEach(t=>{wqQual(Q,t[0].c);wqQual(Q,t[1].c)});
-   if(y===2026){const p=seed([...T.map(t=>t[2].c),...T.map(t=>t[3].c)]);const G=[[p[0],p[3],p[4]],[p[1],p[2],p[5]]];S.as4.groups=G;
+  // AFC: 3 grupos (2026 tem a 4ª e a 5ª fase de verdade)
+  if(!S.as.done&&rrDone(Q,'as')){S.as.done=moved=true;const T=tabs('as');
+   if(S.as4){T.forEach(t=>{wqQual(Q,t[0].c);wqQual(Q,t[1].c)});const p=seed([...T.map(t=>t[2].c),...T.map(t=>t[3].c)]);const G=[[p[0],p[3],p[4]],[p[1],p[2],p[5]]];S.as4.groups=G;
     G.forEach((g,gi)=>rrRounds(3,1).forEach((rd,ri)=>rd.forEach(([x,z])=>Q.fx.push({id:Q.nid++,st:'as4',g:gi,md:ri,a:g[x],b:g[z],d:wqDef(Q,'as4').dates[ri],res:null}))))}
-   else{const th=wqBest(T.map(t=>t[2]),3);th.slice(0,2).forEach(r=>wqQual(Q,r.c));if(th[2])wqToIC(Q,th[2].c)}}
+   else{const R=wqRank(T);R.slice(0,QT.as).forEach(r=>wqQual(Q,r.c));if(R[QT.as])wqToIC(Q,R[QT.as].c)}}
   if(S.as4&&S.as.done&&!S.as4.done&&S.as4.groups&&rrDone(Q,'as4')){S.as4.done=moved=true;const A=wqTable(Q,'as4',0),B=wqTable(Q,'as4',1);wqQual(Q,A[0].c);wqQual(Q,B[0].c);
    const D=wqDef(Q,'as5');S.as5.paths=[[A[1].c,B[1].c]];wqAdd(Q,'as5',A[1].c,B[1].c,D.dates[0],{g:0,ko:'l1'});wqAdd(Q,'as5',B[1].c,A[1].c,D.dates[1],{g:0,ko:'l2'})}
   if(S.as5&&S.as4&&S.as4.done&&!S.as5.done&&wqTwoLeg(Q,'as5')){moved=true;wqToIC(Q,S.as5.win[0])}
-  // UEFA
-  if(!S.eu.done&&rrDone(Q,'eu')){S.eu.done=moved=true;const T=S.eu.groups.map((g,gi)=>wqTable(Q,'eu',gi));T.forEach(t=>wqQual(Q,t[0].c));
-   if(y===2026){const p=seed([...T.map(t=>t[1].c),...wqBest(T.map(t=>t[2]),4).map(r=>r.c)]);wqPaths(Q,'eupo',[0,1,2,3].map(k=>[p[k],p[7-k],p[8+k],p[15-k]]))}
-   else{const p=seed(wqBest(T.map(t=>t[1]),8).map(r=>r.c));wqPaths(Q,'eupo',[[p[0],p[3],p[4],p[7]],[p[1],p[2],p[5],p[6]]])}}
+  // UEFA: líderes dos grupos e repescagem com os melhores 2º (e 3º, se faltar) em caminhos de 4
+  if(!S.eu.done&&rrDone(Q,'eu')){S.eu.done=moved=true;const T=tabs('eu'),W=wqBest(T.map(t=>t[0]),99),dir=Math.min(W.length,QT.eu);W.slice(0,dir).forEach(r=>wqQual(Q,r.c));
+   const np=Math.max(0,QT.eu-W.length);
+   if(np>0){const rest=wqRank(T.map(t=>t.slice(1))).slice(0,4*np),p=seed(rest.map(r=>r.c));wqPaths(Q,'eupo',Array.from({length:np},(_,k)=>[p[k],p[2*np-1-k],p[2*np+k],p[4*np-1-k]].filter(Boolean)))}
+   else{S.eupo.done=true;S.eupo.win=[]}}
   if(S.eu.done&&!S.eupo.done&&wqKoStep(Q,'eupo')){moved=true;S.eupo.win.forEach(c=>wqQual(Q,c))}
-  // CONCACAF
-  if(!S.nc.done&&rrDone(Q,'nc')){S.nc.done=moved=true;const T=S.nc.groups.map((g,gi)=>wqTable(Q,'nc',gi));
-   if(y===2026){T.forEach(t=>wqQual(Q,t[0].c));wqBest(T.map(t=>t[1]),2).forEach(r=>wqToIC(Q,r.c))}
-   else{T.forEach(t=>{wqQual(Q,t[0].c);wqQual(Q,t[1].c)});wqBest(T.map(t=>t[2]),2).forEach(r=>wqToIC(Q,r.c))}}
+  // CONCACAF: vagas por ordem (líderes, depois 2º, depois 3º) e os 2 seguintes na repescagem mundial
+  if(!S.nc.done&&rrDone(Q,'nc')){S.nc.done=moved=true;const R=wqRank(tabs('nc'));R.slice(0,QT.nc).forEach(r=>wqQual(Q,r.c));R.slice(QT.nc,QT.nc+2).forEach(r=>wqToIC(Q,r.c))}
   // repescagem mundial: 6 times, os 2 mais fortes esperam na final
   const icReady=Q.ic.length>=6||(['sa','oc','ocko','af','as','nc'].every(k=>!S[k]||S[k].done)&&(!S.afpo||S.afpo.done)&&(!S.as5||S.as5.done));
   if(!S.ic.paths&&icReady&&Q.ic.length){const p=seed(Q.ic).slice(0,6);while(p.length<6)p.push(null);const P=[[p[0],p[3],p[4]].filter(Boolean),[p[1],p[2],p[5]].filter(Boolean)];wqPaths(Q,'ic',P);moved=true}
   if(S.ic.paths&&!S.ic.done&&wqKoStep(Q,'ic')){moved=true;S.ic.win.forEach(c=>wqQual(Q,c,'icq'))}}
- if(E.stages.every(s=>S[s.id].done||(s.k==='rr'&&!S[s.id].groups))){Q.done=true;for(const h of E.hosts)wqQual(Q,h,'host')}}
+ if(E.stages.every(s=>S[s.id].done||(s.k==='rr'&&!S[s.id].groups))){Q.done=true;for(const h of E.hosts)wqQual(Q,h,'host')}}finally{WQ_SW=null}}
 
 /* ---------- simulação de um jogo ---------- */
 let WQX={},WQXQ=null;const wqXReset=()=>{WQX={};WQXQ=null};
@@ -239,7 +265,9 @@ ACT.modes=()=>fScreen(t('modes'),'menu',[
  {act:'mWq',c:'#12804f',c2:'#04140d',cls:'mwq',art:`<span class="wqart"><img src="logos/wc26.png" alt=""><i></i></span>`,b:t('wqName'),s:t('wqSub'),badge:camp&&camp.mode==='wq'&&!camp.Q.done?t('inProgress'):''}]);
 
 /* ---------- carreiras: eliminatórias de 2030 nas datas Fifa ---------- */
-function wqCareer(L){const w=L.w;if(!w)return null;if(L.season<2027&&!w.wq)return null;if(!w.wq&&L.season<=2029){w.wq=newWQ(2030)}return w.wq}
+function wqCareer(L){const w=L.w;if(!w)return null;const ed=wqEdFor(L.season);if(!ed)return w.wq||null;
+ if(w.wq&&w.wq.ed!==ed){w.wqA=w.wqA||{};w.wqA[w.wq.ed]={q:w.wq.q.slice(),done:w.wq.done};w.wq=null}
+ if(!w.wq)w.wq=newWQ(ed,w);return w.wq}
 // na convocação de cada janela entram os jogos das eliminatórias (no lugar dos amistosos de quem joga)
 function wqInject(L,wi){const Q=wqCareer(L);if(!Q||Q.done)return;const I=L.intl,W=I.wins[wi];if(!W)return;wqResolve(Q);
  const ds=new Set(W.m);for(const f of Q.fx){if(f.inj||f.res||!ds.has(f.d))continue;const a=wqI(f.a),b=wqI(f.b);if(a<0||b<0)continue;
@@ -253,27 +281,28 @@ function wqSync(L){const Q=L.w&&L.w.wq;if(!Q||!L.intl)return;let ch=false;
   f.res={ga:e.res.ga,gb:e.res.gb,pa:null,pb:null,ev:(e.res.ev||[]).map(x=>({t:x.t,p:x.p,as:x.as,m:x.m}))};wqPens(f);ch=true}
  if(ch)wqResolve(Q)}
 {const _cu=callUps;callUps=function(L,wi){try{wqInject(L,wi)}catch(e){console.error(e)}return _cu(L,wi)}}
-{const _wt=worldTick;worldTick=function(L,D){try{if(L&&L.w&&L.season>=2027&&L.season<=2029){wqCareer(L);wqCatchUp(L,D)}}catch(e){console.error(e)}const r=_wt(L,D);try{wqSync(L)}catch(e){console.error(e)}return r}}
+{const _wt=worldTick;worldTick=function(L,D){try{if(L&&L.w&&wqEdFor(L.season)){wqCareer(L);wqCatchUp(L,D)}}catch(e){console.error(e)}const r=_wt(L,D);try{wqSync(L)}catch(e){console.error(e)}return r}}
 // jogo da seleção do jogador nas eliminatórias: nome da fase na tela de apresentação
-{const _np=ACT.natPlay;ACT.natPlay=(...a)=>{try{const L=pc.lg,ev=myNatEv(L);if(ev&&ev.q!=null&&L.w.wq){const f=L.w.wq.fx.find(x=>x.id===ev.q);if(f){const _pf=preFor;preFor=(w,xa,xb,lab,...r)=>{preFor=_pf;return _pf(w,xa,xb,t('wqTitle',2030)+' · '+t(WQ_STN[f.st]),...r)}}}}catch(e){}return _np(...a)}}
+{const _np=ACT.natPlay;ACT.natPlay=(...a)=>{try{const L=pc.lg,ev=myNatEv(L);if(ev&&ev.q!=null&&L.w.wq){const f=L.w.wq.fx.find(x=>x.id===ev.q);if(f){const _pf=preFor,ED=L.w.wq.ed;preFor=(w,xa,xb,lab,...r)=>{preFor=_pf;return _pf(w,xa,xb,t('wqTitle',ED)+' · '+t(WQ_STN[f.st]),...r)}}}}catch(e){}return _np(...a)}}
 {const _rh=renderHub;renderHub=function(...a){try{const C=hctx();if(C&&C.L&&C.L.w&&C.L.w.wq)wqSync(C.L)}catch(e){}return _rh(...a)}}
 // Copa de 2030 na carreira: os 48 que se classificaram
-{const _wc=wcCodes;wcCodes=function(w,year){const Q=w&&w.wq;if(year===2030&&Q&&Q.done&&Q.q.length>=40){const c=Q.q.slice(0,48);if(c.length<48){const rest=NAT_CODES.filter(x=>!c.includes(x)).sort((a,b)=>wqStr(b)-wqStr(a));while(c.length<48&&rest.length)c.push(rest.shift())}return c}return _wc(w,year)}}
+{const _wc=wcCodes;wcCodes=function(w,year){const Q=w&&w.wq&&w.wq.ed===year?w.wq:null,A=w&&w.wqA&&w.wqA[year];let c=Q&&Q.done?Q.q.slice(0,48):A&&A.done?A.q.slice(0,48):null;
+ if(c&&c.length>=40){if(c.length<48){const rest=NAT_CODES.filter(x=>!c.includes(x)).sort((a,b)=>wqStr(b)-wqStr(a));while(c.length<48&&rest.length)c.push(rest.shift())}return c}return _wc(w,year)}}
 // aba da seleção: grupo das eliminatórias da sua seleção
 {const _tn=TABF.nat;if(_tn)TABF.nat=C=>{const r=_tn(C);try{const w=C.w,Q=w&&w.wq,code=C.k==='pc'?pbase(w,'me').nat:null;if(!Q||!code)return r;wqSync(C.L);
  const wh=wqWhere(Q,code),ko=['ic','eupo','ocko'].find(k=>Q.st[k]&&Q.st[k].paths&&Q.st[k].paths.some(p=>p.includes(code)));
  const box=Q.out[code]==='host'?`<p class="note">${t('wqHostNote')}</p>`:ko?wqKoBox(Q,ko,code):wh?wqGroupBox(Q,wh.st,wh.g,code):`<p class="note">${t('wqWait')}</p>`;
  const st=Q.q.includes(code)?`<span class="tag up">${t('wqQual')}</span>`:Q.done?`<span class="tag dn">${t('wqOut')}</span>`:'';
- return{...r,b:r.b+pnl(t('wqTitle',2030),`<div class="wqnat">${st}${box}</div>`,{cls:'wqnp'})}}catch(e){console.error(e);return r}}}
+ return{...r,b:r.b+pnl(t('wqTitle',Q.ed),`<div class="wqnat">${st}${box}</div>`,{cls:'wqnp'})}}catch(e){console.error(e);return r}}}
 // "Outras competições": eliminatórias da Copa (quando estão em andamento ou acabaram)
 {const _ol=cmpOthersPage;cmpOthersPage=function(C){const h=_ol(C);try{const Q=C.w&&C.w.wq;if(!Q)return h;const col=WQ_COL.IC;
- const card=`<button class="cmo cmp-wq" data-act="wqCmp" style="--k1:${col[0]};--k2:${col[1]};--ka:${col[2]}"><img src="${trophyURL('wc','wc')}" alt=""><span class="cmot"><small>FIFA · ${t('wqConfAll')}</small><b>${t('wqTitle',2030)}</b><em><span>${Q.q.length}/48 ${t('wqQualShort')}</span></em></span></button>`;
+ const card=`<button class="cmo cmp-wq" data-act="wqCmp" style="--k1:${col[0]};--k2:${col[1]};--ka:${col[2]}"><img src="${trophyURL('wc','wc')}" alt=""><span class="cmot"><small>FIFA · ${t('wqConfAll')}</small><b>${t('wqTitle',Q.ed)}</b><em><span>${Q.q.length}/48 ${t('wqQualShort')}</span></em></span></button>`;
  return h.replace('<div class="cmos"><h4>'+t('cmpCupsUe')+'</h4><div class="cmog">','<div class="cmos"><h4>'+t('cmpCupsUe')+'</h4><div class="cmog">'+card)}catch(e){return h}}}
 ACT.wqCmp=()=>{HB.cmpV='wq';renderHub()};
 {const _tc=TABF.cmp;TABF.cmp=C=>{if(HB.cmpV!=='wq')return _tc(C);const Q=C.w&&C.w.wq;if(!Q){HB.cmpV='main';return _tc(C)}wqSync(C.L);const cf=HB.wqConf||'CONMEBOL',me=C.k==='pc'?pbase(C.w,'me').nat:null,col=WQ_COL[cf]||WQ_COL.IC;
  const segs=[...WQ_CONFS,'IC','Q'].map(k=>`<button class="${cf===k?'sel':''}" data-act="wqCmpConf" data-v="${k}">${k==='IC'?t('wqSt_ic'):k==='Q'?t('wqTab_q'):k}</button>`).join('');
  const head=`<div class="bar cmpbar"><button class="back bk2" data-act="wqCmpBack"><span class="bkar">‹</span><span class="bktx">${t('back')}</span></button></div>`;
- return{st:'cmpstage',b:`<div class="cmpx" style="--k1:${col[0]};--k2:${col[1]};--ka:${col[2]}"><div class="cmph"><span class="cmpbg"></span><img class="cmplg wqtr" src="${trophyURL('wc','wc')}" alt=""><div class="cmpt"><small>FIFA · ${t('wqConfAll')}</small><b>${t('wqTitle',2030)}</b><span class="cmpst">${Q.q.length}/48 ${t('wqQualShort')}</span></div>${head}</div>
+ return{st:'cmpstage',b:`<div class="cmpx" style="--k1:${col[0]};--k2:${col[1]};--ka:${col[2]}"><div class="cmph"><span class="cmpbg"></span><img class="cmplg wqtr" src="${trophyURL('wc','wc')}" alt=""><div class="cmpt"><small>FIFA · ${t('wqConfAll')}</small><b>${t('wqTitle',Q.ed)}</b><span class="cmpst">${Q.q.length}/48 ${t('wqQualShort')}</span></div>${head}</div>
   <section class="pnl wqc"><div class="seg wqcs">${segs}</div><div class="wqcg">${cf==='Q'?wqQualHTML(Q):wqConfHTML(Q,cf,me)}</div></section></div>`}}}
 ACT.wqCmpConf=v=>{HB.wqConf=v;renderHub(true)};
 ACT.wqCmpBack=()=>{HB.cmpV='oth';renderHub()};
@@ -329,6 +358,6 @@ if(typeof BMAP!=='undefined')Object.assign(BMAP,{wqPlay:['play','go'],wqSim:['si
 {const _ed=execDeal;execDeal=function(...a){try{return _ed.apply(this,a)}finally{CI=null}}}
 {const _pm=pcMoveNow;pcMoveNow=function(...a){try{return _pm.apply(this,a)}finally{CI=null}}}
 // painel do próximo jogo da seleção: mostra a fase das eliminatórias no lugar de "Data Fifa"
-{const _nm=natMatchPanel;natMatchPanel=function(C,ev){const h=_nm(C,ev);try{if(ev&&ev.q!=null&&C.w.wq){const f=C.w.wq.fx.find(x=>x.id===ev.q);if(f)return h.replace(t('natMatch'),t('wqTitle',2030)+' · '+t(WQ_STN[f.st]))}}catch(e){}return h}}
+{const _nm=natMatchPanel;natMatchPanel=function(C,ev){const h=_nm(C,ev);try{if(ev&&ev.q!=null&&C.w.wq){const f=C.w.wq.fx.find(x=>x.id===ev.q);if(f)return h.replace(t('natMatch'),t('wqTitle',C.w.wq.ed)+' · '+t(WQ_STN[f.st]))}}catch(e){}return h}}
 // escolha de idioma: o ajuste atrasado da rolagem não roda mais depois que a tela de idiomas fechou
 {const _ls=langSync;langSync=function(){if(!$('lt')||!$('lselb'))return;return _ls()}}
