@@ -51,10 +51,7 @@ body.lt .nb.tk{background:#f1f4fa}
 body.lt .mt{background:rgba(11,31,77,0.066)}
 body.lt .modal{background:rgba(11,31,77,0.1)}
 body.lt .ovl{background:rgba(248,250,252,0.96)}
-body.lt #rtv{box-shadow:0 4px 12px rgba(11,31,77,0.16),inset 0 -2px 0 rgba(11,31,77,0.072)}
-body.lt #rtf i{background:rgba(248,249,252,0.9)}
-body.lt #rtf i.up{color:#007a27}
-body.lt #rtf i.dn{color:#cc0000}
+body.lt #rtf i{color:#fff}
 body.lt .rlog>div{background:rgba(11,31,77,0.034)}
 body.lt .rlog .up b{color:#1a7538}
 body.lt .rlog .dn b{color:#cc0000}
@@ -68,30 +65,21 @@ body.lt .bidm.no{color:#cc0000}
 body.lt .cvb b{color:#1a7538}
 body.lt .oa.up{color:#1a7538}
 body.lt .oa.dn{color:#cc0000}
-body.lt #uclv{background:#f9fbfd}
-body.lt #uclv .uskip::after{color:#0b1f4d;background:rgba(11,31,77,0.099)}
+body.lt #uclv{color:#fff}
 body.lt .clh.sm small{color:#0031cc}
 body.lt .clp{background:linear-gradient(160deg,rgba(30,50,140,.55),rgba(11,31,77,0.1))!important}
 body.lt .kog .win{color:#1a7538}
-body.lt #pre.lu{background:radial-gradient(ellipse at center,rgba(246,248,252,0.9),rgba(248,250,252,0.97))}
 body.lt .lut{background:linear-gradient(160deg,rgba(11,31,77,0.068),rgba(11,31,77,0.017));border:1px solid rgba(11,31,77,0.132)}
 body.lt .luh small{color:#0031cc}
 body.lt .lut li i{color:#7a5e00}
 body.lt .luv b{color:#7a5e00}
 body.lt .luv small{color:#0031cc}
 body.lt .pskip{color:rgba(11,31,77,0.65)}
-body.lt #pre.sp{background:linear-gradient(to top,rgba(11,31,77,0.1),transparent 55%)}
-body.lt #pre .spc{background:rgba(247,249,252,0.9)}
-body.lt #pre .spc small{color:#7a5e00}
-body.lt #pre .spc h3 span{color:#7a5e00}
 body.lt .spm{color:#0031cc}
-body.lt #pre .spc p{color:#0b1f4d}
 body.lt .cd .dr{color:#7a5e00}
 body.lt .drc .dri.me{color:#7a5e00}
 body.lt .drow{background:rgba(11,31,77,0.043)}
 body.lt .drow em{color:#0031cc}
-body.lt #spd{color:#7a5e00}
-body.lt #bnch{background:rgba(11,31,77,0.1)}
 body.lt .bnw{background:linear-gradient(160deg,#f3f6fa,#f5f8fb);border:1px solid rgba(11,31,77,0.132);box-shadow:0 20px 60px rgba(11,31,77,0.16)}
 body.lt .bnw small{color:#364a76}
 body.lt .advbar{background:rgba(11,31,77,0.085)}
@@ -163,8 +151,7 @@ body.lt .hlr small{color:#364a76}
 body.lt .hlr i{color:#7a5e00}
 body.lt .str span{background:rgba(11,31,77,0.051)}
 body.lt .str small{color:#0b1f4d;text-shadow:none}
-body.lt #bted{background:rgba(247,249,252,0.92);border:1px solid rgba(11,31,77,0.165)}
-body.lt #bted small{color:#364a76}
+body.lt #bted{color:#fff}
 body.lt .pitch.edit .pd.ph .bust{color:#fff}
 body.lt .bnc u{background:rgba(11,31,77,0.1)}
 body.lt .champ b{color:#7a5e00}
@@ -205,7 +192,6 @@ body.lt .bdpr{background:rgba(11,31,77,0.034)}
 body.lt .bdpr em{color:#233764}
 body.lt .bdpr.g span,body.lt .bdpr.g b{color:#7a5e00}
 body.lt .cr.nocl{background:#f6f8fc;border:2px dashed rgba(11,31,77,0.22)}
-body.lt #ffb{color:#0b1f4d}
 body.lt .ctbar i{background:rgba(11,31,77,0.085)}
 body.lt .ctr{background:rgba(11,31,77,0.034)}
 body.lt .ctrole{background:rgba(11,31,77,0.085)}
@@ -219,7 +205,6 @@ body.lt .clp.th-ecl{background:linear-gradient(160deg,#ebfaf3,#ebfaf3)!important
 body.lt .clp.th-cup{background:linear-gradient(160deg,#faf6eb,#faf6eb)!important}
 body.lt .ctinfo span{background:rgba(11,31,77,0.051)}
 body.lt .ctinfo .idol{color:#7a5e00}
-body.lt #pre.ci{background:radial-gradient(ellipse at 50% 0%,rgba(242,246,250,0.92),rgba(235,239,250,0.97))}
 body.lt .ciw.th-cl{background:linear-gradient(160deg,#ebeefa,#ebeefa)}
 body.lt .ciw.th-el{background:linear-gradient(160deg,#faf0eb,#f7f9fc)}
 body.lt .ciw.th-ecl{background:linear-gradient(160deg,#ebfaf3,#ebfaf3)}
@@ -250,7 +235,7 @@ body.lt #msg.sm{color:#fff}
 body.lt .divtg{background:rgba(11,31,77,0.068);color:#0b1f4d;border:1px solid rgba(11,31,77,0.176)}
 body.lt .divfate.up{color:#1a7538}
 body.lt .divfate.dn{color:#cc0000}
-body.lt #divov{background:rgba(248,250,252,0.9)}
+body.lt #divov{color:#fff}
 body.lt .divbox{background:#f5f8fb;border:1px solid rgba(11,31,77,0.132)}
 body.lt .divrow{background:rgba(11,31,77,0.034)}
 body.lt .divl .up{color:#1a7538}
@@ -290,11 +275,9 @@ body.lt .htabs.fnav button:hover{color:#0b1f4d}
 body.lt .fsub button{border:1px solid rgba(11,31,77,0.176);background:rgba(11,31,77,0.043);color:rgba(11,31,77,0.8)}
 body.lt .nintc.zero{color:#cc0000}
 body.lt .rpcl i{color:#785f02}
-body.lt #cnall{background:rgba(11,31,77,0.1);border:1px solid rgba(11,31,77,0.22);color:#0b1f4d}
 body.lt .luinfo{color:rgba(11,31,77,0.8)}
 body.lt .luinfo b{color:#0b1f4d}
 body.lt .luinfo .lcap{color:#7a5e00}
-body.lt #ffsub{box-shadow:0 4px 18px rgba(11,31,77,0.16)}
 body.lt .trs{background:rgba(11,31,77,0.043)}
 body.lt .trs.now b{color:#1a7538}
 body.lt .trs.miss b{color:#cc0000}

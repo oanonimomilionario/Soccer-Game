@@ -205,9 +205,6 @@ body.lt .celli.sel .celtx b{color:#1f4fb8}
 .ft:hover .ftph,.ft:focus-visible .ftph{transform:scale(1.04)}
 .ft.ftn.hasph::after{background:linear-gradient(0deg,rgba(4,10,28,.92) 0%,rgba(4,10,28,.5) 32%,rgba(4,10,28,0) 60%),linear-gradient(90deg,rgba(4,10,28,.35),transparent 50%)}
 /* logos brancos de liga/competição sobre fundo claro ganham um selo azul-marinho atrás */
-body.lt .lgbig img{background:linear-gradient(160deg,#1e3a8a,#0b1f4d);border-radius:26%;padding:9%;box-sizing:border-box;filter:drop-shadow(0 10px 22px rgba(11,31,77,.3))}
-body.lt .pkh img,body.lt .clp .clh img,body.lt .drlogo,body.lt .rsH img{background:#0b1f4d;border-radius:10px;padding:4px;box-sizing:border-box}
-body.lt .clp .drbig .drlogo{border-radius:50%;padding:12%}
 
 /* =====================================================================
    VISUAL CLARO v2 — mais cor: fundo com manchas de cor, faixa azul-marinho no topo da central,
@@ -280,10 +277,28 @@ body.lt .tsel .btn,body.lt .tsel button{background:#eaf1ff;border:1px solid #c9d
 body.lt .celli{background:#fff;border:1px solid #d6e0f7}body.lt .celli.sel{background:linear-gradient(90deg,#d6e4ff,#eef3ff);border-color:#7ea5f3;box-shadow:inset 4px 0 0 #2563eb}
 body.lt .cch b{color:#9a5b00;filter:none}
 /* logos brancos sempre visíveis no claro */
-body.lt img[src*="-white."]:not(.tinfo img):not(.lgbig img){background:#0b1f4d;border-radius:8px;padding:2px;box-sizing:border-box}
-body.lt .tinfo img[src*="-white."]{background:none;padding:0}
 /* ficha do time (cartão escuro) */
 .tinfo .trf small{color:#c8d2e2}.tinfo .tilg{color:#b9c6da}.tinfo .tifc u{color:#9fb0c8}.tinfo .titot{border-color:rgba(255,210,63,.35)}
 body.lt .pzt .go{background:linear-gradient(135deg,#ffd23f,#f59e0b);color:#1b1300;box-shadow:0 4px 12px rgba(245,158,11,.35)}
 body.lt .pzt{background:rgba(255,255,255,.9);box-shadow:0 6px 18px rgba(11,31,77,.18)}
 body.lt .scr.hub>.bar .xclose{background:#fff;color:#dc2626;border:1px solid rgba(255,255,255,.6);box-shadow:0 3px 10px rgba(0,0,0,.2)}
+
+/* partida: placar, nomes dos times, pausa e sobreposições continuam escuros com texto branco */
+body.lt #hud,body.lt .hb,body.lt #pz,body.lt #spd,body.lt #msg,body.lt #rtg,body.lt #touch,body.lt #pre,body.lt #bnch,body.lt #rtv,body.lt #rtf,body.lt #bted,body.lt #ffb,body.lt #ffsub,body.lt #cnall,body.lt #uclv,body.lt #mcards,body.lt #skip{color:#fff}
+/* idiomas: nome do idioma em branco sobre a ilustração */
+body.lt .lcard,body.lt .lcard .ltx b,body.lt .lcard .ltx small{color:#fff}
+body.lt .larr{background:#fff;color:#0b1f4d;border:1px solid #cdd8f6;box-shadow:0 4px 12px rgba(11,31,77,.15)}
+/* logos: só o PNG, com uma sombra leve */
+body.lt .lgbig img{background:none;padding:0;filter:drop-shadow(0 8px 18px rgba(11,31,77,.25))}
+/* número da camisa: aviso e grade */
+.nwarn{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;background:rgba(6,12,32,.55);animation:nwIn .2s ease-out}
+@keyframes nwIn{from{opacity:0}}
+.nwbox{width:min(420px,88vw);padding:20px 22px 18px;border-radius:20px;text-align:center;color:#0b1f4d;background:linear-gradient(170deg,#ffffff,#eef3ff);box-shadow:0 24px 60px rgba(0,0,0,.35);animation:nwPop .32s cubic-bezier(.2,1.4,.4,1)}
+@keyframes nwPop{from{transform:scale(.8);opacity:0}}
+.nwic{font-size:40px;line-height:1;margin-bottom:6px}.nwbox b{display:block;font:900 italic 26px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#1e3a8a}
+.nwbox p{margin:8px 0 14px;font:600 14px/1.35 Barlow,sans-serif;color:#334a85}.nwbox .btn{width:100%;justify-content:center}
+.nwbox .btn.p{color:#fff;background:linear-gradient(135deg,#3b82f6,#4f46e5);border:0}
+.optov.onum .optg{grid-template-columns:repeat(auto-fill,minmax(54px,1fr))!important}
+.optov.onum .opti{position:relative;min-height:46px;display:grid;place-items:center}.optov.onum .opti b{font:900 22px 'Barlow Condensed',sans-serif}
+.optov.onum .opti b.nlk{opacity:.35}.optov.onum .opti i{position:absolute;right:4px;top:3px;font-size:10px;font-style:normal;opacity:.7}
+.pnum{font:900 22px 'Barlow Condensed',sans-serif}

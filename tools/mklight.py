@@ -6,7 +6,7 @@ import re, colorsys, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = ['css/ui.css', 'css/theme.css', 'css/fifa.css']
 # partes que continuam escuras (partida, cenas, cartas, troféus, carregamento)
-SKIP = re.compile(r'#hud|#touch|#pz\b|#cb\b|#rtg|#msg|#skip|#rv\b|#ph\b|canvas|\.fcard|\.fc-|#trn|\.trhud|\.trmsg|\.trtut|#mcards|\.mcd|#arr\b|\.arr|#bdo|\.bdo|#rot\b|\.cine|cinema|#ui\.load|\.ldball|\.ldbar|\.lhead|\.lwrap|#ui\.lang|\.lang|\.trfi|\.trf\b|\.tinfo|\.ticr|\.ftag|body\.intro|body\.spect|body\.setp|body\.btned|\.btned|#bS|#bA|\.tb\b|\.capbox .cpki svg|\.pdb|\.bust|\.figbox|\.fig\b|\.fig |\.celth|\.btth|\.lgbig img|\.lud|\.lub|#tpitch|\.pitch|\.lupitch|\.mspitch|\.msbar|\.advcal|\.drbig|\.tile \.ic|\.tile::before|data-cmp|\.ft\b|\.ftbg|\.ftx|\.ftbadge|\.ft:|\.ft\.|fifa-bg|\[data-th|\.ti(lg|tx|tot|fc|hs|ro|st|ft|hd|cr)\b')
+SKIP = re.compile(r'#rtv|#rtf|#uclv|#pre\b|#spd|#bnch|#bted|#ffb|#ffsub|#cnall|#divov|#hud|#touch|#pz\b|#cb\b|#rtg|#msg|#skip|#rv\b|#ph\b|canvas|\.fcard|\.fc-|#trn|\.trhud|\.trmsg|\.trtut|#mcards|\.mcd|#arr\b|\.arr|#bdo|\.bdo|#rot\b|\.cine|cinema|#ui\.load|\.ldball|\.ldbar|\.lhead|\.lwrap|#ui\.lang|\.lang|\.trfi|\.trf\b|\.tinfo|\.ticr|\.ftag|body\.intro|body\.spect|body\.setp|body\.btned|\.btned|#bS|#bA|\.tb\b|\.capbox .cpki svg|\.pdb|\.bust|\.figbox|\.fig\b|\.fig |\.celth|\.btth|\.lgbig img|\.lud|\.lub|#tpitch|\.pitch|\.lupitch|\.mspitch|\.msbar|\.advcal|\.drbig|\.tile \.ic|\.tile::before|data-cmp|\.ft\b|\.ftbg|\.ftx|\.ftbadge|\.ft:|\.ft\.|fifa-bg|\[data-th|\.ti(lg|tx|tot|fc|hs|ro|st|ft|hd|cr)\b')
 RAW_NO = re.compile(r'\[data-th|fifa-bg|\.modal|#cfm|#bnch|#pre|\.figbox|\.ft::after|\.ftbadge')
 NAMED = {'white': (255, 255, 255, 1), 'black': (0, 0, 0, 1), 'transparent': None}
 NAVY = (11, 31, 77)
