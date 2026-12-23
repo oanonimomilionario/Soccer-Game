@@ -330,3 +330,5 @@ if(typeof BMAP!=='undefined')Object.assign(BMAP,{wqPlay:['play','go'],wqSim:['si
 {const _pm=pcMoveNow;pcMoveNow=function(...a){try{return _pm.apply(this,a)}finally{CI=null}}}
 // painel do próximo jogo da seleção: mostra a fase das eliminatórias no lugar de "Data Fifa"
 {const _nm=natMatchPanel;natMatchPanel=function(C,ev){const h=_nm(C,ev);try{if(ev&&ev.q!=null&&C.w.wq){const f=C.w.wq.fx.find(x=>x.id===ev.q);if(f)return h.replace(t('natMatch'),t('wqTitle',2030)+' · '+t(WQ_STN[f.st]))}}catch(e){}return h}}
+// escolha de idioma: o ajuste atrasado da rolagem não roda mais depois que a tela de idiomas fechou
+{const _ls=langSync;langSync=function(){if(!$('lt')||!$('lselb'))return;return _ls()}}

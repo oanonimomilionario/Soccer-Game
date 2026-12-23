@@ -12,6 +12,11 @@ const LOGO_PACK={};
  const scan=n=>{if(n.nodeType!==1)return;if(n.tagName==='IMG'||n.tagName==='image')fix(n);else if(n.querySelectorAll)for(const e of n.querySelectorAll('img[src*="logos/"],image[href*="logos/"]'))fix(e)};
  new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes')fix(m.target);else for(const n of m.addedNodes)scan(n)}})
   .observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','href']});
+ // HTML montado em texto (innerHTML, insertAdjacentHTML, outerHTML): troca antes de o navegador ler, assim nem tenta buscar o arquivo
+ const RXH=/\b(src|href)=(["'])((?:\.\/)?logos\/([a-z0-9\-]+)\.png)\2/gi;
+ const html=v=>typeof v==='string'&&v.indexOf('logos/')>=0?v.replace(RXH,(m,a,q,u,n)=>{const d=LOGO_PACK[n];return d?`data-lg=${q}${n}${q} ${a}=${q}${d}${q}`:m}):v;
+ for(const k of['innerHTML','outerHTML']){const P=Object.getOwnPropertyDescriptor(Element.prototype,k);if(P&&P.set)Object.defineProperty(Element.prototype,k,{configurable:true,enumerable:P.enumerable,get:P.get,set(v){P.set.call(this,html(v))}})}
+ const ia=Element.prototype.insertAdjacentHTML;Element.prototype.insertAdjacentHTML=function(w,v){return ia.call(this,w,html(v))};
  // canvas e telas que montam imagens soltas também passam por aqui
  window.logoSrc=n=>LOGO_PACK[n]||`logos/${n}.png`;
  // pacote carregado depois (assíncrono): troca o que já estava na tela
