@@ -65,3 +65,9 @@ thApply('base');
 // modos Champions e Copa do Mundo (telas próprias, fora da central)
 {const _u=uclHub;uclHub=function(...a){if(!a[0])HB.cl=null;const r=_u(...a);try{ui.dataset.th='cl';thApply('cl')}catch(e){}return r}}
 {const _w=wcHubFor;wcHubFor=function(...a){const r=_w(...a);try{ui.dataset.th='';thApply('wc')}catch(e){}return r}}
+// visual claro: textos com cor inline muito clara (cores de time, ex.: branco) ficam azul-escuros sobre fundo branco
+function ltInlineFix(root){if(!document.body.classList.contains('lt'))return;for(const el of (root||ui).querySelectorAll('.pnl [style*="color"]')){const st=el.style;if(!st.color||st.background||st.backgroundColor)continue;
+ if(el.closest('.tinfo,.fcard,.vsx .crx,.ft,.bnq,.lud,.pitch,.rsrt'))continue;const m=getComputedStyle(el).color.match(/\d+(\.\d+)?/g);if(!m)continue;const[r,g,b]=m.map(Number);
+ const Y=(.2126*r+.7152*g+.0722*b)/255;if(Y>.78)el.style.color='#0b1f4d';else if(Y>.6)el.style.filter='brightness(.7) saturate(1.3)'}}
+{const _r=renderHub;renderHub=function(...a){const r=_r(...a);try{ltInlineFix()}catch(e){}return r}}
+{const _s=scr;scr=function(...a){const r=_s(...a);try{ltInlineFix()}catch(e){}return r}}

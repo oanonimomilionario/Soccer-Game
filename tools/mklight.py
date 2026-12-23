@@ -6,7 +6,8 @@ import re, colorsys, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = ['css/ui.css', 'css/theme.css', 'css/fifa.css']
 # partes que continuam escuras (partida, cenas, cartas, troféus, carregamento)
-SKIP = re.compile(r'#hud|#touch|#pz\b|#cb\b|#rtg|#msg|#skip|#rv\b|#ph\b|canvas|\.fcard|\.fc-|#trn|\.trhud|\.trmsg|\.trtut|#mcards|\.mcd|#arr\b|\.arr|#bdo|\.bdo|#rot\b|\.cine|cinema|#ui\.load|\.ldball|\.ldbar|\.lhead|\.lwrap|#ui\.lang|\.lang|\.trfi|\.trf\b|\.tinfo|\.ticr|\.ftag|body\.intro|body\.spect|body\.setp|body\.btned|\.btned|#bS|#bA|\.tb\b|\.capbox .cpki svg|\.pdb|\.bust|\.figbox|\.fig\b|\.fig |\.celth|\.btth|\.lgbig img|\.lud|\.lub|#tpitch|\.pitch|\.lupitch|\.mspitch|\.msbar|\.advcal|\.drbig|\.tile \.ic|\.tile::before|data-cmp|\.ft\b|\.ftbg|\.ftx|\.ftbadge|\.ft:|\.ft\.|fifa-bg|\[data-th')
+SKIP = re.compile(r'#hud|#touch|#pz\b|#cb\b|#rtg|#msg|#skip|#rv\b|#ph\b|canvas|\.fcard|\.fc-|#trn|\.trhud|\.trmsg|\.trtut|#mcards|\.mcd|#arr\b|\.arr|#bdo|\.bdo|#rot\b|\.cine|cinema|#ui\.load|\.ldball|\.ldbar|\.lhead|\.lwrap|#ui\.lang|\.lang|\.trfi|\.trf\b|\.tinfo|\.ticr|\.ftag|body\.intro|body\.spect|body\.setp|body\.btned|\.btned|#bS|#bA|\.tb\b|\.capbox .cpki svg|\.pdb|\.bust|\.figbox|\.fig\b|\.fig |\.celth|\.btth|\.lgbig img|\.lud|\.lub|#tpitch|\.pitch|\.lupitch|\.mspitch|\.msbar|\.advcal|\.drbig|\.tile \.ic|\.tile::before|data-cmp|\.ft\b|\.ftbg|\.ftx|\.ftbadge|\.ft:|\.ft\.|fifa-bg|\[data-th|\.ti(lg|tx|tot|fc|hs|ro|st|ft|hd|cr)\b')
+RAW_NO = re.compile(r'\[data-th|fifa-bg|\.modal|#cfm|#bnch|#pre|\.figbox|\.ft::after|\.ftbadge')
 NAMED = {'white': (255, 255, 255, 1), 'black': (0, 0, 0, 1), 'transparent': None}
 NAVY = (11, 31, 77)
 
@@ -38,10 +39,14 @@ def fmt(r, g, b, a):
 def hls(c):
     return colorsys.rgb_to_hls(c[0] / 255, c[1] / 255, c[2] / 255)
 
+def lumY(c):
+    f = lambda v: (v / 255 / 12.92) if v / 255 <= .03928 else ((v / 255 + .055) / 1.055) ** 2.4
+    return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2])
+
 def map_text(c):
     if c is None: return None
     h, l, s = hls(c); a = c[3]
-    if l < 0.55: return None  # já é escura
+    if lumY(c) < 0.28 and l < 0.6: return None  # já é escura o bastante para fundo branco
     if s < 0.3 or l > 0.93:   # branco / cinza claro -> azul-marinho (mais claro quanto mais apagado)
         k = (1 - l) / 0.45      # 0 = branco puro, 1 = cinza médio
         mix = min(1, k * 0.9)
@@ -49,8 +54,9 @@ def map_text(c):
         rgb = [base[i] + (mut[i] - base[i]) * mix for i in range(3)]
         return fmt(*rgb, a)
     # cor clara e saturada (dourado, azul claro, verde): escurece mantendo o tom
-    l2 = 0.36 if s > 0.5 else 0.33
-    r, g, b = colorsys.hls_to_rgb(h, l2, min(1, s * 1.05))
+    for l2 in (0.40, 0.36, 0.32, 0.28, 0.24):
+        r, g, b = colorsys.hls_to_rgb(h, l2, min(1, s * 1.05))
+        if lumY((r * 255, g * 255, b * 255)) < 0.16: break
     return fmt(r * 255, g * 255, b * 255, a)
 
 def map_bg(c):
@@ -64,6 +70,9 @@ def map_bg(c):
         l2 = 0.985 - l * 0.12
         r, g, b = colorsys.hls_to_rgb(0.6, l2, 0.45)
         return fmt(r * 255, g * 255, b * 255, max(a, 0.9) if a > 0.5 else a)
+    if lumY(c) < 0.035 and a > 0.4:  # fundo escuro colorido -> versão bem clara do mesmo tom
+        r, g, b = colorsys.hls_to_rgb(h, 0.95, min(.6, s))
+        return fmt(r * 255, g * 255, b * 255, max(a, 0.9))
     return None
 
 def map_line(c):
@@ -157,15 +166,38 @@ def walk(css, out, media=None):
             pass  # keyframes, font-face
         else:
             sel = prefix_sel(head)
+            bgcols, has_color = [], False
+            for d in split_decls(body):
+                if ':' not in d: continue
+                p0, v0 = d.split(':', 1); p0 = p0.strip().lower()
+                if p0 == 'color': has_color = True
+                if p0.startswith('background'):
+                    for m in COLRE.finditer(v0):
+                        c = parse_col(m.group(0))
+                        if c and c[3] >= 0.35: bgcols.append(c)
+            def stays_dark(skip):
+                if not bgcols: return False
+                cols = bgcols if skip else [(parse_col(map_bg(c) or fmt(*c)) or c) for c in bgcols]
+                # mistura sobre fundo claro (o visual claro): véu transparente não escurece nada
+                ys = [lumY(c) * c[3] + (1 - c[3]) * (0 if skip else 0.92) for c in cols]
+                return sum(ys) / len(ys) < 0.12
+            if not sel:
+                # partes que ficam escuras: sem cor própria, o texto herdaria o azul do visual claro
+                if bgcols and not has_color and stays_dark(True) and not RAW_NO.search(head):
+                    raw = ','.join('body.lt ' + x.strip() for x in split_top(head, ',') if x.strip() and not x.strip().startswith((':root', 'html', 'body')))
+                    if raw: out.append(raw + '{color:#fff}')
             if sel:
+                dark_bg = stays_dark(False)
                 decls = []
                 for d in split_decls(body):
                     if ':' not in d: continue
                     p, v = d.split(':', 1); p = p.strip().lower(); v = v.strip()
                     if p not in PROPS: continue
                     imp = '!important' in v; v = v.replace('!important', '').strip()
+                    if dark_bg and p in ('color', 'fill', 'stroke', 'text-shadow'): continue
                     nv = conv_value(p, v)
                     if nv: decls.append(f'{p}:{nv}{"!important" if imp else ""}')
+                if dark_bg and not has_color: decls.append('color:#fff')
                 if decls: out.append(sel + '{' + ';'.join(decls) + '}')
         i = k
 
