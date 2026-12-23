@@ -140,3 +140,12 @@ ACT.edPOrig=()=>{delete ED.players[EDV.pid];edSave();edApply(ED);edTeamScr()};
 ACT.edPRm=()=>{ED.added=ED.added.filter(a=>'a'+a.k!==EDV.pid);edSave();edTeamScr()};
 // botão no menu inicial
 {const _m=menu;menu=function(...a){const r=_m(...a);try{const g=document.querySelector('#ui .fgrid');if(g&&!g.querySelector('[data-act="editor"]')){g.insertAdjacentHTML('beforeend',ftile({act:'editor',c:'#10b981',c2:'#063325',art:'<span class="edart">✎</span>',b:t('edT'),s:t('edSub'),cls:'sm'}));g.classList.add('g6')}}catch(e){}return r}}
+// carreira com um jogador criado no editor (escolhido em "jogador existente"): mesmo fluxo e mesmas opções do jogador criado
+{const _rs=ACT.rpStart;ACT.rpStart=(...a)=>{const id0=RP.id;if(!(id0>=1e5))return _rs(...a);
+ try{const w0=RP.w,b0=pbase(w0,id0),club=RP.club,L=newLeague(club),w=L.w;
+  let id=w.pl[id0]&&pbase(w,id0)&&pbase(w,id0).n===b0.n?id0:clubIds(w,club).find(i=>i!=='me'&&pbase(w,i)&&pbase(w,i).n===b0.n&&pbase(w,i).pos===b0.pos);
+  if(id==null){toast(t('edBig'));return}
+  const src=w.pl[id],b=pbase(w,id),l=plook(w,id),yy=(L.season||2026)-src.a;
+  w.pl.me={c:club,o:src.o,a:src.a,n:src.n,f:src.f,s:[0,0,0,0,0,0],l:[],b:{n:b.n,pos:b.pos,nat:b.nat||null,...l,dob:[yy,4,15]}};src.c=-1;w.mk.lock=[];
+  pc={name:b.n,lg:L,hist:[],offers:null,titles:0,heroics:0,car:{ap:0,g:0,a:0},last:null,real:null,nat:natInit()};pc.cc=ccInit(w,club);pc.arrive=club;
+  addNews(L,'nRealStart',esc(b.n),tn(club));persist();HB.k='';RER=null;openHub('pc','home')}catch(e){console.error(e);toast(t('edBig'))}}}
