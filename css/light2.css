@@ -205,6 +205,85 @@ body.lt .celli.sel .celtx b{color:#1f4fb8}
 .ft:hover .ftph,.ft:focus-visible .ftph{transform:scale(1.04)}
 .ft.ftn.hasph::after{background:linear-gradient(0deg,rgba(4,10,28,.92) 0%,rgba(4,10,28,.5) 32%,rgba(4,10,28,0) 60%),linear-gradient(90deg,rgba(4,10,28,.35),transparent 50%)}
 /* logos brancos de liga/competição sobre fundo claro ganham um selo azul-marinho atrás */
-body.lt .lgbig img{background:radial-gradient(circle,#13306f 0,#0b1f4d 62%,rgba(11,31,77,0) 64%);border-radius:50%;padding:13%;box-sizing:border-box;filter:drop-shadow(0 10px 22px rgba(11,31,77,.3))}
+body.lt .lgbig img{background:linear-gradient(160deg,#1e3a8a,#0b1f4d);border-radius:26%;padding:9%;box-sizing:border-box;filter:drop-shadow(0 10px 22px rgba(11,31,77,.3))}
 body.lt .pkh img,body.lt .clp .clh img,body.lt .drlogo,body.lt .rsH img{background:#0b1f4d;border-radius:10px;padding:4px;box-sizing:border-box}
 body.lt .clp .drbig .drlogo{border-radius:50%;padding:12%}
+
+/* =====================================================================
+   VISUAL CLARO v2 — mais cor: fundo com manchas de cor, faixa azul-marinho no topo da central,
+   camadas internas em tons diferentes (azul/índigo) para não se confundirem com o painel branco
+   ===================================================================== */
+body.lt{--ink:#0b1f4d;--mut:#4d5f86;--t1:#eef4ff;--t2:#e3ebff;--t3:#d6e2ff;--ind:#4f46e5;--blu:#2563eb;--tea:#0ea5a4;--cor:#f97362;--amb:#f59e0b;--p1:#3b82f6;--p2:#4f46e5}
+body.lt #ui{background:radial-gradient(55% 60% at 0% 0%,rgba(96,165,250,.30),transparent 62%),radial-gradient(50% 55% at 100% 0%,rgba(167,139,250,.26),transparent 62%),
+ radial-gradient(55% 60% at 100% 100%,rgba(45,212,191,.22),transparent 62%),radial-gradient(45% 50% at 0% 100%,rgba(251,146,60,.16),transparent 62%),linear-gradient(160deg,#edf3ff,#e8edfb 55%,#e5f1f3)}
+body.lt #ui.fifa-bg,body.lt .fifa-bg{background:radial-gradient(55% 60% at 0% 0%,rgba(96,165,250,.30),transparent 62%),radial-gradient(50% 55% at 100% 0%,rgba(167,139,250,.26),transparent 62%),radial-gradient(55% 60% at 100% 100%,rgba(45,212,191,.22),transparent 62%),linear-gradient(160deg,#edf3ff,#e8edfb 55%,#e5f1f3)!important}
+body.lt .pnl{background:linear-gradient(170deg,rgba(255,255,255,.97),rgba(248,250,255,.95));border:1px solid rgba(79,70,229,.13);box-shadow:0 10px 26px rgba(30,41,99,.10)}
+body.lt .pnl::before{background:linear-gradient(90deg,var(--thc,#3b82f6),#8b5cf6);height:3px;width:64px}
+/* faixa do topo da central */
+body.lt .scr.hub>.bar{background:linear-gradient(100deg,#0b1f4d,#1e3a8a 70%,#312e81)!important;border-radius:14px;padding:4px 6px;box-shadow:0 8px 20px rgba(11,31,77,.22)}
+body.lt .scr.hub>.bar::before{display:none}
+body.lt .scr.hub>.bar .hhead,body.lt .scr.hub>.bar .hhead b,body.lt .scr.hub>.bar .hhead small,body.lt .scr.hub>.bar .hinfo b,body.lt .scr.hub>.bar .hinfo small{color:#fff}
+body.lt .scr.hub>.bar .back{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);color:#fff;box-shadow:none}
+body.lt .scr.hub>.htabs.fnav{background:linear-gradient(100deg,#1e3a8a,#312e81);border-radius:14px;border:0;padding:0 6px;box-shadow:0 8px 20px rgba(11,31,77,.18)}
+body.lt .scr.hub>.htabs.fnav button{color:rgba(255,255,255,.66)}
+body.lt .scr.hub>.htabs.fnav button.sel{color:#fff;border-bottom-color:#7dd3fc;background:linear-gradient(0deg,rgba(125,211,252,.22),transparent)}
+body.lt[data-th^="lg:"] .scr.hub>.bar{background:linear-gradient(100deg,var(--lgc,#1e3a8a),#0b1f4d 85%)!important}
+body.lt[data-th^="lg:"] .scr.hub>.htabs.fnav{background:linear-gradient(100deg,#0b1f4d,var(--lgc,#1e3a8a))}
+body.lt[data-th="cup"] .scr.hub>.bar,body.lt[data-th="cup"] .scr.hub>.htabs.fnav{background:linear-gradient(100deg,#8e0c20,#3b0a14)!important}
+body.lt[data-th="wc"] .scr.hub>.bar,body.lt[data-th="wc"] .scr.hub>.htabs.fnav{background:linear-gradient(100deg,#0b5a3a,#0b3b2a)!important}
+body.lt .scr.hub>.htabs.fnav .dot{box-shadow:0 0 0 2px #1e3a8a}
+/* sub-abas (pílulas) */
+body.lt .fsub button{background:#fff;border:1px solid #cdd8f6;color:#334a85}
+body.lt .fsub button.sel{background:linear-gradient(135deg,#2563eb,#4f46e5);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(79,70,229,.3)}
+/* segmentos */
+body.lt .seg,body.lt .htabs:not(.fnav){background:#e4e9fb;border:1px solid #d3dbf5}
+body.lt .seg button,body.lt .htabs:not(.fnav) button{color:#3b4a7a;background:transparent}
+body.lt .seg button.sel,body.lt .htabs:not(.fnav) button.sel,body.lt .onav button.sel{background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;box-shadow:0 4px 12px rgba(79,70,229,.3)}
+body.lt .onav button{background:#fff;border:1px solid #d3dbf5;color:#334a85}
+/* campos e seletores */
+body.lt .spn,body.lt .fld{background:#f1f6ff;border:1px solid #cfdcfb}
+body.lt .spb{background:#dce7ff;color:#1e40af;border:0}
+body.lt .spb:active{background:#2563eb;color:#fff}
+body.lt input,body.lt .fld input{background:#fff;border:1px solid #cfdcfb;color:var(--ink)}
+body.lt input[type=range]{accent-color:#2563eb;background:transparent;border:0}
+/* listas e tabelas: linhas em azul claro alternado, a sua linha em destaque */
+body.lt .lr{background:#f5f8ff}body.lt .lr:nth-child(even){background:#eaf0ff}
+body.lt .lr.me,body.lt .mtr.me,body.lt .pi.lr.me{background:linear-gradient(90deg,#c9dcff,#e3ecff)!important;box-shadow:inset 4px 0 0 #2563eb;border-color:transparent}
+body.lt .lhh{background:#e2e9fb;border-radius:8px}
+body.lt .mtr:nth-child(even){background:#f1f5ff}
+body.lt .pkr{background:#fff;border:1px solid #d6e0f7}body.lt .pkr:nth-child(even){background:#f6f9ff}
+body.lt .pkr.cur,body.lt .pkr.sel{background:linear-gradient(90deg,#d6e4ff,#eef3ff);border-color:#93b4f5;box-shadow:inset 4px 0 0 #2563eb}
+/* caixas de números, tags, barras */
+body.lt .stats>div{background:linear-gradient(180deg,#f3f7ff,#e8efff);border:1px solid #d3def8}
+body.lt .tag{background:#e0ebff;border:1px solid #c3d6fb;color:#1e3a8a}
+body.lt .tag.dn{background:#ffe4e4;border-color:#fbc2c2;color:#b1192b}
+body.lt .tag.up{background:#dcfce7;border-color:#a7ecc0;color:#11683a}
+body.lt .adt{background:#fff1c7;color:#7a5200;border:1px solid #f3d27a}body.lt .adt.up{background:#dcfce7;color:#11683a;border-color:#a7ecc0}
+body.lt .xp{background:#dfe6f6}
+body.lt .msbar{background:#dfe6f6}
+body.lt .str span{background:#e6ecf8}
+body.lt .pat i,body.lt .evbar{background:#e2e8f5}
+body.lt .conf .xp,body.lt .ccbar{background:#dfe6f6}
+/* botões secundários com cor */
+body.lt .btn{background:linear-gradient(180deg,#ffffff,#eaf1ff);border:1px solid #c9d8f5;color:var(--ink)}
+body.lt .btn.dec{background:linear-gradient(180deg,#ffffff,#eef3ff);border:1px solid #cdd9f5}
+body.lt .btn.p,body.lt .btn.dec.p{background:linear-gradient(135deg,var(--p1),var(--p2));border:1px solid rgba(255,255,255,.4)}
+body.lt .btn.danger,body.lt .btn.red,body.lt .btn.dec.danger,body.lt .btn.dec.red{background:linear-gradient(135deg,#f87171,#dc2626);color:#fff;border:1px solid rgba(255,255,255,.35)}
+body.lt .btn.danger .tx small,body.lt .btn.dec.danger .tx small{color:rgba(255,255,255,.85)}
+body.lt .btn.dec.danger .bbg,body.lt .btn.dec.red .bbg{background:rgba(255,255,255,.2);color:#fff}
+body.lt .btn.ghost{background:#eef3ff;border-color:#cfdcfb}
+body.lt .back{background:linear-gradient(180deg,#ffffff,#e4ecff);border:1px solid #c5d4f5;color:#1e3a8a}
+body.lt .chip{background:#fff;border:1px solid #cdd8f6;color:var(--ink)}
+/* seleções que precisam aparecer */
+body.lt .edlgs button{background:#fff;border:1px solid #d3dbf5;color:#334a85}body.lt .edlgs button.sel{background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;border-color:transparent}
+body.lt .tsel .btn,body.lt .tsel button{background:#eaf1ff;border:1px solid #c9d8f5}
+body.lt .celli{background:#fff;border:1px solid #d6e0f7}body.lt .celli.sel{background:linear-gradient(90deg,#d6e4ff,#eef3ff);border-color:#7ea5f3;box-shadow:inset 4px 0 0 #2563eb}
+body.lt .cch b{color:#9a5b00;filter:none}
+/* logos brancos sempre visíveis no claro */
+body.lt img[src*="-white."]:not(.tinfo img):not(.lgbig img){background:#0b1f4d;border-radius:8px;padding:2px;box-sizing:border-box}
+body.lt .tinfo img[src*="-white."]{background:none;padding:0}
+/* ficha do time (cartão escuro) */
+.tinfo .trf small{color:#c8d2e2}.tinfo .tilg{color:#b9c6da}.tinfo .tifc u{color:#9fb0c8}.tinfo .titot{border-color:rgba(255,210,63,.35)}
+body.lt .pzt .go{background:linear-gradient(135deg,#ffd23f,#f59e0b);color:#1b1300;box-shadow:0 4px 12px rgba(245,158,11,.35)}
+body.lt .pzt{background:rgba(255,255,255,.9);box-shadow:0 6px 18px rgba(11,31,77,.18)}
+body.lt .scr.hub>.bar .xclose{background:#fff;color:#dc2626;border:1px solid rgba(255,255,255,.6);box-shadow:0 3px 10px rgba(0,0,0,.2)}

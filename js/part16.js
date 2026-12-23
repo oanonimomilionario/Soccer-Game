@@ -71,3 +71,7 @@ function ltInlineFix(root){if(!document.body.classList.contains('lt'))return;for
  const Y=(.2126*r+.7152*g+.0722*b)/255;if(Y>.78)el.style.color='#0b1f4d';else if(Y>.6)el.style.filter='brightness(.7) saturate(1.3)'}}
 {const _r=renderHub;renderHub=function(...a){const r=_r(...a);try{ltInlineFix()}catch(e){}return r}}
 {const _s=scr;scr=function(...a){const r=_s(...a);try{ltInlineFix()}catch(e){}return r}}
+// barras da temporada: cor de time muito clara (branco) some no fundo branco — troca por outra cor do time
+{const _tp=teamPaint;teamPaint=function(T,avoid){const r=_tp(T,avoid);try{if(document.body.classList.contains('lt')&&clum(r.main)>.78){
+ const cand=[T.c1,T.c2,T.a1,T.a2].filter(c=>c&&clum(c)<=.78&&clum(c)>=.04&&(!avoid||cdist(c,avoid)>=95));const c=cand[0]||(avoid&&clum(avoid)<.35?'#7b86a0':'#1b2540');
+ return{main:c,css:`linear-gradient(180deg,${hexMix(c,'#ffffff',.18)},${c})`}}}catch(e){}return r}}
