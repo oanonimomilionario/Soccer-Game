@@ -2,6 +2,8 @@ package com.soccergame.app;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Base64;
@@ -10,6 +12,8 @@ import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -34,6 +38,8 @@ import java.nio.charset.StandardCharsets;
 public class MainActivity extends Activity {
     private static final String START = "https://appassets.androidplatform.net/assets/www/index.html";
     private WebView web;
+    private ValueCallback<Uri[]> fileCb;
+    private static final int PICK_FILE = 4242;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -50,7 +56,7 @@ public class MainActivity extends Activity {
         s.setDatabaseEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setAllowFileAccess(false);
-        s.setAllowContentAccess(false);
+        s.setAllowContentAccess(true); // para ler a imagem escolhida no editor (logos)
         s.setTextZoom(100);
         s.setCacheMode(WebSettings.LOAD_NO_CACHE); // sempre os arquivos da versão instalada
         web.clearCache(true);
@@ -62,6 +68,25 @@ public class MainActivity extends Activity {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest req) {
                 return loader.shouldInterceptRequest(req.getUrl());
+            }
+        });
+        // editor de jogo: escolher uma imagem do celular para o logo do time
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> cb, FileChooserParams params) {
+                if (fileCb != null) fileCb.onReceiveValue(null);
+                fileCb = cb;
+                Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                i.setType("image/*");
+                try {
+                    startActivityForResult(Intent.createChooser(i, "Logo"), PICK_FILE);
+                } catch (Exception e) {
+                    fileCb = null;
+                    cb.onReceiveValue(null);
+                    return false;
+                }
+                return true;
             }
         });
         web.addJavascriptInterface(new Store(new File(getFilesDir(), "save")), "SGNative");
@@ -134,6 +159,16 @@ public class MainActivity extends Activity {
     @SuppressWarnings("deprecation")
     @Override public void onBackPressed() {
         web.evaluateJavascript("window.sgBack?sgBack():false", v -> { if (!"true".equals(v)) moveTaskToBack(true); });
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req != PICK_FILE || fileCb == null) return;
+        Uri[] r = null;
+        if (res == RESULT_OK && data != null && data.getData() != null) r = new Uri[]{ data.getData() };
+        fileCb.onReceiveValue(r);
+        fileCb = null;
     }
 
     @Override protected void onPause() { super.onPause(); web.onPause(); }
