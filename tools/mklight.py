@@ -122,6 +122,12 @@ def split_decls(body):
     if cur.strip(): out.append(cur)
     return out
 
+# partes do jogo que continuam escuras no visual claro (sobre o campo): as regras claras não valem dentro delas
+OVL = ':not(:where(#pre *,#bnch *,#hud *,#touch *,#uclv *,#rtv *,#rtf *,#arr *,#rv *,#ph *,#cnall *,#ffsub *,#msg *))'
+def excl(s):
+    m = re.search(r'(::?(before|after|placeholder|selection|marker|first-letter|first-line|-webkit-[\w-]+))+\s*$', s)
+    if m: return s[:m.start()] + OVL + s[m.start():]
+    return s + OVL
 def prefix_sel(sel):
     out = []
     for s in split_top(sel, ','):
@@ -130,9 +136,9 @@ def prefix_sel(sel):
         if s.startswith(':root') or s.startswith('html'): continue
         if s.startswith('body'):
             m = re.match(r'body((?:[.\[#:][^\s>+~]*)?)(.*)', s, re.S)
-            out.append('body.lt' + m.group(1) + m.group(2))
+            out.append(excl('body.lt' + m.group(1) + m.group(2)))
         else:
-            out.append('body.lt ' + s)
+            out.append(excl('body.lt ' + s))
     return ','.join(out)
 
 def split_top(s, sep):
@@ -184,7 +190,7 @@ def walk(css, out, media=None):
             if not sel:
                 # partes que ficam escuras: sem cor própria, o texto herdaria o azul do visual claro
                 if bgcols and not has_color and stays_dark(True) and not RAW_NO.search(head):
-                    raw = ','.join('body.lt ' + x.strip() for x in split_top(head, ',') if x.strip() and not x.strip().startswith((':root', 'html', 'body')))
+                    raw = ','.join(excl('body.lt ' + x.strip()) for x in split_top(head, ',') if x.strip() and not x.strip().startswith((':root', 'html', 'body')))
                     if raw: out.append(raw + '{color:#fff}')
             if sel:
                 dark_bg = stays_dark(False)

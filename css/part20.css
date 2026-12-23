@@ -1,0 +1,8 @@
+/* SoccerGame — parte 20: textos legíveis em todas as telas (claro e escuro) */
+#ffsub{color:#1b1300}
+#ffsub.hb{color:#1b1300!important;text-shadow:none!important}
+/* botão desativado continua legível (ex.: "Escolha uma data — toque numa data futura…") */
+.btn:disabled{opacity:.58}body.lt .btn:disabled{opacity:.62}
+.btn:disabled .tx small{color:currentColor!important;opacity:.85}
+/* dias que já passaram no calendário: apagados, mas dá para ler */
+.cd.past{opacity:.62}

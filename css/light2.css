@@ -191,7 +191,7 @@ body.lt[data-th="wc"] .clp{background:linear-gradient(170deg,#ffffff,#eef7f2)!im
 /* contraste: textos coloridos pensados para fundo escuro ficam mais fortes no fundo branco */
 body.lt .btn.dec .chev{color:var(--b2)}
 body.lt .pat b,body.lt .pag h4 b,body.lt .pfr b[style],body.lt .evr b[style]{filter:brightness(.6) saturate(1.6)}
-body.lt .lub b{color:var(--ink)}body.lt .lub small{color:#5a6f94}
+body.lt .lub:not(:where(#pre *)) b{color:var(--ink)}body.lt .lub:not(:where(#pre *)) small{color:#5a6f94}
 body.lt .cch b{filter:brightness(.72) saturate(1.3)}
 body.lt .msh b{filter:brightness(.8)}
 body.lt .spdd{color:#1f4fb8;opacity:1}
