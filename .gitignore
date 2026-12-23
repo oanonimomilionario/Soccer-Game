@@ -4,3 +4,6 @@ Thumbs.db
 android/build/
 android/app/build/
 android/.gradle/
+
+# músicas pessoais (ficam só no seu artifact particular e no celular, fora do repositório público)
+assets/music/pl/

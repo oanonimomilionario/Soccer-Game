@@ -8,7 +8,7 @@ for root,dirs,fs in os.walk('.'):
     dirs[:]=[d for d in dirs if d not in('.git','.github','tools','android','build')]
     for f in fs:
         p=os.path.join(root,f)[2:].replace(os.sep,'/')
-        if p not in SKIP:files.append(p)
+        if p not in SKIP and not p.startswith('assets/music/pl/'):files.append(p)
 files.sort()
 h=hashlib.sha1()
 for f in files:h.update(f.encode());h.update(open(f,'rb').read())

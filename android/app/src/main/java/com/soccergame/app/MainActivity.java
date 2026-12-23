@@ -2,6 +2,7 @@ package com.soccergame.app;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.ClipData;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
@@ -70,17 +71,22 @@ public class MainActivity extends Activity {
                 return loader.shouldInterceptRequest(req.getUrl());
             }
         });
-        // editor de jogo: escolher uma imagem do celular para o logo do time
+        // escolher arquivos do celular: imagem para o logo do time (editor) ou músicas para a playlist (uma ou várias)
         web.setWebChromeClient(new WebChromeClient() {
             @Override
             public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> cb, FileChooserParams params) {
                 if (fileCb != null) fileCb.onReceiveValue(null);
                 fileCb = cb;
+                String type = "image/*";
+                String[] acc = params != null ? params.getAcceptTypes() : null;
+                if (acc != null && acc.length > 0 && acc[0] != null && acc[0].trim().length() > 0) type = acc[0].trim();
+                boolean multi = params != null && params.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE;
                 Intent i = new Intent(Intent.ACTION_GET_CONTENT);
                 i.addCategory(Intent.CATEGORY_OPENABLE);
-                i.setType("image/*");
+                i.setType(type);
+                if (multi) i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
                 try {
-                    startActivityForResult(Intent.createChooser(i, "Logo"), PICK_FILE);
+                    startActivityForResult(Intent.createChooser(i, type.startsWith("audio") ? "Músicas" : "Logo"), PICK_FILE);
                 } catch (Exception e) {
                     fileCb = null;
                     cb.onReceiveValue(null);
@@ -166,7 +172,13 @@ public class MainActivity extends Activity {
         super.onActivityResult(req, res, data);
         if (req != PICK_FILE || fileCb == null) return;
         Uri[] r = null;
-        if (res == RESULT_OK && data != null && data.getData() != null) r = new Uri[]{ data.getData() };
+        if (res == RESULT_OK && data != null) {
+            ClipData c = data.getClipData();
+            if (c != null && c.getItemCount() > 0) {
+                r = new Uri[c.getItemCount()];
+                for (int k = 0; k < c.getItemCount(); k++) r[k] = c.getItemAt(k).getUri();
+            } else if (data.getData() != null) r = new Uri[]{ data.getData() };
+        }
         fileCb.onReceiveValue(r);
         fileCb = null;
     }

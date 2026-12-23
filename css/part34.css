@@ -284,3 +284,6 @@ img.figi{display:block;width:100%;height:100%;object-fit:contain;pointer-events:
 .tb,.skipb,#skip,#bnch,#cfm{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .fcard.v2 .fc-fig img.figi{height:100%;width:auto;max-width:100%;filter:drop-shadow(0 .6cqh .8cqh rgba(0,0,0,.28))}
 .edpvp img.figi{width:min(130px,28vh);height:auto}
+/* pedir para ficar: linha inteira para o texto caber */
+.reqs.reqs2{display:flex!important;flex-direction:column;gap:6px;margin-top:6px}.reqs.reqs2 .btn{width:100%}
+.stay2 .btn{width:100%}

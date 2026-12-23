@@ -1,0 +1,82 @@
+/* SoccerGame — playlist: botões de música, aviso da música nova e o player */
+.mic{width:20px;height:20px;display:block}
+/* equalizador animado */
+.mteq{display:inline-flex;align-items:flex-end;gap:2px;height:12px;flex:none}
+.mteq i{display:block;width:3px;height:30%;border-radius:2px;background:currentColor;opacity:.85}
+.mteq.on i,.on>.mteq i,.muschip.on .mteq i{animation:mteq .9s ease-in-out infinite}
+.mteq i:nth-child(2){animation-delay:-.3s!important}.mteq i:nth-child(3){animation-delay:-.6s!important}.mteq i:nth-child(4){animation-delay:-.15s!important}.mteq i:nth-child(5){animation-delay:-.45s!important}
+@keyframes mteq{0%,100%{height:25%}50%{height:100%}}
+.mteq.big{height:34px;gap:4px}.mteq.big i{width:6px}
+
+/* botão da tela inicial: mostra o nome da música */
+.chip.muschip{display:inline-flex;align-items:center;gap:7px;max-width:210px}
+.chip.muschip .mcs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-size:12.5px}
+.chip.muschip .mteq{color:#1f6fff}body:not(.lt) .chip.muschip .mteq{color:#ffd23f}
+/* central dos modos (barra de navegação) e telas com barra */
+.htabs .musnav{flex:none!important;display:flex!important;align-items:center;gap:4px;padding:0 10px!important}
+.htabs .musnav .ico{width:18px;height:18px}.htabs .musnav .mteq{height:10px}
+.htabs .musnav:not(.on) .mteq{display:none}
+#ui .bar .musbar{flex:none;display:flex;align-items:center;justify-content:center;gap:4px;height:34px;min-width:34px;padding:0 9px;margin-left:auto;margin-right:8px;border-radius:999px;cursor:pointer;
+ border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:inherit}
+body.lt #ui .bar .musbar{border-color:rgba(11,31,77,.14);background:#fff;color:#0b1f4d;box-shadow:0 2px 6px rgba(11,31,77,.08)}
+#ui .bar .musbar .ico{width:17px;height:17px}#ui .bar .musbar .mteq{height:10px;color:#1f6fff}#ui .bar .musbar:not(.on) .mteq{display:none}
+#ui .bar .musbar+.logo,#ui .bar .musbar~*{margin-left:0}
+
+/* aviso da música nova */
+#mustoast{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:8px;max-width:min(270px,60vw);
+ padding:6px 12px 6px 10px;border-radius:14px;background:rgba(8,12,22,.9);color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);
+ transform:translateY(140%);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .3s;pointer-events:none}
+#mustoast.on{transform:none;opacity:1}
+#mustoast .mteq{color:#ffd23f;height:16px}#mustoast .mteq i{width:3.5px}
+.mttx{min-width:0;display:flex;flex-direction:column}.mttx b{font:800 13.5px/1.15 Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mttx small{font:600 11px/1.2 Barlow,sans-serif;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* player */
+#musov{position:fixed;inset:0;z-index:38;display:flex;align-items:center;justify-content:center;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+#musov[hidden]{display:none}
+.mubg{position:absolute;inset:0;background:rgba(3,8,18,.7);animation:mnfade .25s ease both}
+@keyframes mupop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.mubox{position:relative;width:min(860px,100%);height:min(100%,520px);display:flex;flex-direction:column;border-radius:18px;overflow:hidden;color:#fff;
+ background:radial-gradient(120% 90% at 0% 0%,#2a1d5e 0,transparent 55%),radial-gradient(90% 80% at 100% 100%,#0f4a63 0,transparent 60%),linear-gradient(160deg,#141a30,#070a14);
+ box-shadow:0 24px 60px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.1);animation:mupop .3s cubic-bezier(.2,.9,.3,1.1) both}
+.muhd{flex:none;display:flex;align-items:center;justify-content:space-between;padding:10px 12px 6px 16px}
+.muhd b{display:flex;align-items:center;gap:8px;font:800 italic 20px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.02em}.muhd b .mic{color:#ffd23f}
+.muclose{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}.muclose .mic{width:16px;height:16px}
+.mugr{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:12px;padding:0 12px 12px}
+.munow{display:flex;flex-direction:column;align-items:center;text-align:center;min-height:0;padding:6px 8px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.muart{position:relative;flex:1;min-height:70px;max-height:150px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;margin:4px 0 6px}
+.mudisc{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#0b0d14 0 2px,#1a1e2c 2px 4px);box-shadow:0 8px 22px rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,255,255,.06)}
+.mudisc i{position:absolute;left:33%;top:33%;width:34%;height:34%;border-radius:50%;background:conic-gradient(#ffd23f,#ff5a7a,#7b5cff,#2ec4b6,#ffd23f);box-shadow:0 0 0 3px #0b0d14}
+.munow.on .mudisc{animation:mudisc 3.2s linear infinite}
+@keyframes mudisc{to{transform:rotate(360deg)}}
+.muart .mteq{position:relative;z-index:1;color:#fff;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6));opacity:.0;transition:opacity .3s}.munow.on .muart .mteq{opacity:.9}
+.must{font:800 9.5px/1 Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ffd23f}
+.mutt{display:block;max-width:100%;margin-top:4px;font:800 17px/1.15 Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.muar{display:block;max-width:100%;font:600 12px/1.2 Barlow,sans-serif;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mupr{width:100%;margin-top:8px;cursor:pointer;padding:4px 0}
+.mupr u{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden}.mupr u i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#ffd23f,#ff5a7a)}
+.mupr span{display:flex;justify-content:space-between;margin-top:3px}.mupr em{font:700 10px/1 Barlow,sans-serif;font-style:normal;opacity:.7}
+.muctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:4px}
+.muctl button{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .1s}
+.muctl button:active{transform:scale(.92)}.muctl .mic{width:18px;height:18px}
+.muctl .mupp{width:54px;height:54px;background:linear-gradient(160deg,#ffd23f,#f59e0b);color:#2a1d00;box-shadow:0 6px 16px rgba(245,158,11,.35)}.muctl .mupp .mic{width:22px;height:22px}
+.muvol{display:flex;align-items:center;gap:8px;width:100%;margin-top:8px;font:700 10px/1 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.muvol input{flex:1;accent-color:#ffd23f}
+.musnd{margin-top:8px}
+.munote{margin:6px 0 0;font:500 10.5px/1.3 Barlow,sans-serif;opacity:.6}
+.mulist{display:flex;flex-direction:column;min-height:0}
+.mulh{display:flex;align-items:baseline;justify-content:space-between}.mulh b{font:800 13px/1 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.08em}.mulh small{font:700 11px/1 Barlow,sans-serif;opacity:.65}
+.mushuf{margin:3px 0 6px;font:500 10.5px/1.3 Barlow,sans-serif;opacity:.6}
+.murs{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:3px;padding-right:3px;-webkit-overflow-scrolling:touch}
+.mur{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 8px;border-radius:9px;cursor:pointer;background:rgba(255,255,255,.04);border:1px solid transparent}
+.mur:active{background:rgba(255,255,255,.1)}
+.mur.cur{background:rgba(255,210,63,.12);border-color:rgba(255,210,63,.45)}.mur.bad{opacity:.4}
+.mun{flex:none;width:20px;text-align:center;font:800 12px/1 'Barlow Condensed',sans-serif;opacity:.7}.mur.cur .mun{opacity:1;color:#ffd23f}
+.mut{flex:1;min-width:0;display:flex;flex-direction:column}.mut b{font:700 13px/1.15 Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mut small{display:flex;gap:6px;align-items:center;font:600 10.5px/1.2 Barlow,sans-serif;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mut em{font-style:normal;font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;padding:1px 5px;border-radius:4px;background:#2ec4b6;color:#032b2b;opacity:1}
+.mud{flex:none;font:700 10.5px/1 Barlow,sans-serif;opacity:.6}
+.mux{flex:none;width:30px;height:30px;border-radius:8px;border:0;background:transparent;color:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.mux:active,.mux:hover{background:rgba(239,68,68,.18);color:#fca5a5}.mux .mic{width:15px;height:15px}
+.muft{flex:none;display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.muft .btn{flex:1;min-height:38px;margin:0}
+.muimp .mic{width:16px;height:16px;margin-right:6px}
+@media (max-width:700px){.mubox{height:100%}.mugr{grid-template-columns:1fr;overflow-y:auto}.murs{max-height:none;overflow:visible}}
