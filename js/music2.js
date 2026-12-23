@@ -26,7 +26,7 @@
 
 /* ---------- estado ---------- */
 const PLM={all:[],bag:[],hist:[],cur:null,a:null,started:false,want:false,userPause:false,hold:false,ready:false,broken:new Set(),url:null,raf:0,toastT:0};
-const PL_BASE=[{id:'b:neffex-cold',src:'assets/music/neffex-cold.mp3',t:'Cold',a:'NEFFEX',d:0}];
+const PL_BASE=[];
 const plVol=()=>{const v=S.musVol;return v==null?.55:clamp(+v,0,1)};
 function plOff(){try{return JSON.parse(localStorage.getItem('sg.mus.off')||'[]')}catch(e){return[]}}
 function plSetOff(a){try{localStorage.setItem('sg.mus.off',JSON.stringify(a))}catch(e){}}
@@ -109,7 +109,7 @@ function plBegin(){if(PLM.started)return;PLM.started=true;const id=plNextId();if
 {const _ls=ACT.lsel;ACT.lsel=(...a)=>{const r=_ls(...a);PLM.want=true;if(PLM.ready)plBegin();return r}}
 // a música antiga do menu não toca mais sozinha
 musStart=function(){};musFadeOut=function(){};
-try{if(typeof MUS!=='undefined'&&MUS.a){MUS.a.pause();MUS.a=null;MUS.state='done'}}catch(e){}
+const plOldStop=()=>{try{if(typeof MUS!=='undefined'){if(MUS.a){MUS.a.pause();MUS.a.removeAttribute('src');MUS.a=null}MUS.state='done'}}catch(e){}};plOldStop();setTimeout(plOldStop,400);setTimeout(plOldStop,1500)
 // só para durante a partida (escolha de uniforme, jogo, pênaltis) e enquanto um vídeo toca
 function plWantHold(){if(typeof M!=='undefined'&&M&&!M.demo&&M.state!=='end')return true;for(const v of document.querySelectorAll('video'))if(!v.paused&&!v.muted&&!v.ended)return true;return false}
 setInterval(()=>{const h=plWantHold();if(h!==PLM.hold){PLM.hold=h;plSync(false);plUI()}},400);
@@ -175,4 +175,5 @@ const plChipHTML=()=>{const tr=plGet(PLM.cur);return`<button class="chip muschip
 // opções › áudio: atalho para a playlist
 {const _o=opts;opts=function(...a){const r=_o(...a);try{if(typeof OSEC!=='undefined'&&OSEC==='audio'){const p=document.querySelector('#ui .stage .pnl:last-child, #ui .stage .pnl');if(p&&!p.querySelector('[data-act="musOpen"]'))p.insertAdjacentHTML('beforeend',`<div class="orow"><span>${t('musT')}</span>${btn(t('musList'),'musOpen',{cls:'sm',ico:'sound'})}</div>`)}}catch(e){}return r}}
 try{if(typeof BMAP!=='undefined'){BMAP.musImport=['plus','go'];BMAP.musRestore=['swap','neutral'];BMAP.musSound=['sound','go']}}catch(e){}
+try{const o=plOff().filter(x=>x!=='b:neffex-cold');plSetOff(o)}catch(e){}
 plLoad();

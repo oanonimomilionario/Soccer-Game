@@ -1,7 +1,7 @@
 // SoccerGame — música do menu: ao abrir o app sorteia uma faixa (chances iguais entre as da lista),
 // toca em loop no menu e some suavemente quando o jogador entra num modo de jogo.
-// Para adicionar outra faixa, coloque o .mp3 em assets/music/ e o nome nesta lista.
-const MUSIC_TRACKS=['assets/music/neffex-cold.mp3'];
+// (substituída pela playlist em music2.js: esta parte não toca mais nada)
+const MUSIC_TRACKS=[];
 const MUS={a:null,vol:.55,state:'idle',raf:0};
 function musStart(){if(MUS.state!=='idle'||!S.sound||!MUSIC_TRACKS.length)return;
  const src=MUSIC_TRACKS[Math.floor(Math.random()*MUSIC_TRACKS.length)];
@@ -17,7 +17,7 @@ function musFadeOut(){if(MUS.state!=='playing')return;MUS.state='done';musRamp(0
 // o navegador só deixa tocar depois do primeiro toque; no APK toca direto
 addEventListener('pointerdown',()=>{if(MUS.state==='idle')musStart()},{capture:true});
 addEventListener('keydown',()=>{if(MUS.state==='idle')musStart()},{capture:true});
-setTimeout(musStart,300);
+
 // abrir um modo de jogo
 for(const k of['kick','mLiga','mCopa','mUcl','wc','pcGo','mcGo']){const f=ACT[k];if(f)ACT[k]=(...a)=>{musFadeOut();return f(...a)}}
 {const _oh=openHub;openHub=function(...a){musFadeOut();return _oh.apply(this,a)}}
