@@ -12,7 +12,7 @@ function rsSimStats(r){let h=rsHash([r.a,r.b,r.ga,r.gb,(r.goals||[]).map(g=>g.m)
 function rsStats(r,simulated){if(LASTM&&!simulated){if(LASTM.teams[0]===r.a&&LASTM.teams[1]===r.b)return{st:LASTM.st,real:true};if(LASTM.teams[0]===r.b&&LASTM.teams[1]===r.a)return{st:[LASTM.st[1],LASTM.st[0]],real:true}}
  return{st:rsSimStats(r),real:false}}
 function rsGoalsHL(r){const gs=(r.goals||[]).slice().sort((a,b)=>a.m-b.m);if(!gs.length)return`<p class="note">${t('noGoals')}</p>`;
- return`<div class="hll">${gs.map(g=>{const T=TEAMS[g.t===0?r.a:r.b];return`<div class="hlr"><em>${g.m}'</em><span class="hli">⚽</span><span>${chip(T)}</span><b>${esc(g.nm||tn(g.t===0?r.a:r.b))}</b><small>${t('hl_goal')}${g.anm?' · '+esc(g.anm):''}</small></div>`}).join('')}</div>`}
+ return`<div class="hll">${gs.map(g=>{const T=TEAMS[g.t===0?r.a:r.b];return`<div class="hlr"><em>${typeof gMin43==='function'?gMin43(g):g.m}'</em><span class="hli">⚽</span><span>${chip(T)}</span><b>${esc(g.nm||tn(g.t===0?r.a:r.b))}</b><small>${t('hl_goal')}${g.anm?' · '+esc(g.anm):''}</small></div>`}).join('')}</div>`}
 function rsPlayer(r,extra){const ex=extra||'',m=ex.match(/<div class="ovr"[^>]*>\s*<b>([\d.,]+)<\/b>/);
  if(m&&typeof pc!=='undefined'&&pc&&HB.k==='pc'){const rt=parseFloat(m[1].replace(',','.')),w=pc.lg.w,lines=[...ex.matchAll(/<small(?: class="(?:up)")?>([\s\S]*?)<\/small>/g)].map(x=>x[1]).filter(x=>!/^<b/.test(x)).slice(0,3);
   return`<div class="rsp"><div class="rspc">${fifaCard(w,'me',{cls:'sm'})}</div><div class="rspi"><div class="rsrt" style="--rc:${rtColor(rt)}"><b>${rt.toFixed(1)}</b><small>${t('sRating')}</small></div><b class="rspn">${esc(pc.name)}</b>${lines.map(x=>`<small>${x}</small>`).join('')}</div></div>`}
@@ -20,7 +20,7 @@ function rsPlayer(r,extra){const ex=extra||'',m=ex.match(/<div class="ovr"[^>]*>
  return''}
 function rsBuild(r,verdict,after,simulated,extra){RER=null;LASTRS=[r,verdict,after,simulated,extra];ACT._after=after||null;
  const A=TEAMS[r.a],B=TEAMS[r.b],gs=r.goals||[],v=verdict||verdictOf(r),bad=v===t('loss')||v===t('eliminated'),drw=v===t('draw');
- const side=k=>gs.filter(g=>g.t===k).sort((a,b)=>a.m-b.m).map(g=>`<span>${g.m}' ${esc(g.nm?surname(g.nm):'')}</span>`).join('');
+ const side=k=>gs.filter(g=>g.t===k).sort((a,b)=>a.m-b.m).map(g=>`<span>${typeof gMin43==='function'?gMin43(g):g.m}' ${esc(g.nm?surname(g.nm):'')}</span>`).join('');
  const crest=T=>`<span class="rscr">${chip(T)}</span>`;
  const score=`<div class="rsS"><div class="rsT">${crest(A)}<b>${tn(r.a)}</b><div class="rsG">${side(0)}</div></div>
   <div class="rsN"><small>${simulated?t('simResult'):t('fullTime')}</small><b>${r.ga}<i>–</i>${r.gb}</b>${r.pa!==null&&r.pa!=null?`<em>${t('pensLine',r.pa,r.pb)}</em>`:''}</div>

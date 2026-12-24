@@ -68,7 +68,7 @@ ACT.start=()=>{RER=null;if(SU.mode==='amistoso'){playMatch(SU.team,SU.opp,friend
 /* ---------- resultado ---------- */
 function resultScreen(r,verdict,after,simulated,extra){RER=null;
  ACT._after=after||null;const A=TEAMS[r.a],B=TEAMS[r.b],gs=r.goals||[];
- const side=k=>gs.filter(g=>g.t===k).map(g=>`<span>${g.m}' ${g.nm?esc(g.nm):tn(k===0?r.a:r.b)}${g.anm?` <small>(${esc(g.anm)})</small>`:''}</span>`).join('');
+ const side=k=>gs.filter(g=>g.t===k).map(g=>`<span>${typeof gMin43==='function'?gMin43(g):g.m}' ${g.nm?esc(g.nm):tn(k===0?r.a:r.b)}${g.anm?` <small>(${esc(g.anm)})</small>`:''}</span>`).join('');
  const left=pnl(simulated?t('simResult'):t('fullTime'),`<div class="vsx"><div class="tmx"><span class="crx">${chip(A)}</span><b>${tn(r.a)}</b></div><div class="mid">${r.ga} – ${r.gb}</div><div class="tmx"><span class="crx">${chip(B)}</span><b>${tn(r.b)}</b></div></div>
   ${r.pa!==null?`<div class="tag">${t('pensLine',r.pa,r.pb)}</div>`:''}
   ${simulated&&!gs.length?'':gs.length?`<div class="gls fill"><div>${side(0)}</div><div>${side(1)}</div></div>`:`<div class="tag">${t('noGoals')}</div>`}
