@@ -1,0 +1,10 @@
+/* SoccerGame — parte 46: botão de resetar pontos de atributo */
+.evr46{margin-top:8px}
+.evr46 .btn{width:100%;justify-content:flex-start}
+.evr46 .btn .ico{width:18px;height:18px;flex:none}
+.evr46 .btn[disabled]{opacity:.45}
+/* letreiro: texto que não cabe rola como painel de LED (a cópia que emenda fica fora do fluxo) */
+.mq46{text-overflow:clip!important;text-align:left!important}
+.mq46t{display:inline-block;position:relative;white-space:nowrap;will-change:transform}
+.mq46c{position:absolute;left:100%;top:0;white-space:nowrap}
+.mq46w{display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
