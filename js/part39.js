@@ -262,7 +262,7 @@ function finOf(L){if(!mc)return null;let F=mc.fin;const club=L.team;
   if(old&&old.ss)for(const s in old.ss)F.hist.push({club:old.club,season:+s,...old.ss[s]})}
  return F}
 // tamanho do clube (0 a 1) na sua liga, capacidade do estádio — calculado uma vez por temporada
-function finSize(F,L){if(F.sz&&F.sz.s===L.season&&F.sz.lg===L.lg)return F.sz;const w=L.w,lg=finLg(L),ids=(LEAGUES[L.lg]||LEAGUES.pl).ids.slice().sort((a,b)=>clubStr(w,b)-clubStr(w,a));
+function finSize(F,L){if(F.sz&&F.sz.s===L.season&&F.sz.lg===L.lg)return F.sz;const w=L.w,lg=finLg(L),sv=new Map((LEAGUES[L.lg]||LEAGUES.pl).ids.map(i=>[i,clubStr(w,i)])),ids=[...sv.keys()].sort((a,b)=>sv.get(b)-sv.get(a));
  const i=Math.max(0,ids.indexOf(L.team)),s=ids.length>1?1-i/(ids.length-1):.5,[c0,c1]=LG_CAP[lg]||LG_CAP.pl,cap=Math.round((c0+(c1-c0)*Math.pow(s,1.25))/100)*100;
  return F.sz={s:L.season,lg:L.lg,v:s,cap}}
 function finWeekly(w,id,lg,s){const d=w.pl[id];if(!d)return 0;return Math.min(650e3,Math.round((LG_WAGE[lg]||LG_WAGE.pl)*Math.pow(1.15,(d.o||70)-74)*(.85+.3*s)/100)*100)}
@@ -302,10 +302,10 @@ function finMatch(F,L,d,home,opp,kind,cn,neutral){const lg=finLg(L),os=TEAMS[opp
  if(home){const g=finGate(L,F,opp,kind);finAdd(F,L,d,'gate',g,'fin_e_gate',[os,cn]);finAdd(F,L,d,'ops',-(g*.14+40e3),'fin_e_ops',[os]);return}
  const base=kind==='eu'?(EU_TRV[F._ck]||350e3):(LG_TRV[lg]||60e3)*(kind==='cup'?.9:1);finAdd(F,L,d,'travel',-base*(.8+.6*hsh(d+os)),'fin_e_travel',[os,cn])}
 function finComp(F,L,key,C,ok,once){const club=L.team,w=L.w,cfg=compCfg(key,C),eu=!!UEFA_PZ[key],P=eu?UEFA_PZ[key]:CUP_PZ[LG_CTRY[L.lg]]||CUP_PZ.es,cn=compName(key,L),S_=C.season||L.season;
- const evOf=(k,i)=>C.ev.find(e=>e.k===k&&(i==null||e.i===i)),pz=(k2,v,txt,a,d)=>{if(!v||!ok(d))return;once(`${key}:${S_}:${k2}`,()=>{finAdd(F,L,d,'prize',v,txt,a);if(v>=1e6)addNews(L,'fin_n_prize',money(v),t(txt,...a))})};
+ const evOf=(k,i)=>C.ev.find(e=>e.k===k&&(i==null||e.i===i)),pz=(k2,v0,txt,a,d)=>{if(!v0||!ok(d)||F.keys[`${key}:${S_}:${k2}`])return;once(`${key}:${S_}:${k2}`,()=>{const v=typeof v0==='function'?v0():v0;if(!v)return;finAdd(F,L,d,'prize',v,txt,a);if(v>=1e6)addNews(L,'fin_n_prize',money(v),t(txt,...a))})};
  F._ck=key;
  if(eu){const dl=evOf('dlp'),d0=(dl&&dl.done?dl.d:null)||(C.lp&&C.ev.find(e=>e.k==='lp')||{}).d;
-  if(C.lp&&d0){pz('st',P.st,'fin_e_st',[cn],d0);const ids=C.teams.slice().sort((a,b)=>clubStr(w,b)-clubStr(w,a)),i=ids.indexOf(club),k=ids.length>1?1-i/(ids.length-1):.5;pz('vp',P.vp[0]+(P.vp[1]-P.vp[0])*k*k,'fin_e_vp',[cn],d0)}
+  if(C.lp&&d0){pz('st',P.st,'fin_e_st',[cn],d0);pz('vp',()=>{const sv=new Map(C.teams.map(i=>[i,clubStr(w,i)])),ids=C.teams.slice().sort((a,b)=>sv.get(b)-sv.get(a)),i=ids.indexOf(club),k=ids.length>1?1-i/(ids.length-1):.5;return P.vp[0]+(P.vp[1]-P.vp[0])*k*k},'fin_e_vp',[cn],d0)}
   (C.lr||[]).forEach((rs,i)=>{const e=evOf('lp',i),d=e&&e.d;if(!d||!ok(d))return;const r=(rs||[]).find(x=>x.a===club||x.b===club);if(!r)return;
    once(`${key}:${S_}:lpm${i}`,()=>{finMatch(F,L,d,r.a===club,r.a===club?r.b:r.a,'eu',cn);const gf=r.a===club?r.ga:r.gb,ga=r.a===club?r.gb:r.ga;
     if(gf>ga)finAdd(F,L,d,'prize',P.w,'fin_e_w',[cn]);else if(gf===ga)finAdd(F,L,d,'prize',P.d,'fin_e_d',[cn])})});
@@ -324,6 +324,7 @@ function finComp(F,L,key,C,ok,once){const club=L.team,w=L.w,cfg=compCfg(key,C),e
 // compras e vendas do técnico entram no extrato com o nome do jogador
 {const _d=myDeal;myDeal=function(L,id,from,to,fee,loan){const r=_d(L,id,from,to,fee,loan);try{if(mc&&mc.lg===L&&mc.fin&&(from===L.team||to===L.team)){const F=finOf(L),nm=pname(L.w,id);
  if(to===L.team)finAdd(F,L,curDate(L),'buy',-fee,'fin_e_buy',[nm],true);else finAdd(F,L,curDate(L),'sale',fee,'fin_e_sale',[nm],true)}}catch(e){console.error(e)}return r}}
+if(typeof fastScope==='function')finSync=fastScope(finSync);
 {const _r=renderHub;renderHub=function(...a){try{if(HB.k==='mc'&&mc&&mc.lg)finSync(mc.lg)}catch(e){}return _r(...a)}}
 {const _n=ACT.mcNext;if(_n)ACT.mcNext=(...a)=>{try{if(mc&&mc.lg)finSync(mc.lg)}catch(e){}return _n(...a)}}
 // aba Finanças (seção Clube)

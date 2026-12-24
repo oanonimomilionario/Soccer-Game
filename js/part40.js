@@ -83,16 +83,16 @@ function camShots(){const key=M?(M.demo?'demo':'m')+':'+(M.teams?M.teams[0].i+'-
  finally{CAM40.gen=false;M.demo=wasDemo;Object.assign(cam,keep);try{if(typeof BG_F!=='undefined')BG_F=true;if(!wasDemo)drawScene({...liveScene(),snap:false},S.cam,false)}catch(e){}}
  CAM40.key=key;CAM40.shots=out;return out}
 function camList(act,cur){const v=c=>act==='opt'?'cam:'+c:c;
- return`<div class="cml" data-cact="${act}">${CAM_ORDER.map(c=>`<button class="cmi ${c===cur?'sel':''}" data-act="${act}" data-v="${v(c)}" data-cam="${c}"><span class="cmp"><img alt="" data-cp="${c}"><i class="cmph">${camIcon(c)}</i>${c===cur?`<em class="cmon">✓ ${t('cam40Now')}</em>`:''}</span><b>${t('cam_'+c)}</b><small>${t('camd_'+c)}</small></button>`).join('')}</div><p class="note cmn">${t('cam40Hint')}</p>`}
-function camFill(){const imgs=document.querySelectorAll('.cml img[data-cp]');if(!imgs.length)return;requestAnimationFrame(()=>{let S_={};try{S_=camShots()}catch(e){}
- for(const im of document.querySelectorAll('.cml img[data-cp]')){const u=S_[im.dataset.cp];if(u){im.src=u;im.closest('.cmp').classList.add('ok')}}})}
+ return`<div class="cm4l" data-cact="${act}">${CAM_ORDER.map(c=>`<button class="cm4i ${c===cur?'sel':''}" data-act="${act}" data-v="${v(c)}" data-cam="${c}"><span class="cm4p"><img alt="" data-cp="${c}"><i class="cm4h">${camIcon(c)}</i>${c===cur?`<em class="cm4on">✓ ${t('cam40Now')}</em>`:''}</span><b>${t('cam_'+c)}</b><small>${t('camd_'+c)}</small></button>`).join('')}</div><p class="note cm4n">${t('cam40Hint')}</p>`}
+function camFill(){const imgs=document.querySelectorAll('.cm4l img[data-cp]');if(!imgs.length)return;requestAnimationFrame(()=>{let S_={};try{S_=camShots()}catch(e){}
+ for(const im of document.querySelectorAll('.cm4l img[data-cp]')){const u=S_[im.dataset.cp];if(u){im.src=u;im.closest('.cm4p').classList.add('ok')}}})}
 // menu de pausa da partida: a lista nova no lugar dos botões de câmera
 {const _cc=camChips;camChips=function(cur,act){if(act==='pcam')return camList('pcam',cur);return _cc(cur,act)}}
 {const _pm=pauseMenu;pauseMenu=function(...a){const r=_pm(...a);try{camFill()}catch(e){}return r}}
 // escolher uma câmera na pausa só marca a escolhida (sem refazer a tela)
-{const _pc=ACT.pcam;ACT.pcam=(v,el)=>{_pc(v,el);try{document.querySelectorAll('.cml .cmi').forEach(b=>{const on=b.dataset.cam===v;b.classList.toggle('sel',on);const sp=b.querySelector('.cmp');const e=sp.querySelector('.cmon');if(on&&!e)sp.insertAdjacentHTML('beforeend',`<em class="cmon">✓ ${t('cam40Now')}</em>`);else if(!on&&e)e.remove()})}catch(e){}}}
+{const _pc=ACT.pcam;ACT.pcam=(v,el)=>{_pc(v,el);try{document.querySelectorAll('.cm4l .cm4i').forEach(b=>{const on=b.dataset.cam===v;b.classList.toggle('sel',on);const sp=b.querySelector('.cm4p');const e=sp.querySelector('.cm4on');if(on&&!e)sp.insertAdjacentHTML('beforeend',`<em class="cm4on">✓ ${t('cam40Now')}</em>`);else if(!on&&e)e.remove()})}catch(e){}}}
 // tela de Opções → Câmera
-{const _s=scr;scr=function(html,opt){if(typeof html==='string'&&html.includes('class="camg"')){html=html.replace(/<div class="camg">[\s\S]*?<\/div><p class="note">[^<]*<\/p>/,camList('opt',S.cam))}const r=_s(html,opt);try{if(ui.querySelector('.cml'))camFill()}catch(e){}return r}}
+{const _s=scr;scr=function(html,opt){if(typeof html==='string'&&html.includes('class="camg"')){html=html.replace(/<div class="camg">[\s\S]*?<\/div><p class="note">[^<]*<\/p>/,camList('opt',S.cam))}const r=_s(html,opt);try{if(ui.querySelector('.cm4l'))camFill()}catch(e){}return r}}
 // 1e. textos na camisa (números e nomes): tamanhos de fonte arredondados → o celular reaproveita as letras já desenhadas
 try{const P=CanvasRenderingContext2D.prototype,fd=Object.getOwnPropertyDescriptor(P,'font');if(fd&&fd.set&&typeof ctx!=='undefined'){const FQ=new Map();
  Object.defineProperty(ctx,'font',{configurable:true,get(){return fd.get.call(this)},set(v){let q=FQ.get(v);if(q===undefined){q=String(v).replace(/(\d+(?:\.\d+)?)px/,(m,n)=>{const x=+n;return(x<8?Math.round(x*2)/2:Math.round(x))+'px'});if(FQ.size<4000)FQ.set(v,q)}fd.set.call(this,q)}})}}catch(e){}

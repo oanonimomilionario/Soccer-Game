@@ -1,0 +1,16 @@
+/* SoccerGame — parte 41: correções de telas */
+/* meu jogador: "valor · forma" quebra a linha em vez de um texto ficar por cima do outro */
+.pinfo small{flex-wrap:wrap;row-gap:0;white-space:normal}.pinfo small b{white-space:nowrap}
+/* ficha do clube nas propostas: o conteúdo rola inteiro e o papel previsto fica legível no fundo escuro */
+.cdbody>*{flex-shrink:0}
+.of2side .ctrole,.of2side .ctrole[class]{background:rgba(255,255,255,.16)!important;color:#fff!important}
+.of2side .ctrole.r4{background:#ffd23f!important;color:#111!important}.of2side .ctrole.r3{background:#3ecf6e!important;color:#06210f!important}
+.of2side .ctrole.r2{background:#5aa9ff!important;color:#071a33!important}.of2side .ctrole.r1{background:#e0a040!important;color:#231400!important}
+/* outras competições: a lista rola quando não cabe (o último cartão ficava cortado) */
+.cmpol{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:4px}.cmpol>*{flex-shrink:0}
+/* botão de gestão ao lado de Jogar/Simular: uma linha só (a fileira não passa da tela) */
+.btn.tmgob:not(.w) .tx small{display:none}
+/* outras competições: 8 cartões por linha no celular deitado (tudo cabe sem cortar) */
+@media (orientation:landscape){.cmog{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}.cmo{padding:6px 7px 6px;gap:3px}.cmo img{height:20px}.cmo .cmot b{font-size:13px;line-height:1.02;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+.seg.cam8{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;height:auto!important}
+.seg.cam8>button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;padding:6px 4px;min-width:0}
