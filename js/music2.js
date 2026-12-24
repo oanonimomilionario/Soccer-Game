@@ -112,8 +112,9 @@ musStart=function(){};musFadeOut=function(){};
 const plOldStop=()=>{try{if(typeof MUS!=='undefined'){if(MUS.a){MUS.a.pause();MUS.a.removeAttribute('src');MUS.a=null}MUS.state='done'}}catch(e){}};plOldStop();setTimeout(plOldStop,400);setTimeout(plOldStop,1500)
 // só para durante a partida (escolha de uniforme, jogo, pênaltis) e enquanto um vídeo toca
 function plWantHold(){if(typeof M!=='undefined'&&M&&!M.demo&&M.state!=='end')return true;for(const v of document.querySelectorAll('video'))if(!v.paused&&!v.muted&&!v.ended)return true;return false}
-setInterval(()=>{const h=plWantHold();if(h!==PLM.hold){PLM.hold=h;plSync(false);plUI()}},400);
-{const _nm=newMatch;newMatch=function(t0,t1,opt={}){const m=_nm(t0,t1,opt);if(!opt.demo&&!PLM.hold){PLM.hold=true;plSync(false);plUI()}return m}}
+const plToastOff=()=>{const el=$('mustoast');if(el)el.classList.remove('on')};
+setInterval(()=>{const h=plWantHold();if(h!==PLM.hold){PLM.hold=h;if(h)plToastOff();plSync(false);plUI()}},400);
+{const _nm=newMatch;newMatch=function(t0,t1,opt={}){const m=_nm(t0,t1,opt);if(!opt.demo){plToastOff();if(!PLM.hold){PLM.hold=true;plSync(false);plUI()}}return m}}
 document.addEventListener('visibilitychange',()=>plSync(true));
 // som do jogo desligado: a música também para
 {const _snd=ACT.sound;ACT.sound=(...a)=>{const r=_snd(...a);plSync(true);plUI();return r}}

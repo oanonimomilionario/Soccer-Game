@@ -248,7 +248,7 @@ function cineSkipIntro(){if(!M)return;if(M.cine){const C=M.cine;M.cine=null;docu
 {const _ie2=introEnd;introEnd=function(){const r=_ie2();if(M&&!M.intro)M.started=true;return r}}
 
 /* ---------- 4. substituição: sai um, quarto árbitro com a placa, entra o outro ---------- */
-{const _sw=swapIn;swapIn=function(p,c){const old=M&&!M.demo&&!M.ff&&(!M.ffSub||c&&c.id==='me')?{skin:p.skin,hair:p.hair,hs:p.hs,bd:p.bd,ey:p.ey,num:p.num,nm:p.nm,sl:p.sl,so:p.so,tu:p.tu,bc:p.bc,team:p.team,role:p.role,x:p.x,y:p.y}:null;
+{const _sw=swapIn;swapIn=function(p,c){const old=M&&!M.demo&&!M.ff&&(!M.ffSub||c&&c.id==='me')?{skin:p.skin,hair:p.hair,hs:p.hs,bd:p.bd,ey:p.ey,fc:p.fc,gl:p.gl,num:p.num,nm:p.nm,sl:p.sl,so:p.so,tu:p.tu,bc:p.bc,team:p.team,role:p.role,x:p.x,y:p.y,pid:p.pid,pos:p.npos||p.pos,o:p.o}:null;
  const r=_sw(p,c);if(old&&cineOK()&&M.started!==false){(M.subQ=M.subQ||[]).push({p,old})}return r}}
 function subCine(){const Q=M.subQ.splice(0,3),bx=W/2,off=actor({role:9,team:-1,skin:2,hair:1,hs:1,bd:1,x:bx,y:H+15,fx:0,fy:1,tu:1});
  off.board={out:Q.map(q=>q.old.num).join('·'),in:Q.map(q=>q.p.num).join('·')};setP(off,36);
@@ -363,5 +363,5 @@ if(!S.cine)S.cine='full';
   const orig=pickXI(w,C.club,opt.form0||clubForm(C.club),{ids:clubIds(w,C.club).filter(id=>id!=='me')}),inLu=new Set(opt.lu0.map(c=>c&&c.id));
   const id=orig[slot]!=null&&!inLu.has(orig[slot])?orig[slot]:orig.find(x=>!inLu.has(x));if(id!=null)out=pcard(w,id)}}}catch(e){}
  const res=_pm(a,b,opt,...r);
- try{if(out&&M&&!M.demo&&M.pro&&cineOK()){const p=M.pro;(M.subQ=M.subQ||[]).push({p,old:{skin:clamp(out.sk|0,0,SKIN.length-1),hair:clamp(out.hc|0,0,HAIR.length-1),hs:out.hs|0,bd:out.bd|0,ey:out.ey|0,num:out.num,nm:out.nm,sl:out.sl|0,so:out.so|0,tu:out.tu|0,bc:out.bc|0,team:p.team,role:p.role,x:p.x,y:p.y}})}}catch(e){}
+ try{if(out&&M&&!M.demo&&M.pro&&cineOK()){const p=M.pro;(M.subQ=M.subQ||[]).push({p,old:{skin:clamp(out.sk|0,0,SKIN.length-1),hair:clamp(out.hc|0,0,HAIR.length-1),hs:out.hs|0,bd:out.bd|0,ey:out.ey|0,num:out.num,nm:out.nm,sl:out.sl|0,so:out.so|0,tu:out.tu|0,bc:out.bc|0,fc:out.fc,gl:out.gl,team:p.team,role:p.role,x:p.x,y:p.y,pid:out.id,pos:out.pos,o:out.o}})}}catch(e){}
  return res}}

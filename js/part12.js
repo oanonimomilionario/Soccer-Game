@@ -75,8 +75,11 @@ function mcClear(){const el=$('mcards');if(el)el.querySelectorAll('.mcw').forEac
   if(best){const S_=C._mcs||(C._mcs=new Set());if(!S_.has(best)&&(C.kind!=='inv'||!S_.size)){S_.add(best);mcShow(best,t('mcSpot'),'#f5c518',2.3)}}}
  }catch(e){}}}
 // substituição: quem sai e quem entra, no lado do time
-{const _sc=subCine;subCine=function(){const Q=(M.subQ||[]).slice(0,3);const r=_sc();try{for(const q of Q){const side=q.p.team===1?'r':'l';const o={...q.old,team:q.p.team,pid:q.old.pid!=null?q.old.pid:(q.old.id!=null?q.old.id:null),pos:q.old.pos||q.p.pos,o:q.old.o||q.p.o};
-  mcShow(o,t('mcOut'),'#e0242b',4.2,side);mcShow(q.p,t('mcIn'),'#3ecf6e',4.2,side)}}catch(e){}return r}}
+// cada dupla (quem sai e quem entra) aparece na sua vez, com os dados do próprio jogador — nunca os de quem entrou
+{const _sc=subCine;subCine=function(){const Q=(M.subQ||[]).slice(0,3);const r=_sc();try{Q.forEach((q,i)=>{const side=q.p.team===1?'r':'l';
+  const o={...q.old,team:q.p.team,pid:q.old.pid!=null?q.old.pid:(q.old.id!=null?q.old.id:null),pos:q.old.pos||'',o:q.old.o||60};
+  const inn={...q.p,pid:q.p.pid,nm:q.p.nm,o:q.p.o,pos:q.p.npos||q.p.pos,team:q.p.team},dur=Q.length>1?2.5:4.2;
+  setTimeout(()=>{if(!M||M.demo)return;mcShow(o,t('mcOut'),'#e0242b',dur,side);mcShow(inn,t('mcIn'),'#3ecf6e',dur,side)},i*2700)})}catch(e){}return r}}
 // confusão: os dois envolvidos
 {const _fc=fightCine;fightCine=function(F){const r=_fc(F);try{if(F&&F.f)mcShow(F.f,t('mcHot'),'#ff7a1a',3);if(F&&F.v)mcShow(F.v,t('mcHot'),'#ff7a1a',3)}catch(e){}return r}}
 // some quando a partida pausa, termina ou volta ao menu
