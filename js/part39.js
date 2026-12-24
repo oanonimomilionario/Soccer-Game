@@ -447,7 +447,7 @@ playVid=function(src,cb){const ov=$('uclv'),v=$('uclvid');if(!ov||!v||!src){if(c
   stall+=.5;if(stall>=1.5)go();if(stall>=(started?6:9))fin()},500)};
 playIntro=function(cb){
  if(VID_NEXT){const k=VID_NEXT;VID_NEXT=null;const fr=SWS[SWS.length-1],ck=CUR_COMP;return playVid(compCfg(k,fr&&fr.L[k]).vid,fr?()=>withComp(fr.L,ck,cb):cb)}
- if(!CUR_COMP||CUR_COMP==='cl'){if(S.uclIntro===false){cb();return}return playVid(CL_BASE.intro||'assets/ucl-intro.mp4',cb)}
+ if(!CUR_COMP||CUR_COMP==='cl'){if(S.uclIntro===false){cb();return}return cb()}
  const fr=SWS[SWS.length-1],ck=CUR_COMP,go=()=>withComp(fr.L,ck,cb);const src=CFG_NOW.intro;if(!src||S.uclIntro===false)return go();return playVid(src,go)};
 // enquanto o vídeo passa, o jogo de fundo e as telas não desenham (o aparelho fica livre para o vídeo)
 {const _f=frame;frame=function(now){if(document.body.classList.contains('vidon')&&!(M&&!M.demo&&!M.paused&&M.state==='play')){requestAnimationFrame(frame);last=now;return}return _f(now)}}

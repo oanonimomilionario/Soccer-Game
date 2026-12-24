@@ -83,14 +83,15 @@ function drawMan(p,kit,sx,sy,k,dirO){
  ctx.save();ctx.translate(sx+ox,sy-jy);
  if(p._rot)ctx.rotate(p._rot);else if(p.slide>0)ctx.rotate(dir*1.3);else if(p.down>0){ctx.translate(0,-1.5*u);ctx.rotate(-dir*1.42)}else if(p.stun>0)ctx.rotate(-dir*.35);
  ctx.lineCap='round';ctx.lineJoin='round';
- const bob=Math.abs(Math.cos(p.ph))*.6*u*run,hip=-8.6*u+low-bob;
+ const fbv=view!=='s'&&!p.slide&&!(p.down>0)&&!p._rot,bob=Math.abs(Math.cos(p.ph))*(fbv?1.25:.6)*u*run,hip=-8.6*u+low-bob;
  // pernas: coxa e canela com joelho dobrando para a frente; o pé sobe quando a perna volta
  for(const s of[1,-1]){let kx,ky,fx,fy,ang=0;
   const fb=view!=='s'&&!p.slide&&!(p.down>0)&&!p._rot,hx=fb?s*1.15*u:s*.35*u;
   if(pose===2){kx=s*1.5*u;ky=-1*u;fx=-dir*3.6*u+s*.5*u;fy=-.5*u;if(fb){fx=s*2.2*u;kx=s*2.5*u}}
   else if(pose===3&&pt>=.6){fx=s*2.6*u;fy=-.6*u;kx=s*1.9*u;ky=-4.6*u}
   // de frente ou de costas: as duas pernas lado a lado, retas em V; na corrida o pé sobe e desce sem cruzar
-  else if(fb){const a=p.ph+(s>0?0:Math.PI),up=Math.max(0,Math.cos(a))*(1.3+1.7*spr)*u*run;fx=s*(1.6+.45*run)*u;fy=-.6*u-up;kx=hx+(fx-hx)*.5+s*.06*u;ky=hip+(fy-hip)*.5}
+  // de frente/de costas: a perna que vem sobe com o joelho dobrado e a outra fica plantada (passada bem visível)
+  else if(fb){const a=p.ph+(s>0?0:Math.PI),c=Math.cos(a),up=Math.max(0,c)*(2.1+2.6*spr)*u*run,pl=Math.max(0,-c)*.5*u*run;fx=s*(1.4+.35*run)*u+s*Math.max(0,c)*.25*u*run;fy=-.6*u-up+pl;kx=hx+(fx-hx)*.5+s*(.08+.6*Math.max(0,c)*run)*u;ky=hip+(fy-hip)*.5-up*.38}
   else{const a=p.ph+(s>0?0:Math.PI),stride=(3.9+2.4*spr)*u*run,up=Math.max(0,Math.cos(a-.5))*(1.5+2.2*spr)*u*run;
    fx=s*.95*u*(1-run)+dir*Math.sin(a)*stride;fy=-.6*u-up;ang=dir*Math.min(.65,up/(2.4*u))*(Math.sin(a)<0?1:-.45);const r=ik(s*.35*u,hip,fx,fy,4.25*u,4.25*u,-dir);kx=r[0];ky=r[1];fx=r[2];fy=r[3]}
   ctx.strokeStyle=skin;ctx.lineWidth=1.75*u;ctx.beginPath();ctx.moveTo(hx,hip);ctx.lineTo(kx,ky);ctx.lineTo(fx,fy);ctx.stroke();
@@ -101,11 +102,13 @@ function drawMan(p,kit,sx,sy,k,dirO){
  // calção
  ctx.fillStyle=shorts;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(-2.8*u,hip-1.9*u,5.6*u,3.6*u,.8*u);else ctx.rect(-2.8*u,hip-1.9*u,5.6*u,3.6*u);ctx.fill();
  // tronco inclinado na corrida
- ctx.save();ctx.translate(0,hip);ctx.rotate(dir*(.08*run+.14*spr));ctx.translate(0,-hip-bob*.2);
+ ctx.save();ctx.translate(0,hip);ctx.rotate(fbv?Math.sin(p.ph)*(.06+.04*spr)*run:dir*(.08*run+.14*spr));ctx.translate(0,-hip-bob*(fbv?.45:.2));
  const arms=(only)=>{for(const s of[1,-1]){const lay=view==='s'?(s===1?'b':'f'):'f';if(only&&only!==lay)continue;const h=poseHands(pose,pt,s,dir,u,0);let ax,ay,bx,by,ex,ey;
   if(h){ax=h[0];ay=h[1]+low;bx=h[2];by=h[3]+low;if(h.length>4){ex=h[4];ey=h[5]+low}else{ex=ax+(bx-ax)*.5;ey=ay+(by-ay)*.5}}
   else{const a=p.ph+(s>0?Math.PI:0),th=Math.sin(a)*(.55+.45*spr)*run,be=.25+1.25*run,L1=3.3*u,L2=3*u;const fv=view!=='s';ax=fv?s*(tw/2*u+.35*u):s*.5*u-dir*.2*u;ay=-15*u+low;
-   ex=ax+(fv?s*.35*u:dir*Math.sin(th)*L1);ey=ay+Math.cos(th)*L1*(fv?.95:1);bx=ex+(fv?s*.2*u:dir*Math.sin(th+be)*L2);by=ey+(fv?Math.cos(th)*L2*.92:Math.cos(th+be)*L2)}
+   // de frente/de costas: o braço que vai para a frente dobra e a mão sobe até o peito; o outro vai para trás, mais aberto
+   if(fv){const sw=Math.sin(a)*(.75+.5*spr)*Math.max(run,.35*Math.min(1,spd/20)),fw=Math.max(0,sw),bk=Math.max(0,-sw);ex=ax+s*(.35+.45*bk+.15*fw)*u;ey=ay+L1*(.95-.35*fw-.08*bk);bx=ex+s*(.2+.35*bk-1.4*fw)*u;by=ey+L2*(.92-1.15*fw)}
+   else{ex=ax+dir*Math.sin(th)*L1;ey=ay+Math.cos(th)*L1;bx=ex+dir*Math.sin(th+be)*L2;by=ey+Math.cos(th+be)*L2}}
   ctx.strokeStyle=skin;ctx.lineWidth=1.45*u;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(ex,ey);ctx.lineTo(bx,by);ctx.stroke();
   ctx.strokeStyle=ref?'#151515':sleeve;ctx.lineWidth=1.7*u;ctx.beginPath();ctx.moveTo(ax,ay);
   if(p.sl||gk){ctx.lineTo(ex,ey);ctx.lineTo(bx-(bx-ex)*.14,by-(by-ey)*.14)}else ctx.lineTo(ax+(ex-ax)*.62,ay+(ey-ay)*.62);ctx.stroke();

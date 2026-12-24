@@ -5,13 +5,13 @@ const EU_CFG={
  el:{key:'el',short:'UEL',name:'Europa League',logo:'uel-white',sk:'es',pots:4,one:false,fshow:true,
   md:['09-10','10-08','10-22','11-05','11-26','12-10','01-21','01-28'],
   ko:[['po',1,'02-18'],['po',2,'02-25'],['r16',1,'03-11'],['r16',2,'03-18'],['qf',1,'04-08'],['qf',2,'04-15'],['sf',1,'04-29'],['sf',2,'05-06'],['f',1,'05-26']],
-  dr:[['dlp','08-28'],['dpo','01-29'],['dko','02-26']],rd:['po','r16','qf','sf','f'],vid:'assets/v-el.mp4',intro:'assets/i-el.mp4'},
+  dr:[['dlp','08-28'],['dpo','01-29'],['dko','02-26']],rd:['po','r16','qf','sf','f'],vid:'assets/v-el.mp4'},
  ecl:{key:'ecl',short:'UECL',name:'Conference League',logo:'uecl-white',sk:'us',pots:6,one:false,fshow:true,
   md:['09-10','10-08','10-22','11-26','12-10','12-17'],
   ko:[['po',1,'02-18'],['po',2,'02-25'],['r16',1,'03-11'],['r16',2,'03-18'],['qf',1,'04-08'],['qf',2,'04-15'],['sf',1,'04-29'],['sf',2,'05-06'],['f',1,'05-19']],
-  dr:[['dlp','08-28'],['dpo','01-29'],['dko','02-26']],rd:['po','r16','qf','sf','f'],vid:'assets/v-ecl.mp4',intro:'assets/i-ecl.mp4'}};
+  dr:[['dlp','08-28'],['dpo','01-29'],['dko','02-26']],rd:['po','r16','qf','sf','f'],vid:'assets/v-ecl.mp4'}};
 const CUP_INFO={pl:['FA Cup','cup-pl'],ll:['Copa del Rey','cup-ll'],de:['DFB-Pokal','cup-de'],it:['Coppa Italia','cup-it'],l1:['Coupe de France','cup-l1'],nl:['KNVB Beker','cup-nl']};
-const CL_BASE={key:'cl',short:'UCL',name:CL_NAME,logo:CL_LOGO,sk:'cs',pots:4,one:false,fshow:true,md:CL_MD,ko:CL_KO,dr:CL_DRAWS,rd:CL_RD,vid:'assets/v-cl.mp4',intro:'assets/ucl-intro.mp4'};
+const CL_BASE={key:'cl',short:'UCL',name:CL_NAME,logo:CL_LOGO,sk:'cs',pots:4,one:false,fshow:true,md:CL_MD,ko:CL_KO,dr:CL_DRAWS,rd:CL_RD,vid:'assets/v-cl.mp4'};
 // vagas por liga (depois dos classificados da Champions)
 const EL_N={pl:3,ll:3,de:3,it:3,l1:3,nl:3},ECL_N={pl:2,ll:2,de:2,it:2,l1:2,nl:3};
 
