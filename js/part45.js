@@ -14,26 +14,41 @@ function pred45(b,gx){let x=b.x,y=b.y,z=b.z,vx=b.vx,vy=b.vy,vz=b.vz,spin=b.spin|
   if((x-gx)*d>=0){const k=(gx-px)/((x-px)||1e-6);return{y:py+(y-py)*k,z:Math.max(0,pz+(z-pz)*k),tt:i*dt,v:hyp(vx,vy)}}}
  return null}
 // chance de defender: distância do chute (de longe quase sempre), qualidade do goleiro, canto, força e tempo de reação
-function gkSaveP45(g,T,dist,P){const sk=T.ai.gk,lat=Math.abs(P.y-g.y),high=P.z>GH*.6;
- let p=clamp(.46+(dist-50)*.0028,.42,.95);
- p+=((g.gkv||g.o||75)-75)*.011+(sk-.63)*.35;
- p-=lat/(GW/2)*.18+(high&&lat>20?.08:0);
- p-=Math.max(0,(P.v-420)/900);
- if(P.tt<.26)p-=(.26-P.tt)*1.2;
- return clamp(p,.1,.95)}
+function gkRate45(g){return clamp(g.gkv||g.o||70,40,99)}
+function gkSaveP45(g,T,dist,P){const sk=T.ai.gk,gr=gkRate45(g),lat=Math.abs(P.y-g.y),high=P.z>GH*.6,q=(gr-75)/25;
+ let p=clamp(.4+(dist-50)*.0028,.38,.94);
+ // o overall de goleiro manda: 90 → +29 pontos, 75 → 0, 60 → −29 (a dificuldade pesa pouco)
+ p+=(gr-75)*.019+Math.max(0,gr-84)*.012+(sk-.63)*.15;
+ // os bons chegam no canto e reagem no chute de perto; os fracos sofrem mais com isso
+ p-=lat/(GW/2)*.18*(1-q*.45)+(high&&lat>20?.08*(1-q*.4):0);
+ p-=Math.max(0,(P.v-420)/900)*(1-q*.3);
+ if(P.tt<.26)p-=(.26-P.tt)*1.2*(1-q*.4);
+ return clamp(p,.06,.97)}
 gkReact=function(){const b=M.ball;if(b.owner||b.kind!=='shot'||b.gkPlan||M.pkShot)return;
  const t=b.last^1,g=gkOf(t);if(!g||g.gd||g.role!==0)return;const T=M.teams[t],gx=T.dir>0?0:W,dir=gx>W/2?1:-1;
  if(b.vx*dir<=0)return;const dist=Math.abs(gx-b.x);if(dist>460)return;
  const P=pred45(b,gx);if(!P||Math.abs(P.y-H/2)>GW/2+3||P.z>GH+3){b.gkPlan='off';return}
  const sk=T.ai.gk,save=rnd()<gkSaveP45(g,T,hyp(gx-b.x,H/2-b.y),P);b.gkPlan=save?'save':'beat';b.gkTry=g;
  const ty=save?P.y:P.y+(P.y>g.y?-1:1)*(13+rnd()*14);
- g.gd={y0:g.y,y1:clamp(ty,H/2-GW/2-6,H/2+GW/2+6),z:clamp(P.z,0,GH),t:0,dur:clamp(P.tt*.72,.15,.42),del:clamp(.1-sk*.07,.02,.1)};
+ const gr=gkRate45(g);g.gd={y0:g.y,y1:clamp(ty,H/2-GW/2-6,H/2+GW/2+6),z:clamp(P.z,0,GH),t:0,dur:clamp(P.tt*.72,.15,.42),del:clamp(.12-(gr-60)*.0028,.03,.12)};
  M.gkShot={type:'gk',g,gx,d:dir,so:false,taker:b.kicker}};
 // posição: na linha entre a bola e o centro do gol, um pouco à frente (fecha o ângulo dos dois lados)
 {const _g=gkThink;gkThink=function(p,dt){_g(p,dt);try{if(p.up43||p.dive||p.sprint||p.gd||M.ball.owner===p||M.state!=='play')return;
  const T=M.teams[p.team],d=T.dir,gx=d>0?0:W,b=M.ball,ex=b.x-gx,ey=b.y-H/2,db=hyp(ex,ey);if(db<1||ex*d<=0)return;
- const r=clamp(9+db*.06,10,32);let tx=gx+ex/db*r,ty=H/2+ey/db*r;ty=clamp(ty,H/2-GW/2+3,H/2+GW/2-3);if((tx-gx)*d<6)tx=gx+d*6;
+ const gr=gkRate45(p),r=clamp(9+db*.06,10,32)*(1+(75-gr)*.006*Math.sin((M.time||0)*.7+p.num));let tx=gx+ex/db*r,ty=H/2+ey/db*r+(75-gr)*.12*Math.sin((M.time||0)*.9);ty=clamp(ty,H/2-GW/2+3,H/2+GW/2-3);if((tx-gx)*d<6)tx=gx+d*6;
  p.tx=tx;p.ty=ty;p.want=1}catch(e){}}}
+
+// bola que chega ao alcance do goleiro sem plano (rebote, desvio, cruzamento): alcance e reflexo pelo overall
+gkSave=function(){const b=M.ball;
+ for(let t=0;t<2;t++){const g=gkOf(t);if(!g||g.role!==0||g.stun>0||g.kickCd>0||b.gkTry===g)continue;if(!inOwnBox(g.x,g.y,t))continue;
+  const gr=gkRate45(g),reach=12+(g.dive?10*M.teams[t].ai.gk:3)+(gr-75)*.12;if(hyp(g.x-b.x,g.y-b.y)>reach||b.z>GH+6)continue;
+  const sp=hyp(b.vx,b.vy),sk=M.teams[t].ai.gk;
+  if(b.kind==='shot'&&b.last!==t&&b.kicker){b.kicker.st.sot++;g.st.sv++;if(M.rt&&b.kicker===M.pro)rtAdd('sot')}
+  const ch_=b.last===t||sp<240?1:clamp(.62+(gr-75)*.02+(sk-.63)*.2-(sp-240)/520,.1,.97);
+  if(rnd()<ch_){const hold=b.last===t||sp<300||rnd()<clamp(.35+((g.gkh||gr)-60)/80,.25,.92);
+   if(hold){take(g);g.hold=1.3;g.vx=g.vy=0;return}}
+  b.vx=-b.vx*.35;b.vy=b.vy*.4+(rnd()<.5?-1:1)*(110+rnd()*110);b.vz=45;b.z=Math.max(b.z,1);b.gkTry=g;b.last=t;b.kind='';g.kickCd=.4;sfx.touch();if(!M.demo)showMsg(t_('mSave'),true,.9);
+  return}};
 
 /* ================= 2. DEFESA QUE VOLTA E FECHA OS ESPAÇOS ================= */
 // quem foi passado volta correndo para o lado do gol; perto da área a linha fecha o meio e ninguém fica parado
@@ -150,72 +165,14 @@ function rcCine45(Q){const tm=Q.t,R=rcRun45(tm);if(!R)return;const co=coachOf(tm
  ['rc45Say_chase','Pra cima mesmo com dez! {0}','Push on, even with ten! {0}','¡Arriba aunque seamos diez! {0}','On y va, même à dix ! {0}','Avanti anche in dieci! {0}','Nach vorn, auch zu zehnt! {0}']
 ].forEach(a=>{if(!DICT[a[0]])K(...a)});
 
-/* ================= 5. CÂMERA ATRÁS DO JOGADOR (CARREIRA DE JOGADOR) ================= */
-// fica sempre atrás do seu jogador olhando para o gol que você ataca, desliza junto (sem tremer) e recua um pouco
-// quando a bola está atrás de você. O direcional gira junto: para cima é sempre para o gol adversário.
-// O botão amarelo sem a bola troca entre ficar atrás de você e ficar atrás da bola.
-const BK45={x:0,y:0,eb:0,init:false,t:0,p:null,snap:false,on:false,live:false,d:1,fwd:0};
-function bk45Usable(){return typeof pc!=='undefined'&&!!(M&&M.pro&&!M.demo)||CAM40.gen}
-function bk45Focus(){if(!M)return null;
- if(CAM40.gen){const p=M.pro||M.tp[0].filter(q=>q.role===3).sort((a,b)=>Math.abs(a.ky-.5)-Math.abs(b.ky-.5))[0]||M.tp[0][9];return p||null}
- if(M.demo||!M.pro||M.cine||M.replay||(typeof RV!=='undefined'&&RV)||(typeof PH!=='undefined'&&PH)||M.view==='pens'||M.intro)return null;
- if(!['play','kickoff','restart','walk','setp','foul'].includes(M.state))return null;
- return M.pro}
-function bk45Fb(){const c=S.camPrev;return c&&c!=='back'&&CAM_ORDER.includes(c)?c:'tv'}
-function setupBack45(p,snap){const T=M.teams[p.team],d=T.dir,b=M.ball,now=performance.now(),dt=BK45.t?clamp((now-BK45.t)/1000,0,.1):.016;BK45.t=now;BK45.d=d;
- const onBall=!CAM40.gen&&S.camF==='ball',fx=onBall?b.x:p.x,fy=onBall?b.y:p.y*.8+b.y*.2;
- const behind=onBall?0:Math.max(0,(p.x-b.x)*d),eb=Math.min(behind*.42,170);
- if(snap||!BK45.init||!cam.init||Math.abs(BK45.d0-d)>0){BK45.x=fx;BK45.y=fy;BK45.eb=eb;BK45.init=true;cam.init=true;BK45.d0=d}
- else{const k=1-Math.exp(-dt*6.5),k2=1-Math.exp(-dt*3.2),k3=1-Math.exp(-dt*1.8);BK45.x+=(fx-BK45.x)*k;BK45.y+=(fy-BK45.y)*k2;BK45.eb+=(eb-BK45.eb)*k3}
- const back=(portrait?120:100)+BK45.eb,hz=(portrait?48:40)+BK45.eb*.3,ahead=portrait?220:180;
- cam.fxh=d;cam.fyh=0;cam.rx=0;cam.ry=d;cam.Cx=BK45.x-d*back;cam.Cy=BK45.y;cam.Cz=hz;
- const pm=Math.atan2(hz,back+ahead);cam.ca=Math.cos(pm);cam.sa=Math.sin(pm);
- const depP=back*cam.ca+hz*cam.sa,vw=(portrait?165:250)+BK45.eb*.7;cam.F=cw*depP/vw;cam.cy=ch*(portrait?.44:.42);
- cam.x=BK45.x+d*ahead;cam.ty=BK45.y}
-function drawStadiumBack45(kits){const d=BK45.d,gx=d>0?W:0;
- const g=ctx.createLinearGradient(0,0,0,ch*.6);g.addColorStop(0,'#05070c');g.addColorStop(1,'#182234');ctx.fillStyle=g;ctx.fillRect(0,0,cw,ch);
- const hy=cam.cy-cam.F*cam.sa/cam.ca;ctx.fillStyle='#226235';ctx.fillRect(0,Math.max(0,hy),cw,ch);
- const pat=crowdTexture(kits);pat.setTransform(new DOMMatrix([.7,0,0,.7,0,0]));
- for(let i=7;i>=0;i--){const z0=i*9,z1=z0+11,e=gx+d*(70+i*16);
-  for(const q of[[[e,-420,z0],[e,H+420,z0],[e,H+420,z1],[e,-420,z1]],[[-300,-70-i*16,z0],[W+300,-70-i*16,z0],[W+300,-70-i*16,z1],[-300,-70-i*16,z1]],[[-300,H+70+i*16,z0],[W+300,H+70+i*16,z0],[W+300,H+70+i*16,z1],[-300,H+70+i*16,z1]]]){
-   poly(q);ctx.fillStyle=pat;ctx.fill();ctx.fillStyle='rgba(0,0,0,'+(.05*i)+')';ctx.fill()}}
- const ads=[['#1a3d8f','SOCCERGAME'],['#111','SOCCERGAME'],['#0b8a3e','GOL!']];
- for(let i=0;i<9;i++){const y0=-110+i*100,a=ads[i%3],ex=gx+d*48;poly([[ex,y0,0],[ex,y0+96,0],[ex,y0+96,9],[ex,y0,9]]);ctx.fillStyle=a[0];ctx.fill();
-  const q=proj(ex,y0+48,4.5);if(q){ctx.fillStyle='#fff';ctx.font=`800 ${Math.max(6,q[2]*6.2)}px 'Barlow Condensed',sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(a[1],q[0],q[1])}}
- for(const yy of[-14,H+14])for(let i=0;i<13;i++){const x0=-60+i*100,a=ads[i%3];poly([[x0,yy,0],[x0+98,yy,0],[x0+98,yy,9],[x0,yy,9]]);ctx.fillStyle=a[0];ctx.fill()}
- ctx.textBaseline='alphabetic'}
-// bola fora da tela (atrás da câmera ou no canto): seta na borda apontando para ela
-function bk45Ball(){const b=M.ball;if(!b)return;const q=proj(b.x,b.y,b.z||0),m=30;
- if(q&&q[0]>m&&q[0]<cw-m&&q[1]>m+30&&q[1]<ch-m)return;
- const c=camSp(b.x,b.y,b.z||0);let vx,vy;if(q&&c[2]>8){vx=q[0]-cw/2;vy=q[1]-ch/2}else{vx=c[0]*.6;vy=Math.max(120,Math.abs(c[2])*2)}
- const n=hyp(vx,vy)||1;vx/=n;vy/=n;const hw=cw/2-m-sa.l,hh=ch/2-m-12;const k=Math.min(Math.abs(vx)>1e-3?hw/Math.abs(vx):1e9,Math.abs(vy)>1e-3?hh/Math.abs(vy):1e9);
- const x=cw/2+vx*k,y=ch/2+vy*k;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.save();ctx.translate(x,y);
- ctx.fillStyle='rgba(8,12,20,.72)';ctx.beginPath();ctx.arc(0,0,15,0,7);ctx.fill();
- const im=typeof ball44==='function'?ball44(32):null;if(im)ctx.drawImage(im,-9,-9,18,18);else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,8,0,7);ctx.fill()}
- ctx.rotate(Math.atan2(vy,vx));ctx.fillStyle='#ffd23f';ctx.beginPath();ctx.moveTo(24,0);ctx.lineTo(16,-6);ctx.lineTo(16,6);ctx.closePath();ctx.fill();ctx.restore()}
-{const _ss=setupSetCam;setupSetCam=function(){if(BK45.on)return setupBack45(BK45.p,BK45.snap);return _ss()}}
-{const _sd=drawStadiumSet;drawStadiumSet=function(k){if(BK45.on)return drawStadiumBack45(k);return _sd(k)}}
-{const _rt=renderTV;renderTV=function(sc,mode,clean){if(mode!=='back')return _rt(sc,mode,clean);BK45.on=true;try{return _rt(sc,'set',clean)}finally{BK45.on=false}}}
-{const _ds=drawScene;drawScene=function(sc,mode,clean){if(mode==='back'){const f=bk45Focus();
-  if(f){BK45.p=f;BK45.snap=!!sc.snap||CAM40.gen;if(!CAM40.gen)BK45.live=true;const r=_ds(sc,'back',clean);if(!clean&&!CAM40.gen)try{bk45Ball()}catch(e){}return r}
-  mode=bk45Fb()}
- if(!CAM40.gen&&M&&!M.demo&&mode!=='back')BK45.live=false;return _ds(sc,mode,clean)}}
-// direcional e teclado giram junto com a câmera
-{const _ri=readInput;readInput=function(){_ri();try{if(BK45.live&&S.cam==='back'){const d=BK45.d;I.wx=-I.sy*d;I.wy=I.sx*d}}catch(e){}}}
-// a câmera só aparece na lista dentro da carreira de jogador (partida com o seu jogador ou hub da carreira)
-function bk45Sync(){const want=(M&&!M.demo&&!!M.pro)||(typeof HB!=='undefined'&&HB.k==='pc'&&!(M&&!M.demo&&!M.pro));const i=CAM_ORDER.indexOf('back');
- if(want&&i<0){CAM_ORDER.unshift('back');CAM40.key=null}else if(!want&&i>=0){CAM_ORDER.splice(i,1);CAM40.key=null}}
-{const _cl=camList;camList=function(act,cur){bk45Sync();return _cl(act,cur)}}
-{const _cs=camShots;camShots=function(){bk45Sync();if(CAM_ORDER.includes('back')&&CAM40.shots&&!CAM40.shots.back)CAM40.key=null;return _cs()}}
-{const _ci=camIcon;camIcon=function(c){if(c==='back')return'<svg viewBox="0 0 64 46" aria-hidden="true"><path d="M10 44l14-30h16l14 30z" fill="#2f8a47"/><rect x="27" y="10" width="10" height="5" fill="#fff" opacity=".85"/><circle cx="32" cy="30" r="5" fill="#ffd23f"/><path d="M27 44c0-6 2-9 5-9s5 3 5 9z" fill="#ffd23f"/></svg>';return _ci(c)}}
-// guarda a última câmera "normal" para os jogos sem o seu jogador (amistoso, técnico, etc.)
-{const _pc=ACT.pcam;ACT.pcam=(v,el)=>{if(v&&v!=='back')S.camPrev=v;if(v==='back'&&!S.camF)S.camF='player';BK45.init=false;return _pc(v,el)}}
-{const _op=ACT.opt;ACT.opt=v=>{try{const[k,x]=String(v).split(':');if(k==='cam'&&x!=='back')S.camPrev=x;if(k==='cam')BK45.init=false}catch(e){}return _op(v)}}
-// partida sem o seu jogador com a câmera atrás do jogador salva: usa a anterior
-{const _nm=newMatch;newMatch=function(...a){const m=_nm(...a);try{BK45.init=false;BK45.live=false;bk45Sync()}catch(e){}return m}}
-[['cam_back','Atrás do jogador','Behind the player','Detrás del jugador','Derrière le joueur','Dietro il giocatore','Hinter dem Spieler'],
- ['camd_back','Fixa atrás de você, olhando para o gol adversário. Só na carreira de jogador.','Locked behind you, facing the goal you attack. Player career only.','Fija detrás de ti, mirando a la portería rival. Solo en la carrera de jugador.','Fixée derrière vous, face au but adverse. Carrière joueur uniquement.','Fissa dietro di te, verso la porta avversaria. Solo carriera giocatore.','Fest hinter dir, Blick aufs gegnerische Tor. Nur Spielerkarriere.']
-].forEach(a=>{if(!DICT[a[0]])K(...a)});
+/* ================= 5. CÂMERAS ================= */
+// a câmera "atrás do jogador" saiu: quem tinha escolhido volta para a câmera anterior (ou Torcida)
+function camFix45(){try{if(S.cam==='back'){S.cam=S.camPrev&&S.camPrev!=='back'&&CAM_ORDER.includes(S.camPrev)?S.camPrev:'tv';cam.init=false;persist()}}catch(e){}}
+{const _ds=drawScene;drawScene=function(sc,mode,clean){if(mode==='back'){camFix45();mode=S.cam==='back'?'tv':S.cam}return _ds(sc,mode,clean)}}
+{const _nm=newMatch;newMatch=function(...a){camFix45();return _nm(...a)}}
+// fora da carreira de jogador a câmera segue sempre a bola: o botão amarelo é só enfiada/pressão, não troca a visão
+{const _cb=camBtnMode;camBtnMode=function(){if(!M||!M.pro)return false;return _cb()}}
+{const _ls=liveScene;liveScene=function(){if(M&&!M.pro&&S.camF==='player'){S.camF='ball';try{return _ls()}finally{S.camF='player'}}return _ls()}}
 
 /* ================= 6. PROPOSTAS COM DINHEIRO DE VERDADE ================= */
 // quanto cada clube consegue pagar numa contratação (valores de mercado reais: os gigantes chegam a ~200 mi,
@@ -271,3 +228,39 @@ function sp45Week(L){if(!pc||pc.move||pc.loan||pc.saleList||pc.loanList||L.done)
  ['mT_sp45','Proposta especial do {0}','Special offer from {0}','Oferta especial del {0}','Offre spéciale de {0}','Offerta speciale del {0}','Sonderangebot von {0}'],
  ['mB_sp45','O {0} quer muito contar com você e ofereceu {1}, bem acima do seu preço. O {2} aceitou negociar: a decisão é sua, na aba Propostas.','{0} really want you and bid {1}, well above your price. {2} are willing to sell: it is your call, in the Offers tab.','El {0} te quiere de verdad y ofreció {1}, muy por encima de tu precio. El {2} acepta negociar: la decisión es tuya, en la pestaña Ofertas.','{0} vous veut vraiment et offre {1}, bien au-dessus de votre prix. {2} accepte de négocier : à vous de décider, onglet Offres.','Il {0} ti vuole davvero e offre {1}, ben sopra il tuo prezzo. Il {2} apre alla cessione: decidi tu, nella scheda Offerte.','{0} will dich unbedingt und bietet {1}, weit über deinem Preis. {2} ist verhandlungsbereit: Du entscheidest im Tab Angebote.']
 ].forEach(a=>{if(!DICT[a[0]])K(...a)});
+
+/* ================= 7. VOCÊ CONTROLA O GOLEIRO COM A BOLA ================= */
+// nos modos em que você comanda o time todo: com a bola nas mãos (depois de uma defesa) ou no tiro de meta o
+// controle passa para o goleiro. Passe = reposição curta (arrastando para cima = cruzamento/lançamento pelo alto),
+// enfiada = lançamento para a frente, chute = chutão (segurar = mais longe). Com a bola na mão ele anda só dentro
+// da área; se demorar demais (6 s na mão, 8 s no tiro de meta) ele repõe sozinho.
+function gkUser46(p){return!!(M&&p&&p.role===0&&p.team===0&&!M.demo&&!M.pro&&!M.proOff&&!M.spect&&M.view!=='pens'&&!M.ff)}
+function gkHas46(){const o=M&&M.ball&&M.ball.owner;return!!(o&&gkUser46(o)&&(M.state==='restart'&&M.rtk===o||M.state==='play'&&o.hold>0))}
+function gkPunt46(p,pow){const T=M.teams[p.team],d=T.dir,b=M.ball;let ax=I.wx,ay=I.wy;const m=hyp(ax,ay);if(m<.3){ax=d;ay=0}else{ax/=m;ay/=m}
+ let best=null,bs=-1e9;const L=300+clamp(pow||.5,0,1)*260;
+ for(const q of M.tp[p.team]){if(q===p||q.role===0||q.off)continue;const vx=q.x-p.x,vy=q.y-p.y,dd=hyp(vx,vy);if(dd<180||dd>L+120)continue;const c=(vx*ax+vy*ay)/dd;if(c<.62)continue;
+  const s=c*3+Math.min(nearestOppDist(q),70)/25-Math.abs(dd-L)/220;if(s>bs){bs=s;best=q}}
+ if(best){passTo(p,best,true,.05+(1-clamp(pow||.5,0,1))*.03);return}
+ const tx=clamp(p.x+ax*L,40,W-40),ty=clamp(p.y+ay*L,40,H-40),dd=hyp(tx-b.x,ty-b.y),sp=passSpeed(dd,true);kickAt(p,tx,ty,sp,G*(dd/sp*.9)/2,.07,'clear')}
+{const _ut=userThink;userThink=function(p,dt){if(p.role!==0||!gkUser46(p)||M.ball.owner!==p)return _ut(p,dt);
+ p._uh=(p._uh||0)+dt;
+ if(M.state==='restart'){p.want=0;p.manual=false;p.vx=p.vy=0;const m=hyp(I.wx,I.wy);if(m>.3){p.fx=I.wx/m;p.fy=I.wy/m}
+  if(M.stateT<.35){I.act=null;return}
+  if(I.down.a){M.charging=true;M.charge=0}if(M.charging&&I.held.a)M.charge=Math.min(1,M.charge+dt/1.4);
+  if(M.charging&&I.up.a){const pw=Math.max(.3,M.charge);M.charging=false;M.charge=0;gkPunt46(p,pw);return}
+  if(I.act){const A=I.act;I.act=null;if(A.k==='thru')gkPunt46(p,.55);else userPass(p,A.lob,A.pw);return}
+  if(M.stateT>8)gkDistribute(p);return}
+ // bola na mão: segue protegido enquanto você decide
+ p.hold=Math.max(p.hold,.4);if(p._uh>6.5){p.hold=0;gkDistribute(p);return}
+ const r=_ut(p,dt);if(M.ball.owner===p)p.hold=Math.max(p.hold,.4);return r}}
+// chute com o goleiro = chutão (não "chute a gol" do próprio campo)
+{const _us=userShoot;userShoot=function(p,pow){if(p&&p.role===0&&gkUser46(p))return gkPunt46(p,pow);return _us(p,pow)}}
+if(typeof userChip==='function'){const _uc=userChip;userChip=function(p,pow){if(p&&p.role===0&&gkUser46(p))return gkPunt46(p,Math.max(.3,pow*.8));return _uc(p,pow)}}
+// com a bola na mão o goleiro não sai da área
+{const _mv=move;move=function(p,dt){_mv(p,dt);if(p.role===0&&M.ball.owner===p&&p.hold>0&&gkUser46(p)){const d=M.teams[p.team].dir,gx=d>0?0:W;
+ const ax=Math.abs(p.x-gx);if(ax>BXD-6)p.x=gx+d*(BXD-6);if(ax<4)p.x=gx+d*4;p.y=clamp(p.y,H/2-BXW/2+6,H/2+BXW/2-6)}}}
+// o controle vai para o goleiro enquanto ele tem a bola; depois volta para o jogador de linha mais perto
+{const _uc=updateCtrl;updateCtrl=function(dt){const was=!!M._gk46;_uc(dt);try{const on=gkHas46();if(on){const g=M.ball.owner;M.ctrl=g;if(!was){g._uh=0;M.charging=false;M.charge=0}}
+ if(on!==was){M._gk46=on;setTouchMode.k=''}}catch(e){}}}
+{const _st=setTouchMode;setTouchMode=function(){_st.apply(this,arguments);try{if(M&&M._gk46&&gkHas46()){$('bA').firstChild.textContent=t('gk46Punt');$('bC').firstChild.textContent=t('gk46Long')}}catch(e){}}}
+[['gk46Punt','Chutão','Long kick','Despeje','Dégagement','Rinvio','Abschlag'],['gk46Long','Lançar','Long ball','Lanzar','Lancer','Lancio','Steilpass']].forEach(a=>{if(!DICT[a[0]])K(...a)});
