@@ -106,7 +106,7 @@ const ICON={
 const BALL_ART=`<svg class="art" viewBox="0 0 300 220" preserveAspectRatio="xMaxYMin meet" aria-hidden="true"><defs><radialGradient id="bg1" cx="70%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient><radialGradient id="bl" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c9ced6"/></radialGradient></defs>
 <rect width="300" height="220" fill="url(#bg1)"/><g stroke="#ffd23f" stroke-width="6" stroke-linecap="round" opacity=".7"><path d="M20 96h90M40 120h70M10 144h96"/></g>
 <g transform="translate(206 96) scale(.86)"><circle r="68" fill="url(#bl)"/><path d="M0-24l23 17-9 27h-28l-9-27z" fill="#1b1f27"/><path d="M0-24V-60M23-7l34-12M14 20l21 30M-14 20l-21 30M-23-7l-34-12" stroke="#1b1f27" stroke-width="4"/><path d="M-16-64l16 4 16-4M48-42l9 20-4 18M48 42l-16 12-18 4M-48 42l16 12 18 4M-48-42l-9 20 4 18" fill="none" stroke="#1b1f27" stroke-width="4"/></g></svg>`;
-const LOGO=`<span class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff"/><path d="M20 11l8.5 6.2-3.2 10H14.7l-3.2-10z" fill="#111"/></svg><b>Soccer<span>Game</span></b></span>`;
+const LOGO=`<span class="logo lg44"><img src="assets/brand/logo.webp" alt="SoccerGame" draggable="false"></span>`;
 
 /* ---------- idiomas (ilustrações e bandeiras) ---------- */
 const FLAGS={
@@ -144,7 +144,7 @@ ui.addEventListener('change',e=>{const el=e.target.closest('[data-chg]');if(el&&
 
 /* ---------- carregamento ---------- */
 function loading(next){
- ui.className='on load';ui.innerHTML=`<div class="ld"><div class="ldlogo">${LOGO}</div><div class="ldball"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#fff"/><path d="M20 11l8.5 6.2-3.2 10H14.7l-3.2-10z" fill="#111"/></svg></div>
+ ui.className='on load';ui.innerHTML=`<div class="ld"><div class="ldlogo">${LOGO}</div><div class="ldball"><img src="assets/brand/ball.webp" alt="" draggable="false"></div>
  <div class="ldbar"><i id="ldp"></i></div><p id="ldt" class="ldt"></p></div>`;
  const tips=['tip1','tip2','tip3','tip4'];let i=(rnd()*tips.length)|0;$('ldt').textContent=t(tips[i]);
  const imgs=[...CLUBS.map(i=>'logos/'+TEAMS[i].logo+'.png'),...LG_KEYS.map(k=>'logos/'+LEAGUES[k].logo+'.png')];let done=0;

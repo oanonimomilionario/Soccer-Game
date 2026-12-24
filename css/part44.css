@@ -1,0 +1,43 @@
+/* SoccerGame — parte 44 */
+/* ---------- câmera da partida ---------- */
+.cam44 .cam44s{display:flex;flex-direction:column;gap:8px;height:100%}
+.cam44p{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}.cam44p .cm4l{flex:1;min-height:0;overflow-y:auto}
+.cam44n{margin:0 0 4px!important}.cam44f{display:flex;justify-content:flex-end;flex:none}.cam44f .btn{min-width:200px}
+/* ---------- editor de controles ---------- */
+#ce44g{position:fixed;inset:0;z-index:40;pointer-events:none;background-image:linear-gradient(to right,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.07) 1px,transparent 1px);background-size:5% 5%;opacity:.55;transition:opacity .2s}
+#ce44g.on{opacity:1}#ce44g i{position:absolute;background:#ffd23f;box-shadow:0 0 8px #ffd23f}#ce44g .gv{top:0;bottom:0;width:1px;left:-10px}#ce44g .gh{left:0;right:0;height:1px;top:-10px}
+#bted.ce44{flex-wrap:wrap;justify-content:center;gap:8px 10px;max-width:calc(100vw - 20px);padding:7px 10px;color:#fff}
+#bted.ce44 b{font:italic 900 14px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;max-width:none}
+.ce44gp{display:flex;align-items:center;gap:5px}.ce44gp small{font:800 9.5px/1 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#9fb0c8;max-width:none}
+.ce44seg{display:flex;border-radius:9px;overflow:hidden;border:1px solid rgba(255,255,255,.2)}
+.ce44 button{all:unset;cursor:pointer;font:900 11px/1 Barlow,sans-serif;text-transform:uppercase;padding:7px 10px;color:#dfe7f3;background:rgba(255,255,255,.06)}
+.ce44seg button+button{border-left:1px solid rgba(255,255,255,.15)}.ce44 button.sel{background:#ffd23f;color:#141a2e}
+.ce44all{border-radius:9px;border:1px solid rgba(255,255,255,.2)}.ce44def{border-radius:9px;border:1px solid rgba(255,255,255,.2)}
+.ce44sv{border-radius:9px;background:#1fae5b!important;color:#fff!important}
+.ce44h{flex-basis:100%;text-align:center;font:600 10px/1.2 Barlow,sans-serif;font-style:normal;color:#9fb0c8}
+#touch.edit .tb::after,#touch.edit #base::after{content:attr(data-lb);position:absolute;left:50%;top:100%;transform:translate(-50%,4px);font:800 9px/1 Barlow,sans-serif;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.55);padding:2px 5px;border-radius:5px;white-space:nowrap;pointer-events:none}
+#touch.edit #base{outline:2px dashed rgba(255,255,255,.45);outline-offset:3px}#touch.edit #base.efix{outline-color:#3ee86a}#touch.edit #base.esel{outline:3px solid #ffd23f}
+#touch.edit .tb.camb{font-size:0}#touch.edit .tb.camb::before{content:attr(data-lb);font:800 calc(14px*var(--bs))/1 'Barlow Condensed',sans-serif}
+.cam44 .cm4l{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px;align-content:start}
+.cam44 .cm4i{min-width:0}.cam44 .cm4p img{aspect-ratio:16/7;height:auto;object-fit:cover}
+@media (max-height:420px){.cam44 .cm4i small{display:none}.cam44 .cm4p img{aspect-ratio:16/6}}
+/* ---------- marca nova: logotipo e bola ---------- */
+.logo.lg44{display:inline-flex;align-items:center;gap:0;font-size:inherit}
+.logo.lg44 img{height:1.25em;width:auto;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.bar .logo.lg44 img{height:30px}.top .logo.lg44 img,.ftop .logo.lg44 img{height:clamp(34px,7.2vh,52px)}
+.ldlogo .logo.lg44 img{height:clamp(56px,16vh,96px)}.lhead .logo.lg44 img{height:clamp(40px,10vh,64px)}
+.ldball img{width:100%;height:100%;display:block}
+.advball{background:url(../assets/brand/ball.webp) center/cover no-repeat!important;box-shadow:none!important}.advball:after{display:none!important}
+body.lt .advball:not(:where(#hud *)){background:url(../assets/brand/ball.webp) center/cover no-repeat!important}
+/* ---------- transições ---------- */
+#w44{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden;visibility:hidden}
+#w44.sting,#w44.dip{visibility:visible}
+#w44 i{position:absolute;top:-20%;bottom:-20%;left:-30%;width:160%;transform:translateX(-120%) skewX(-18deg);will-change:transform}
+#w44 .a{background:linear-gradient(90deg,#0b1220,#13213a)}#w44 .b{background:#7ed321;width:20%;left:auto;right:-10%}#w44 .c{background:#fff;width:4%;left:auto;right:12%}
+#w44 .l{position:absolute;left:50%;top:50%;width:min(62vw,520px);transform:translate(-50%,-50%) scale(.6);opacity:0;will-change:transform,opacity}#w44 .l img{width:100%;display:block}
+#w44.sting .a{animation:w44a .64s cubic-bezier(.65,0,.35,1) both}#w44.sting .b{animation:w44a .64s cubic-bezier(.65,0,.35,1) .03s both}#w44.sting .c{animation:w44a .64s cubic-bezier(.65,0,.35,1) .05s both}
+#w44.sting .l{animation:w44l .64s ease both}
+@keyframes w44a{0%{transform:translateX(-120%) skewX(-18deg)}42%,58%{transform:translateX(0) skewX(-18deg)}100%{transform:translateX(120%) skewX(-18deg)}}
+@keyframes w44l{0%,22%{opacity:0;transform:translate(-50%,-50%) scale(.6)}40%,60%{opacity:1;transform:translate(-50%,-50%) scale(1)}78%,100%{opacity:0;transform:translate(-50%,-50%) scale(1.15)}}
+#w44.dip{background:#05080d;animation:w44d .3s ease both}#w44.dip i,#w44.dip .l{display:none}
+@keyframes w44d{0%{opacity:0}40%,55%{opacity:1}100%{opacity:0}}
