@@ -1,0 +1,91 @@
+/* SoccerGame — parte 47: carreira de técnico repensada */
+/* perfil: painel de ações à direita */
+.stage.pfst .pa47{flex:0 0 210px;min-width:0;display:flex;flex-direction:column}
+.pa47 .pnl{flex:1;display:flex;flex-direction:column;min-height:0;overflow:auto}
+.pa47 .col{gap:6px}
+.pa47 .btn{width:100%;justify-content:flex-start;min-height:0;padding:7px 10px}
+.pa47 .btn .ico{width:18px;height:18px;flex:none}
+.pa47 .btn .tx{font-size:13px!important}
+.pa47 .btn .tx small{font-size:11px}
+.pa47n{margin:2px 0 0;font-size:12px}
+.pa47c{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.pa47c .cr{width:30px;height:30px}
+.pa47c span{display:flex;flex-direction:column;min-width:0}
+.pa47c b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* renovar / vender */
+.rn47h{display:flex;gap:12px;align-items:flex-start;height:100%}
+.rn47h .fc{flex:none}
+.rn47h .col{flex:1;min-width:0;gap:4px}
+.rn47n{font:800 20px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl47l{gap:6px;overflow:auto;min-height:0}
+.sl47r,.in47r,.it47r{display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:12px;background:rgba(11,31,77,.05);border:1px solid rgba(11,31,77,.08)}
+.sl47r .cr,.in47r .cr,.it47r .cr{width:30px;height:30px;flex:none}
+.sl47r>span,.in47t{flex:1;min-width:0;display:flex;flex-direction:column}
+.sl47r b,.in47t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl47r small,.in47t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.75}
+.sl47r .btn,.in47r .btn,.it47r .btn{flex:none;min-height:0;padding:6px 12px}
+.in47l,.it47l{gap:6px;overflow:auto;min-height:0}
+.in47f{display:flex;flex-direction:column;align-items:flex-end;flex:none}
+.in47f small{opacity:.7;font-size:11px}
+.in47x{padding:6px 9px!important}
+.in47n{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e53935;color:#fff;font:800 11px/1 Barlow,sans-serif;font-style:normal;margin-left:4px}
+.in47u{font-style:normal;font-size:10px;padding:1px 6px;border-radius:6px;background:#f5c518;color:#1a1300;margin-left:4px}
+.mk47 button{white-space:nowrap}
+/* clubes por liga */
+.lg47s{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.lg47s::-webkit-scrollbar{display:none}
+.lg47{flex:none;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid rgba(11,31,77,.14);background:rgba(11,31,77,.04);font:700 12px/1 Barlow,sans-serif;white-space:nowrap;color:inherit}
+.lg47 img{width:18px;height:18px;object-fit:contain}
+.lg47.sel{background:#2b5ce6;border-color:#2b5ce6;color:#fff}
+.cl47 .pi small{font-size:10px;opacity:.6}
+/* busca */
+.sr47p{display:flex;flex-direction:column;min-height:0}
+.sr47f{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.sr47q{flex:1 1 170px;min-width:140px;height:34px;border-radius:10px;border:1px solid rgba(11,31,77,.2);padding:0 12px;font:600 14px Barlow,sans-serif;background:rgba(255,255,255,.9);color:#0b1f4d}
+.sr47s{height:34px;max-width:170px;border-radius:10px;border:1px solid rgba(11,31,77,.2);padding:0 8px;font:600 13px Barlow,sans-serif;background:rgba(255,255,255,.9);color:#0b1f4d}
+.sr47f .seg{flex:none}
+.sr47f .seg button{padding:6px 9px;font-size:12px}
+.sr47f .spn{flex:none}
+.sr47h{display:flex;justify-content:space-between;align-items:center;margin:2px 0}
+.sr47t{font-style:normal;font-size:10px;padding:1px 6px;border-radius:6px;margin-left:4px;background:#ffe0b2;color:#7a3e00}
+.sr47t.l{background:#d7ecff;color:#0b3a7a}
+/* painel do técnico */
+.co47h{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.co47h .crx .cr{width:54px;height:54px}
+.co47cr.none{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:rgba(11,31,77,.08);font:800 26px Barlow,sans-serif}
+.co47h .col{flex:1;min-width:0;gap:3px}
+.co47n{font:800 22px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.co47rep{display:flex;align-items:center;gap:8px}
+.co47rep .xp{flex:1;height:8px}
+.co47rep b{font:800 18px/1 'Barlow Condensed',sans-serif}
+.co47k{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.co47k>div{display:flex;flex-direction:column;align-items:center;padding:7px 4px;border-radius:12px;background:rgba(11,31,77,.05)}
+.co47k b{font:800 20px/1 'Barlow Condensed',sans-serif}
+.co47k small{font-size:10.5px;opacity:.75;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.co47cl small{opacity:.75}
+.co47cl>div,.co47it{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.co47cl span,.co47it span{display:flex;align-items:center;gap:5px;padding:3px 8px 3px 4px;border-radius:999px;background:rgba(11,31,77,.05);font:700 12px Barlow,sans-serif}
+.co47cl .cr,.co47it .cr{width:20px;height:20px}
+.tt47s{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.tt47b{display:flex;flex-direction:column;align-items:center;gap:2px;width:96px;padding:8px 6px;border-radius:14px;background:linear-gradient(160deg,rgba(245,197,24,.18),rgba(245,197,24,.05));border:1px solid rgba(245,197,24,.4)}
+.tt47b img,.tt47b .ico{width:34px;height:34px;object-fit:contain}
+.tt47b b{font:800 18px/1 'Barlow Condensed',sans-serif}
+.tt47b small{font-size:10.5px;text-align:center;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.st47k{grid-template-columns:repeat(4,1fr)}
+.it47lv{display:flex;flex-direction:column;align-items:flex-end;flex:none;color:#2b5ce6;letter-spacing:1px}
+.it47lv small{letter-spacing:0;font-size:10.5px;opacity:.75;color:inherit}
+.it47lv.l3{color:#1a7538}.it47lv.l1{color:#8a94a8}
+.un47b{gap:8px;flex-wrap:wrap}
+.un47b .btn{flex:1 1 140px}
+/* balão de proposta na tela inicial */
+.ofb47{position:fixed;z-index:30;right:max(14px,env(safe-area-inset-right));top:max(64px,calc(env(safe-area-inset-top) + 56px));display:flex;align-items:center;gap:10px;max-width:min(560px,92vw);
+ padding:9px 10px 9px 12px;border-radius:16px;background:linear-gradient(135deg,#123a9c,#2b5ce6);color:#fff;box-shadow:0 10px 30px rgba(11,31,77,.35);animation:ofb47in .45s cubic-bezier(.2,.9,.3,1.2) both}
+.ofb47 .cr{width:34px;height:34px;flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.ofb47>span{flex:1;min-width:0;display:flex;flex-direction:column}
+.ofb47 b{font:800 15px/1.15 Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ofb47 small{opacity:.85;font-size:12px}
+.ofb47 .btn{flex:none;min-height:0;padding:7px 12px;background:#fff!important;color:#123a9c!important;border:0}
+.ofb47x{flex:none;width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:13px}
+@keyframes ofb47in{from{opacity:0;transform:translateY(-14px) scale(.96)}to{opacity:1;transform:none}}
+.rn47st>.pnl{min-height:0}
+.in47x{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(11,31,77,.15);background:rgba(11,31,77,.05);color:inherit;font-size:13px;padding:0!important}
