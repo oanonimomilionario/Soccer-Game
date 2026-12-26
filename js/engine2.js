@@ -244,7 +244,7 @@ function spotResolve(sp,dt){const b=M.ball,gx=sp.gx,d=sp.d;if(b.owner||b.vx*d<=0
 function setpStep(dt){const sp=M.sp;if(!sp)return;sp.t+=dt;const tk=sp.taker;
  if(sp.phase==='aim'){
   if(sp.user){// teclado / botões: segura e solta o chute mirando com o direcional
-   if(I.down.a){M.charging=true;M.charge=0}if(M.charging&&I.held.a)M.charge=Math.min(1,M.charge+dt/.9);
+   if(I.down.a){M.charging=true;M.charge=0}if(M.charging&&I.held.a)M.charge=Math.min(1,M.charge+dt/.8);
    if(M.charging&&I.up.a){M.charging=false;const gx=sp.gx;sp.shot={ty:H/2+clamp(I.wx,-1,1)*(GW/2-6),tz:clamp(-I.wy,0,1)*GH*.85+2,pw:.5+M.charge*.7,curl:0};M.charge=0}}
   else if(sp.t>(sp.type==='pk'?1.5:1.9)+(sp.udef?.6:0))sp.shot=aiSpotShot(sp);
   if(sp.udef&&I.down.a){sp.dive={ty:H/2+clamp(I.wx,-1,1)*(GW/2),tz:clamp(-I.wy,0,1)*GH*.7+3}}

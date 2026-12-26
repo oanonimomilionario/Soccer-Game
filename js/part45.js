@@ -246,7 +246,7 @@ function gkPunt46(p,pow){const T=M.teams[p.team],d=T.dir,b=M.ball;let ax=I.wx,ay
  p._uh=(p._uh||0)+dt;
  if(M.state==='restart'){p.want=0;p.manual=false;p.vx=p.vy=0;const m=hyp(I.wx,I.wy);if(m>.3){p.fx=I.wx/m;p.fy=I.wy/m}
   if(M.stateT<.35){I.act=null;return}
-  if(I.down.a){M.charging=true;M.charge=0}if(M.charging&&I.held.a)M.charge=Math.min(1,M.charge+dt/1.4);
+  if(I.down.a){M.charging=true;M.charge=0}if(M.charging&&I.held.a)M.charge=Math.min(1,M.charge+dt/.8);
   if(M.charging&&I.up.a){const pw=Math.max(.3,M.charge);M.charging=false;M.charge=0;gkPunt46(p,pw);return}
   if(I.act){const A=I.act;I.act=null;if(A.k==='thru')gkPunt46(p,.55);else userPass(p,A.lob,A.pw);return}
   if(M.stateT>8)gkDistribute(p);return}

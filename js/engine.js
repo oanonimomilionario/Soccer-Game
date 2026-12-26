@@ -282,7 +282,7 @@ function userThink(p,dt){
  else{p.want=0;p.manual=true;p.mx=I.wx;p.my=I.wy}
  if(has){
   if(I.down.a){M.charging=true;M.charge=0}
-  if(M.charging&&I.held.a)M.charge=Math.min(1,M.charge+dt/1.6);
+  if(M.charging&&I.held.a)M.charge=Math.min(1,M.charge+dt/.8);
   if(M.charging&&I.up.a){if(I.chip&&typeof userChip==='function')userChip(p,Math.max(.25,M.charge));else userShoot(p,Math.max(.25,M.charge));I.chip=false;M.charge=0;M.charging=false;return}
   if(I.act){const A=I.act;I.act=null;if(A.k==='thru'&&typeof userThrough==='function')userThrough(p,A.lob,A.pw);else userPass(p,A.lob,A.pw);return}
  }else{

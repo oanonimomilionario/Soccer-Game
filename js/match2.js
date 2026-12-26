@@ -3,8 +3,8 @@
 const SLOW=.8;
 {const _stS=step;step=function(dt){if(!M)return _stS(dt);const before=M.state;_stS(dt*SLOW);
  if(M&&(before==='play'||before==='restart')&&(M.state==='play'||M.state==='restart'))M.clock+=dt*(1-SLOW);
- // barra de força do passe/enfiada (cheia em 2 s)
- if(M&&M.pch!=null){if(M.ctrl&&M.ball.owner===M.ctrl)M.pch=Math.min(1,M.pch+dt/2);else M.pch=null}}}
+ // barra de força do passe/enfiada (cheia em 1 s)
+ if(M&&M.pch!=null){if(M.ctrl&&M.ball.owner===M.ctrl)M.pch=Math.min(1,M.pch+dt/1);else M.pch=null}}}
 /* ---------- passe com força: fraco procura perto, forte procura longe ---------- */
 userPass=function(p,lob,pw){if(pw==null)pw=.45;let dx=I.wx,dy=I.wy;if(hyp(dx,dy)<.25){dx=p.fx;dy=p.fy}const n=hyp(dx,dy)||1;dx/=n;dy/=n;
  const ideal=lob?170+pw*380:70+pw*320;let best=null,bs=-1e9;
