@@ -3,7 +3,7 @@
     <!-- internet só para carregar as fontes; o jogo roda inteiro de dentro do APK -->
     <uses-permission android:name="android.permission.INTERNET" />
     <application
-        android:label="SoccerGame"
+        android:label="SoccerGame 3D"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:allowBackup="true"

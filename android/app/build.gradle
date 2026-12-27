@@ -7,7 +7,8 @@ android {
     namespace 'com.soccergame.app'
     compileSdk 35
     defaultConfig {
-        applicationId 'com.soccergame.app'
+        // id próprio: o SoccerGame 3D instala ao lado do SoccerGame 2D, sem mexer no progresso dele
+        applicationId 'com.soccergame.app3d'
         minSdk 24
         targetSdk 35
         versionCode runNumber

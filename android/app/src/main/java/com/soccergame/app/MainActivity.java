@@ -48,6 +48,9 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         web = new WebView(this);
         web.setBackgroundColor(0xFF0B1220);
+        // o Android não rebaixa a prioridade do jogo enquanto ele está na tela
+        if (Build.VERSION.SDK_INT >= 26) web.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, false);
+        steadyRefresh();
         setContentView(web);
         hideBars();
 
@@ -98,6 +101,24 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Store(new File(getFilesDir(), "save")), "SGNative");
         if (state != null) web.restoreState(state);
         else web.loadUrl(START);
+    }
+
+    /**
+     * A partida desenha 60 quadros por segundo. Em telas de 90 Hz isso não divide certo e o movimento treme;
+     * quando o aparelho oferece 60 Hz, o jogo pede essa taxa.
+     */
+    @SuppressWarnings("deprecation")
+    private void steadyRefresh() {
+        try {
+            for (android.view.Display.Mode m : getWindowManager().getDefaultDisplay().getSupportedModes()) {
+                if (Math.abs(m.getRefreshRate() - 60f) < 1.5f) {
+                    android.view.WindowManager.LayoutParams lp = getWindow().getAttributes();
+                    lp.preferredRefreshRate = m.getRefreshRate();
+                    getWindow().setAttributes(lp);
+                    return;
+                }
+            }
+        } catch (RuntimeException ignored) { }
     }
 
     /** Salva cada chave do jogo num arquivo na memória interna do celular. */

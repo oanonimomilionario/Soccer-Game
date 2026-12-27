@@ -1,3 +1,13 @@
+# SoccerGame 3D
+
+Versão do SoccerGame com jogadores em 3D. Ela fica nesta linha (`soccergame-3d`) e não altera a versão 2D, que continua na `main`.
+
+**Instalar no Android:** abra a página de [Releases](https://github.com/oanonimomilionario/Soccer-Game/releases), escolha a mais recente com o nome **SoccerGame 3D** e baixe **SoccerGame-3D.apk**. O app instala ao lado do SoccerGame 2D, com progresso próprio.
+
+O APK é gerado pelo workflow `Gerar APK SoccerGame 3D` a cada envio para a linha `soccergame-3d`. Precisa de Android 7 ou mais novo.
+
+---
+
 # SoccerGame
 
 Jogo de futebol que roda no navegador e pode ser instalado no celular ou no computador como um app (funciona offline depois da primeira abertura).

@@ -23,10 +23,12 @@ function crowdTexture(kits){
  crowdPat=ctx.createPattern(c,'repeat');return crowdPat}
 
 /* ---------- câmera de transmissão ---------- */
+// a câmera anda com mola amortecida: acelera e freia macio quando a bola troca de dono, em qualquer taxa de quadros
+function camGo(tx,ty){const T=(cam.kf||1)/60,n=Math.max(1,Math.ceil(T/.0084)),h=T/n;let vx=cam.vx||0,vy=cam.vy||0;for(let i=0;i<n;i++){vx+=(74*(tx-cam.x)-17.2*vx)*h;cam.x+=vx*h;vy+=(46*(ty-cam.ty)-13.6*vy)*h;cam.ty+=vy*h}cam.vx=vx;cam.vy=vy}
 function setupCam(mode,fx,fy,snap){
  const c=CAMS[mode],vw=c.vw*(portrait?.6:1);
  const tx=mode==='spot'?fx:clamp(fx,vw/2-90,W-vw/2+90),ty=mode==='spot'?fy:clamp(H*.2+fy*.6,90,H-60);
- if(snap||!cam.init){cam.x=tx;cam.ty=ty;cam.init=true}else{cam.x+=(tx-cam.x)*.07;cam.ty+=(ty-cam.ty)*.05}
+ if(snap||!cam.init){cam.x=tx;cam.ty=ty;cam.vx=cam.vy=0;cam.init=true}else camGo(tx,ty)
  const hh=c.h*(portrait?1.5:1);cam.Cx=cam.x;cam.Cy=H+c.back;cam.Cz=hh;
  const dy=cam.Cy-cam.ty,d=hyp(dy,hh);cam.ca=dy/d;cam.sa=hh/d;cam.F=cw/vw*d;cam.cy=ch*(portrait?.5:.56);
 }
@@ -234,7 +236,7 @@ function drawPlayer2D(p,kit){
 function toScreen2D(x,y){const z=cam.zoom,dx=(x-cam.ax)*z,dy=(y-cam.ay)*z;return portrait?[cw/2+dy,ch/2-dx]:[cw/2+dx,ch/2+dy]}
 function renderAerial(sc,clean){
  const z=cam.zoom;let tx=sc.fx,ty=sc.fy;
- if(sc.snap){cam.ax=tx;cam.ay=ty}else{cam.ax+=(tx-cam.ax)*.08;cam.ay+=(ty-cam.ay)*.08}
+ if(sc.snap){cam.ax=tx;cam.ay=ty}else{const q=1-Math.pow(.92,cam.kf||1);cam.ax+=(tx-cam.ax)*q;cam.ay+=(ty-cam.ay)*q}
  const hx=(portrait?ch:cw)/z/2,hy=(portrait?cw:ch)/z/2;
  cam.ax=2*hx>W+120?W/2:clamp(cam.ax,hx-60,W-hx+60);cam.ay=2*hy>H+90?H/2:clamp(cam.ay,hy-45,H-hy+45);
  ctx.fillStyle='#1f5f31';ctx.fillRect(0,0,cw,ch);
